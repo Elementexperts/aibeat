@@ -7,6 +7,7 @@ import { getToolRatingLabel, TOOLS, getPopularTools } from '@/lib/data'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { ToolLogo } from '@/components/ui/ToolLogo'
 import { ToolAffiliateOffer } from '@/components/ui/ToolAffiliateOffer'
+import { PaidCategoryPlacements } from '@/components/ui/PaidCategoryPlacements'
 
 const ALL = 'All'
 const PRICING_OPTIONS = [ALL, 'Free', 'Freemium', 'Paid'] as const
@@ -112,6 +113,7 @@ export default function DirectoryClient({ initialCategory = ALL, initialQuery = 
       </div>
 
       {/* RESULTS */}
+      {activeCategory !== ALL && <PaidCategoryPlacements category={activeCategory} />}
       {isFiltering ? (
         /* FLAT FILTERED LIST */
         <div>
@@ -140,6 +142,7 @@ export default function DirectoryClient({ initialCategory = ALL, initialQuery = 
         /* GROUPED BY CATEGORY */
         groupedCategories?.map(({ cat, tools }) => (
           <div key={cat} className="border-b border-border">
+            <PaidCategoryPlacements category={cat} />
             <div className="flex items-center justify-between px-6 pt-5 pb-3">
               <div className="section-label">{cat}</div>
               <span className="font-mono text-[10px] text-ink-4">{tools.length} tool{tools.length !== 1 ? 's' : ''}</span>

@@ -9,6 +9,9 @@ import { ToolLogo } from '@/components/ui/ToolLogo'
 import { ToolShareLinks } from '@/components/ui/ToolShareLinks'
 import { ToolAffiliateOffer } from '@/components/ui/ToolAffiliateOffer'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
+import { PaidListingDisclosure } from '@/components/ui/PaidListingDisclosure'
+import placementRegistry from '@/data/paid-placements.json'
+import { validatePaidPlacements } from '@/lib/paid-placements'
 
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ slug: t.slug }))
@@ -25,6 +28,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
   if (!tool) notFound()
   const relatedNews = getArticles().filter(article => articleMentionsTool(article, tool)).slice(0, 3)
   const hasAffiliateLink = tool.affiliateUrl !== tool.websiteUrl
+  const paidPlacement = validatePaidPlacements(placementRegistry).find(p => p.toolSlug === tool.slug)
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-8">
@@ -44,6 +48,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
         {/* MAIN CONTENT */}
         <div>
           {/* Header */}
+          <PaidListingDisclosure slug={tool.slug} />
           <div className="flex items-start gap-4 mb-6">
             <ToolLogo tool={tool} className="w-16 h-16 rounded-xl text-xl" imageClassName="p-2.5" />
             <div>
@@ -131,8 +136,13 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
               )}
               <a
                 href={tool.affiliateUrl}
+                data-analytics-event="tool_outbound_click"
+                data-analytics-category="directory"
+                data-analytics-destination={tool.websiteUrl}
+                data-tool-slug={tool.slug}
+                data-placement-id={paidPlacement?.id}
                 target="_blank"
-                rel={`noopener noreferrer${hasAffiliateLink ? ' sponsored' : ''}`}
+                rel={`noopener noreferrer${hasAffiliateLink || paidPlacement ? ' sponsored' : ''}`}
                 className="bg-beat-red text-white px-5 py-2 text-sm font-semibold hover:bg-red-700 transition-colors whitespace-nowrap"
               >
                 {hasAffiliateLink ? 'Get' : 'Visit'} {tool.name} →

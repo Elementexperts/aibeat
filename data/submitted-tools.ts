@@ -1241,7 +1241,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
   "pricingType": "paid",
   "websiteUrl": "https://delibora.com/",
   "affiliateUrl": "https://delibora.com/",
-  "featured": true,
+  "featured": false,
   "pros": [
     "Inspectable transcripts and separate participant briefs",
     "Multiple critique and audience-simulation formats"

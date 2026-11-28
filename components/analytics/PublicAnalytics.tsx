@@ -18,6 +18,8 @@ export function PublicAnalytics() {
       window.gtag('event', eventName, {
         event_category: target.dataset.analyticsCategory || 'public_site',
         destination: target.dataset.analyticsDestination,
+        placement_id: target.dataset.placementId,
+        tool_slug: target.dataset.toolSlug,
       })
     }
 
