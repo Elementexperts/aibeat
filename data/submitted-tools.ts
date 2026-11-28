@@ -5,6 +5,181 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "reeltada",
+  "name": "ReelTada",
+  "tagline": "Turn photos into short template-based AI videos",
+  "description": "ReelTada creates short AI videos from uploaded photos using dance, pet, holiday and transformation templates. Users choose a motion preview, follow the template photo instructions and download an MP4. Generation uses one-time credit packs rather than a subscription. Results may alter appearance or movement and do not guarantee viral reach.",
+  "category": "AI Video",
+  "pricing": "One-time credit packs; Starter $6.89 for 10 credits; standard templates use 10 credits",
+  "pricingType": "paid",
+  "websiteUrl": "https://reeltada.com/",
+  "pros": [
+    "Template gallery with motion previews",
+    "One-time packs without automatic renewal"
+  ],
+  "cons": [
+    "Photo likeness and motion can vary",
+    "Generation is paid; some templates use more credits"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "RE",
+  "logoUrl": "/tool-logos/reeltada.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://reeltada.com/",
+  "alternatives": []
+},
+{
+  "slug": "popfestive",
+  "name": "PopFestive",
+  "tagline": "Create Christmas portraits, pet pictures and festive videos",
+  "description": "PopFestive applies Christmas-themed AI effects to portraits, pet photos and other authorized images. Its browser studio offers holiday profile pictures, Santa Nice List designs, festive pet portraits and selected photo-to-video effects. Users choose an effect, quality and format before generation. Outputs are fictional edits; facial details and image quality can vary.",
+  "category": "Image",
+  "pricing": "Paid credits and plans; cost varies by effect, model and output quality",
+  "pricingType": "paid",
+  "websiteUrl": "https://popfestive.com/",
+  "pros": [
+    "Seasonal photo and video effects",
+    "Browser-based studio with format choices"
+  ],
+  "cons": [
+    "Seasonal focus",
+    "Credit cost varies by selected output"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "PO",
+  "logoUrl": "/tool-logos/popfestive.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://popfestive.com/",
+  "alternatives": []
+},
+{
+  "slug": "phototogif",
+  "name": "PhotoToGIF",
+  "tagline": "Make animated GIFs from photos with optional AI animation",
+  "description": "PhotoToGIF combines a free browser-based multi-photo GIF editor with credit-based AI image animation. The editor supports photo ordering and frame timing; AI mode creates motion from a still image. The site also offers Live Photo and Motion Photo conversion. AI animation has separate upload and format limits and is not intended for photos of real people.",
+  "category": "Image",
+  "pricing": "Free multi-photo editor; 10 signup credits for AI animation; further generation uses credits",
+  "pricingType": "freemium",
+  "websiteUrl": "https://phototogif.com/",
+  "pros": [
+    "Free multi-photo GIF editing",
+    "Separate AI animation workflow"
+  ],
+  "cons": [
+    "AI generation consumes credits",
+    "AI output format and subject restrictions apply"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "PH",
+  "logoUrl": "/tool-logos/phototogif.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://phototogif.com/",
+  "alternatives": []
+},
+{
+  "slug": "tantra",
+  "name": "Tantra",
+  "tagline": "Coordinate outreach with optional AI personalization",
+  "description": "Tantra coordinates outreach through connected email, LinkedIn and WhatsApp accounts, with sequence ordering and a unified reply inbox. Optional AI personalization uses a connected AI account or provider key. Webhooks, a REST API and MCP integration support prospect intake and other workflow connections. Users remain responsible for recipient permissions, suppression and each connected platform’s rules.",
+  "category": "Marketing",
+  "pricing": "Paid company plans; separate connected AI provider access may be required",
+  "pricingType": "paid",
+  "websiteUrl": "https://usetantra.com/",
+  "pros": [
+    "Unified multichannel reply handling",
+    "API, webhooks and optional AI personalization"
+  ],
+  "cons": [
+    "Requires connected accounts and provider setup",
+    "Outreach must respect consent and platform limits"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "TA",
+  "logoUrl": "/tool-logos/tantra.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://usetantra.com/",
+  "alternatives": []
+},
+{
+  "slug": "ybee",
+  "name": "YBee",
+  "tagline": "Build and refine small apps and games from prompts",
+  "description": "YBee is an AI-assisted app and game builder available for iOS and Android. Users describe an idea in natural language and preview or refine the generated result. Its public site includes browser-playable examples and a showcase of apps and games. Generated projects still need testing before practical use. Offline operation and publishing limits should be checked for the installed version.",
+  "category": "AI Coding",
+  "pricing": "Free entry plan; current usage limits and optional purchases should be checked in the app",
+  "pricingType": "freemium",
+  "websiteUrl": "https://ybee.app/",
+  "pros": [
+    "Natural-language app and game creation",
+    "Mobile apps and public example projects"
+  ],
+  "cons": [
+    "Generated projects require testing",
+    "Offline and publishing capabilities vary by version"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "YB",
+  "logoUrl": "/tool-logos/ybee.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://ybee.app/",
+  "alternatives": []
+},
+{
+  "slug": "herofab",
+  "name": "Herofab",
+  "tagline": "Create model and studio product images from a product photo",
+  "description": "Herofab creates AI product images for fashion, jewelry and eyewear sellers from uploaded product photos. Its tools include on-model views, ghost-mannequin images, packshots and styled scenes, alongside marketplace image utilities. Sellers can choose or reuse model appearances and export listing visuals. Generated images should be checked for changes to product color, logos, shape and fine details before publication.",
+  "category": "Image",
+  "pricing": "20 signup credits; free-credit images carry a watermark; paid credits and plans available",
+  "pricingType": "freemium",
+  "websiteUrl": "https://herofab.app/",
+  "pros": [
+    "Multiple product photography workflows",
+    "Marketplace-oriented export utilities"
+  ],
+  "cons": [
+    "Product details may change during generation",
+    "Free-credit images are watermarked"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "HE",
+  "logoUrl": "/tool-logos/herofab.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://herofab.app/",
+  "alternatives": []
+},
+{
+  "slug": "elf-dance-ai",
+  "name": "Elf Dance AI",
+  "tagline": "Turn an authorized photo into a short AI dance video",
+  "description": "Elf Dance AI creates a 15-second vertical 720p MP4 from one person or pet photo using Christmas and other dance templates with AI-generated music. Guests can buy one video, while account holders use credits or monthly plans. It is independent of ElfYourself, JibJab and CapCut. Generated likeness and movement vary. Media links should be kept private; the site says no fixed automatic deletion schedule is configured.",
+  "category": "AI Video",
+  "pricing": "Guest video $4.99; 25 credits per video; credit packs and monthly plans; no free signup generation",
+  "pricingType": "paid",
+  "websiteUrl": "https://elfdanceai.org/",
+  "pros": [
+    "Single-video guest purchase",
+    "Dance templates with original AI audio"
+  ],
+  "cons": [
+    "One subject per video; likeness may change",
+    "Media links are accessible to holders; deletion requires support"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "EL",
+  "logoUrl": "/tool-logos/elf-dance-ai.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://elfdanceai.org/",
+  "alternatives": []
+},
+{
   "slug": "ai-finder-plus",
   "name": "AI Finder Plus",
   "tagline": "Browse an AI tool directory, collections and affiliate programs",

@@ -731,6 +731,7 @@
     "featured": false,
     "logo": "#2563eb",
     "logoInitials": "N",
-    "alternatives": []
+    "alternatives": [],
+    "logoUrl": "/tool-logos/newyougo.png"
   }
 ]
