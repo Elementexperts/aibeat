@@ -5,6 +5,81 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "ai-build-generator",
+  "name": "AI Build Generator",
+  "websiteUrl": "https://minecraftaibuildgenerator.com/",
+  "category": "Design",
+  "tagline": "Turn prompts and reference images into Minecraft build schematics",
+  "description": "AI Build Generator turns text prompts or reference images into block-based Minecraft structures and statues. Players can inspect a layer-by-layer 3D preview, refine a build and export supported schematic formats for Java and Bedrock workflows. Browser-based schematic viewers, converters and pixel-art utilities are also available. AI previews are limited and downloading generated builds uses paid credits. This is an independent tool, not an official Mojang or Microsoft product.",
+  "pricing": "Free limited AI previews and browser utilities; generated-build downloads and refinements use paid credits. Check checkout pricing; homepage prices differ.",
+  "pricingType": "freemium",
+  "pros": [
+    "Interactive 3D previews and iterative build edits",
+    "Multiple schematic export formats and free conversion tools"
+  ],
+  "cons": [
+    "Generated-build exports require credits",
+    "Homepage pricing is inconsistent; verify the final purchase price"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AI",
+  "logoUrl": "/tool-logos/ai-build-generator.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://minecraftaibuildgenerator.com/",
+  "alternatives": []
+},
+{
+  "slug": "toonlilt",
+  "name": "ToonLilt",
+  "websiteUrl": "https://toonlilt.com/",
+  "category": "AI Video",
+  "tagline": "Create short cartoon and anime scenes from scripts and dialogue",
+  "description": "ToonLilt is a browser studio for 6–15 second character animations. Creators write a scene and dialogue, optionally add a reference image and choose supported 3D cartoon or 2D anime styles. Public samples and saved drafts use no credits, while generation requires paid credits and is subject to service capacity. The studio displays generation costs before submission. Character appearance and motion may vary; the advertised chibi style is still in testing and unavailable.",
+  "pricing": "Paid generation with one-time credit packs and no automatic renewal; samples and drafts are free, but new accounts do not include free generation credits",
+  "pricingType": "paid",
+  "pros": [
+    "Dialogue-led scenes with optional character references",
+    "Cost preview and one-time credit purchases"
+  ],
+  "cons": [
+    "Generation depends on available capacity",
+    "Character consistency varies; videos are retained for 30 days by default"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "To",
+  "logoUrl": "/tool-logos/toonlilt.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://toonlilt.com/",
+  "alternatives": []
+},
+{
+  "slug": "loraai-anime-lora-training",
+  "name": "LoraAI Anime LoRA Training",
+  "websiteUrl": "https://loraai.me/anime-lora-training",
+  "category": "Image",
+  "tagline": "Train reusable anime character and style LoRAs from image datasets",
+  "description": "LoraAI Anime LoRA Training provides a guided online workflow for training reusable character or visual-style models. Users select 4–25 JPG, PNG or WEBP images, or upload a prepared ZIP through advanced settings, then configure a trigger word and compatible training options. The displayed FLUX Dev route costs 80 credits per training. Dataset quality and consistent subject matter influence results; training can improve repeatability but does not guarantee identical characters or exact likeness in every scene. Use reference images you have permission to train on.",
+  "pricing": "Credit-based training; displayed FLUX Dev route costs 80 credits. Advertised 10 signup credits do not cover a full training run.",
+  "pricingType": "paid",
+  "pros": [
+    "Guided image upload and prepared ZIP support",
+    "Reusable character and style models with configurable settings"
+  ],
+  "cons": [
+    "Training requires more credits than the advertised signup allowance",
+    "Dataset quality and model compatibility affect results"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Lo",
+  "logoUrl": "/tool-logos/loraai-anime-lora-training.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://loraai.me/anime-lora-training",
+  "alternatives": []
+},
+{
   "slug": "questry-ai",
   "name": "Questry AI",
   "websiteUrl": "https://questry.ai/en",
