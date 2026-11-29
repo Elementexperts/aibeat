@@ -3,6 +3,7 @@ import { getToolRatingLabel, TOOLS, TRENDING } from '@/lib/data'
 import type { Metadata } from 'next'
 import { ToolLogo } from '@/components/ui/ToolLogo'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
+import { directoryFilterHref } from '@/lib/directory-filters'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/tools' },
@@ -31,33 +32,42 @@ export default function ToolsPage() {
         </p>
       </div>
 
+      <form action="/directory" method="get" role="search" className="px-6 py-4 border-b border-border">
+        <label htmlFor="tools-search" className="block text-sm text-ink-3 mb-2">Search the tool directory</label>
+        <div className="flex gap-2">
+          <input id="tools-search" name="q" type="search" maxLength={400} placeholder="Tool name, category or keywords" className="min-w-0 flex-1 border border-border bg-transparent px-3 py-2.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink" />
+          <button type="submit" className="bg-ink px-4 py-2.5 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-red">Search</button>
+        </div>
+      </form>
+
       {/* CATEGORY FILTER ROW */}
-      <div className="flex items-center border-b border-border overflow-x-auto">
+      <nav aria-label="Browse tool categories" className="flex items-center border-b border-border overflow-x-auto">
         <span className="font-mono text-[10px] text-ink-4 px-4 py-3 shrink-0 border-r border-border">
           Browse by:
         </span>
         {categories.map((cat) => (
-          <span
+          <Link
             key={cat}
-            className="font-mono text-[10px] px-4 py-3 border-r border-border text-ink-3 whitespace-nowrap hover:bg-paper-2 hover:text-ink cursor-pointer transition-colors"
+            href={directoryFilterHref({ q: '', category: cat, pricing: '' }, new URLSearchParams())}
+            className="font-mono text-xs px-4 py-3 border-r border-border text-ink-3 whitespace-nowrap hover:bg-paper-2 hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:-outline-offset-2"
           >
             {cat}
-          </span>
+          </Link>
         ))}
-      </div>
+      </nav>
 
       {/* TOOLS GRID */}
-      <div className="grid grid-cols-2 md:grid-cols-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
         {TOOLS.map((tool, i) => (
-          <Link key={tool.slug} href={`/tools/${tool.slug}`}>
-            <div className={`p-4 border-b border-border card-hover ${i % 4 !== 3 ? 'md:border-r' : ''} border-border`}>
-              <ToolLogo tool={tool} className="w-9 h-9 rounded-md text-sm mb-3" />
-              <div className="text-sm font-semibold text-ink mb-0.5">{tool.name}</div>
-              <div className="font-mono text-[10px] text-ink-4 uppercase tracking-wide mb-1.5">{tool.category}</div>
-              <p className="text-[11px] text-ink-3 leading-relaxed mb-2 line-clamp-2">{tool.tagline}</p>
-              <div className="flex justify-between items-center">
-                <span className="text-[11px] font-semibold text-cyan-700">{getToolRatingLabel(tool)}</span>
-                <span className={`font-mono text-[10px] px-1.5 py-0.5 ${
+          <article key={tool.slug} className={`min-w-0 p-4 border-b border-border ${i % 4 !== 3 ? 'md:border-r' : ''}`}>
+            <Link href={`/tools/${tool.slug}`} aria-label={`View details for ${tool.name}`} className="block min-w-0 card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2">
+              <div aria-hidden="true"><ToolLogo tool={tool} className="w-9 h-9 rounded-md text-sm mb-3" /></div>
+              <h2 className="break-words text-base font-semibold leading-snug text-ink mb-0.5">{tool.name}</h2>
+              <div className="break-words font-mono text-xs text-ink-3 uppercase tracking-wide mb-1.5">{tool.category}</div>
+              <p className="break-words text-sm text-ink-3 leading-relaxed mb-2 line-clamp-2">{tool.tagline}</p>
+              <div className="flex flex-wrap justify-between items-start gap-2">
+                <span className="break-words text-xs font-semibold text-cyan-700">{getToolRatingLabel(tool)}</span>
+                <span className={`min-w-0 max-w-full break-words font-mono text-xs px-1.5 py-0.5 ${
                   tool.pricingType === 'free'      ? 'bg-beat-green-light text-beat-green' :
                   tool.pricingType === 'freemium'  ? 'bg-yellow-50 text-yellow-700' :
                                                      'bg-paper-3 text-ink-2'
@@ -65,8 +75,8 @@ export default function ToolsPage() {
                   {tool.pricingType === 'free' ? 'Free' : tool.pricingType === 'freemium' ? 'Freemium' : tool.pricing}
                 </span>
               </div>
-            </div>
-          </Link>
+            </Link>
+          </article>
         ))}
       </div>
 
