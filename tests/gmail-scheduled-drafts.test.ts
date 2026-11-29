@@ -12,6 +12,26 @@ function tool(index: number): Tool {
   return { slug: `tool-${index}`, name: `Tool ${index}`, tagline: `Useful workflow ${index}`, description: '', category: 'AI Tools', logo: '#000', logoInitials: 'T', logoUrl: `https://example.com/${index}.png`, rating: 4, pricing: 'Free', pricingType: 'free', affiliateUrl: `https://tool${index}.example`, websiteUrl: `https://tool${index}.example`, featured: true, pros: [], cons: [], alternatives: [] }
 }
 
+test('Delibora replaces the partner slot through December 8 UTC+5 and Pictory returns afterward', () => {
+  const tools = Array.from({ length: 8 }, (_, i) => tool(i + 1))
+  for (const date of ['2026-11-28T19:00:00Z', '2026-12-04T16:00:00Z', '2026-12-08T18:59:59.999Z']) {
+    const n = buildWeeklyToolsNewsletter({ tools, now: new Date(date) })
+    assert.match(n.subject, /Delibora/)
+    assert.match(n.html, /Sponsored spotlight/)
+    assert.match(n.html, /tool-logos\/delibora.png/)
+    assert.match(n.plainText, /utm_campaign=delibora_dec2026/)
+    assert.doesNotMatch(n.html + n.plainText + n.subject, /Pictory|Cpiabd20|20% OFF/)
+    assert.equal(n.selectedTools.length, 8)
+    assert.match(n.plainText, /Unsubscribe/)
+  }
+  for (const date of ['2026-11-28T18:59:59.999Z', '2026-12-08T19:00:00Z']) {
+    const n = buildWeeklyToolsNewsletter({ tools, now: new Date(date) })
+    assert.ok(n.html.includes(PICTORY_PARTNER_HTML))
+    assert.match(n.subject, /Pictory discount/)
+    assert.doesNotMatch(n.html + n.plainText, /Delibora/)
+  }
+})
+
 test('weekly tools draft contains exactly eight current tools and preserves Pictory promotion verbatim', () => {
   const tools = Array.from({ length: 10 }, (_, index) => tool(index + 1))
   const newsletter = buildWeeklyToolsNewsletter({ tools, now: new Date('2026-09-04T16:00:00Z') })
