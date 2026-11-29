@@ -5,6 +5,81 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "questry-ai",
+  "name": "Questry AI",
+  "websiteUrl": "https://questry.ai/en",
+  "category": "Marketing",
+  "tagline": "AI-assisted outbound sales for the Dutch B2B market",
+  "description": "Questry AI is an AI SDR service for businesses selling to companies in the Netherlands. It combines company and contact research, personalized email outreach, follow-ups, reply handling and meeting scheduling. The service sets up separate sending domains and mailboxes with an initial warm-up period. Customers approve campaign rules and conduct the sales conversations. Meeting volume and inbox placement are not guaranteed.",
+  "pricing": "From EUR 299/month excluding VAT; monthly billing has a three-month minimum; annual options available",
+  "pricingType": "paid",
+  "pros": [
+    "Dutch-market company research and outreach",
+    "Sending infrastructure and follow-up workflow"
+  ],
+  "cons": [
+    "Initial warm-up and minimum commitment",
+    "No guaranteed meetings or inbox placement"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Qu",
+  "logoUrl": "/tool-logos/questry-ai.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://questry.ai/en",
+  "alternatives": []
+},
+{
+  "slug": "genmusic",
+  "name": "GenMusic",
+  "websiteUrl": "https://genmusic.online/",
+  "category": "Audio",
+  "tagline": "Generate music drafts from prompts and lyrics",
+  "description": "GenMusic creates vocal or instrumental music drafts from text prompts and lyrics, with controls for genre, mood, tempo and instruments. Users can preview, save and download generated tracks; paid tiers add further editing and export tools. New accounts receive limited preview credits, while downloads and further generation require a purchase. Requested timing and musical details are guidance rather than guaranteed results; review output and applicable usage rights before publication.",
+  "pricing": "40 welcome credits for up to two previews; downloads require purchase; Starter $14.90/month and Pro $29.90/month; one-time packs available",
+  "pricingType": "freemium",
+  "pros": [
+    "Prompt and lyric-based workflows",
+    "Instrumental options and saved tracks"
+  ],
+  "cons": [
+    "Trial previews do not include free downloads",
+    "Generation accuracy and usage rights require review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ge",
+  "logoUrl": "/tool-logos/genmusic.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://genmusic.online/",
+  "alternatives": []
+},
+{
+  "slug": "sigship",
+  "name": "SIGSHIP",
+  "websiteUrl": "https://sigship.dev/",
+  "category": "AI Coding",
+  "tagline": "Check AI-built apps for common launch risks locally",
+  "description": "SIGSHIP is an open-source developer utility for reviewing apps produced with AI coding tools. It runs deterministic checks for issues such as exposed secrets, missing database protections and unverified payment webhooks, then provides explanations and fix prompts for a coding assistant. The public tool offers a local CLI, a browser check and agent integration through MCP. It is a companion to AI development, not an AI security certification; passing its checks does not establish that an application is secure.",
+  "pricing": "Free open-source core; advertised Pro and Cloud offerings are not yet generally available",
+  "pricingType": "free",
+  "pros": [
+    "Local checks and actionable fix prompts",
+    "Agent integration through MCP"
+  ],
+  "cons": [
+    "Limited checks cannot replace a security review",
+    "Cloud and paid features are advertised as coming soon"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "SI",
+  "logoUrl": "/tool-logos/sigship.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://sigship.dev/",
+  "alternatives": []
+},
+{
   "slug": "reeltada",
   "name": "ReelTada",
   "tagline": "Turn photos into short template-based AI videos",
