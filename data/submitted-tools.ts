@@ -5,6 +5,106 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "stopscroll",
+  "name": "StopScroll",
+  "websiteUrl": "https://stopscroll.io/",
+  "category": "Image",
+  "tagline": "Create and compare YouTube thumbnail concepts with AI",
+  "description": "StopScroll generates thumbnail concepts from a public YouTube URL, a title or a prompt, with optional subject images. Creators can compare visual directions, choose a style and aspect ratio, and download their selected result. The site also provides utilities for resizing thumbnails and retrieving publicly available video and Shorts thumbnails. Generation requires credits; creating alternatives does not guarantee better click-through rates or audience growth.",
+  "pricing": "Paid credit packs: $9 for 40 generations or $29 for 140; credits do not expire",
+  "pricingType": "paid",
+  "pros": [
+    "URL-based and prompt-based thumbnail workflows",
+    "Multiple concepts plus resizing and thumbnail utilities"
+  ],
+  "cons": [
+    "AI generation requires purchased credits",
+    "Thumbnail performance is not guaranteed"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "St",
+  "logoUrl": "/tool-logos/stopscroll.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://stopscroll.io/",
+  "alternatives": []
+},
+{
+  "slug": "weblabelmaker",
+  "name": "WebLabelMaker",
+  "websiteUrl": "https://weblabelmaker.com/editor",
+  "category": "Design",
+  "tagline": "Design printable labels with barcodes, QR codes and AI sticker art",
+  "description": "WebLabelMaker combines a browser label editor with optional AI-generated monochrome sticker artwork. Users arrange text, images, barcodes and QR codes on labels sized in millimeters, then export PDF or PNG files. It supports spreadsheet merge, ZPL workflows and direct printing to selected NIIMBOT devices in compatible browsers. Basic single-label design and export are free; larger batches and AI generation use paid plans or credits. Hardware compatibility and print alignment should be checked with the intended printer.",
+  "pricing": "Free single-label editing and exports with limited batch and AI allowances; paid credit packs and Pro plans; Pro annual plan advertised at $39/year",
+  "pricingType": "freemium",
+  "pros": [
+    "Precise label sizing with barcode and QR support",
+    "AI sticker artwork and spreadsheet merge workflows"
+  ],
+  "cons": [
+    "Direct printing depends on browser and supported hardware",
+    "AI generation and larger batch workflows have usage limits"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "We",
+  "logoUrl": "/tool-logos/weblabelmaker.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://weblabelmaker.com/editor",
+  "alternatives": []
+},
+{
+  "slug": "probably-stolen-wiki",
+  "name": "Probably Stolen Wiki",
+  "websiteUrl": "https://probablystolenguide.com/",
+  "category": "AI Tools",
+  "tagline": "Explore game guides with a source-linked AI gameplay assistant",
+  "description": "Probably Stolen Wiki is an independent reference for the Probably Stolen shopkeeper simulation game. It combines gameplay guides and illustrated item references with an Ask AI interface that searches published wiki material and links to supporting pages. Browsing does not require an account. The assistant is limited to the available reference material and may make mistakes; check the linked sources and the game version. The site is unofficial and separate from the game developer and publisher.",
+  "pricing": "Free reference browsing; Ask AI is subject to usage and service-budget limits",
+  "pricingType": "free",
+  "pros": [
+    "Gameplay references alongside an AI question interface",
+    "Source links support checking generated answers"
+  ],
+  "cons": [
+    "Focused on a single game and published wiki coverage",
+    "AI answers may be incorrect or affected by service limits"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Pr",
+  "logoUrl": "/tool-logos/probably-stolen-wiki.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://probablystolenguide.com/",
+  "alternatives": []
+},
+{
+  "slug": "onehop",
+  "name": "OneHop",
+  "websiteUrl": "https://onehop.ai/",
+  "category": "AI Coding",
+  "tagline": "Access text, image and video models through a unified AI API gateway",
+  "description": "OneHop is a third-party API gateway for developers integrating language, image and video models. It offers a single account and API key, familiar protocol interfaces and usage-based billing across its model catalog. Teams can use it to simplify provider integrations and model switching. Model availability, protocol compatibility and output behavior should be verified for the intended workload. Advertised redundancy and savings are provider claims, not independently tested uptime or performance guarantees.",
+  "pricing": "Prepaid pay-as-you-go usage billed in USD; rates vary by model, tokens, image settings and video duration; no monthly subscription advertised",
+  "pricingType": "paid",
+  "pros": [
+    "Unified access to multiple model types",
+    "Usage-based billing and familiar API protocols"
+  ],
+  "cons": [
+    "Third-party gateway adds a service dependency",
+    "Model availability, compatibility and actual costs vary"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "On",
+  "logoUrl": "/tool-logos/onehop.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://onehop.ai/",
+  "alternatives": []
+},
+{
   "slug": "ai-build-generator",
   "name": "AI Build Generator",
   "websiteUrl": "https://minecraftaibuildgenerator.com/",
