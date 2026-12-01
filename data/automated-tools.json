@@ -733,5 +733,56 @@
     "logoInitials": "N",
     "alternatives": [],
     "logoUrl": "/tool-logos/newyougo.png"
+  },
+  {
+    "slug": "restyleo",
+    "name": "Restyleo",
+    "tagline": "Restyle or edit photos across 24 visual styles or with custom text prompts.",
+    "description": "Restyleo is an image-to-image AI tool that transforms photos into 24 distinct visual styles or executes specific edits via natural language prompts. It supports batch processing of up to 10 photos in a single run, preserves core subjects and composition, and offers output resolutions ranging from 1K to 4K.",
+    "category": "AI Image",
+    "pricing": "Free sign-up with 10 credits; paid credit packs start from $4.99, alongside subscription plans.",
+    "pricingType": "freemium",
+    "pros": [
+      "Run up to 10 photos across multiple styles simultaneously in a single batch",
+      "Edit images via ready-made styles or plain text prompt instructions",
+      "Includes commercial usage rights across all tiers, including free sign-up credits"
+    ],
+    "cons": [
+      "Images downloaded on unpaid accounts include a corner watermark",
+      "Access to 2K/4K resolutions and 14 premium styles requires paid plans or credit packs"
+    ],
+    "websiteUrl": "https://www.restyleo.com/",
+    "affiliateUrl": "https://www.restyleo.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "R",
+    "alternatives": []
+  },
+  {
+    "slug": "scribeto",
+    "name": "ScribeTo",
+    "tagline": "Transcribe video and audio to editable text from files, links, or live recordings",
+    "description": "ScribeTo converts audio and video into editable transcripts with automated speaker labels and timestamped segments. Users can upload media files, paste public links from platforms like YouTube and TikTok, or record live audio in the browser. The platform provides an in-place editor to modify text and speaker names, adjust subtitle timing, generate AI summaries or action items, and export transcripts into formats including TXT, Markdown, SRT, VTT, and JSON.",
+    "category": "AI Audio",
+    "pricing": "Free tier available with 1 min/month; paid plans start at $19.99/month or $219.90/year billed annually.",
+    "pricingType": "freemium",
+    "pros": [
+      "Transcribes directly from uploaded files, live mic input, or public social media and podcast URLs",
+      "Includes an in-browser editor with synchronized audio playback and bulk speaker renaming",
+      "Supports subtitle export in SRT and VTT formats alongside AI summaries and translations"
+    ],
+    "cons": [
+      "Free plan includes only 1 transcription minute per month",
+      "Permanent file export and recording downloads require a paid subscription or pack purchase",
+      "No direct DOCX or PDF export formats currently available"
+    ],
+    "websiteUrl": "https://scribeto.ai/",
+    "affiliateUrl": "https://scribeto.ai/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "S",
+    "alternatives": []
   }
 ]
