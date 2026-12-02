@@ -5,6 +5,81 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "routemux",
+  "name": "RouteMux",
+  "websiteUrl": "https://routemux.com/",
+  "category": "AI Coding",
+  "tagline": "Route text, image and video workloads through a unified AI gateway",
+  "description": "RouteMux is an independent AI routing service for developers, applications and coding-agent workflows. It provides familiar API protocol endpoints, a shared prepaid balance and a console for keys, usage and logs. The service advertises health-aware upstream routing and failover across its model catalog. Model availability, compatibility and account limits should be checked for the intended workload; the displayed demo metrics and reliability claims are not independently verified performance guarantees.",
+  "pricing": "Prepaid pay-as-you-go usage; no monthly subscription advertised; limited signup trial credit, with additional models unlocked after a top-up",
+  "pricingType": "paid",
+  "pros": [
+    "Unified model access and shared billing",
+    "Familiar protocol endpoints and usage visibility"
+  ],
+  "cons": [
+    "Third-party routing adds a service dependency",
+    "Model access, compatibility and rate limits vary"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ro",
+  "logoUrl": "/tool-logos/routemux.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://routemux.com/",
+  "alternatives": []
+},
+{
+  "slug": "ai-subtitle-remover",
+  "name": "AI Subtitle Remover",
+  "websiteUrl": "https://aisubtitleremover.com/",
+  "category": "AI Video",
+  "tagline": "Clean burned-in subtitles or extract separate video caption tracks",
+  "description": "AI Subtitle Remover offers two workflows for video captions: browser-based extraction or removal of supported soft subtitle tracks, and cloud AI reconstruction for text burned into video frames. Editors can preview a short segment before purchasing a full-length AI export. Separate subtitle tracks can be exported as SRT or VTT where supported. Inpainted backgrounds may contain artifacts, so review the result on your own footage; the service does not provide an independently verified guarantee of blur-free restoration.",
+  "pricing": "Free supported soft-track tools and two 3-second AI previews per day; full AI exports use credits; packs start at $4.99 for 300 credits; 1080p uses 1 credit/second and 4K uses 2, with minimum charges",
+  "pricingType": "freemium",
+  "pros": [
+    "Separate workflows for soft tracks and burned-in captions",
+    "Short previews before paid full-video processing"
+  ],
+  "cons": [
+    "Full-length AI exports require credits and cloud processing",
+    "Reconstructed details may differ from the original footage"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AI",
+  "logoUrl": "/tool-logos/ai-subtitle-remover.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aisubtitleremover.com/",
+  "alternatives": []
+},
+{
+  "slug": "meloletter",
+  "name": "MeloLetter",
+  "websiteUrl": "https://meloletter.com/",
+  "category": "Audio",
+  "tagline": "Create personalized song gifts from memories and editable lyrics",
+  "description": "MeloLetter turns names, occasions and personal memories into AI-generated song gifts. A guided form helps shape the lyrics, which users can edit before listening to a short preview of two song versions. Paid song packs unlock full playback, MP3 downloads and a shareable gift page with a cover and personal note. Review names, lyrics and generated audio before sharing, and consider which personal details to include on a gift page.",
+  "pricing": "First 30-second preview of both versions is free; $19.90 one-time song pack or $9.90/month for three song packs on an automatically renewing plan",
+  "pricingType": "freemium",
+  "pros": [
+    "Editable lyrics shaped around personal memories",
+    "Two song versions and a shareable gift presentation"
+  ],
+  "cons": [
+    "Full recordings and MP3 downloads require payment",
+    "Monthly plan renews; generated names and lyrics need review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Me",
+  "logoUrl": "/tool-logos/meloletter.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://meloletter.com/",
+  "alternatives": []
+},
+{
   "slug": "stopscroll",
   "name": "StopScroll",
   "websiteUrl": "https://stopscroll.io/",
