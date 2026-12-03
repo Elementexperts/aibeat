@@ -6,6 +6,7 @@ import { directoryNavigation, filterDirectoryTools, parseDirectoryFilters, type 
 import Link from 'next/link'
 import { getToolRatingLabel, TOOLS, getPopularTools } from '@/lib/data'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
+import { TRANSCRIPTION_GUIDE_PATH, TRANSCRIPTION_GUIDE_TITLE } from '@/lib/transcription-guide'
 import { ToolLogo } from '@/components/ui/ToolLogo'
 import { ToolAffiliateOffer } from '@/components/ui/ToolAffiliateOffer'
 import { PaidCategoryPlacements } from '@/components/ui/PaidCategoryPlacements'
@@ -103,8 +104,13 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
           <h1 className="display-section text-ink">Tool Directory</h1>
         </div>
         <p className="text-xs text-ink-3 text-right hidden md:block">
-          {TOOLS.length} tools reviewed · <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="hover:text-beat-red">AIBeat Score</Link>
+          {TOOLS.length} tools listed · <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="hover:text-beat-red">AIBeat Score</Link>
         </p>
+      </div>
+
+      <div className="border-b border-border px-6 py-3 text-sm text-ink-2">
+        <Link href={TRANSCRIPTION_GUIDE_PATH} className="font-semibold text-beat-red underline">{TRANSCRIPTION_GUIDE_TITLE}</Link>
+        <span className="ml-2">Compare by output, price, and workflow.</span>
       </div>
 
       {/* SEARCH BAR */}

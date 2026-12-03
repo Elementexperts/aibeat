@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { TOOLS } from '../lib/data'
+import { TOOLS, getToolBySlug } from '../lib/data'
 import { toolDescription, toolMetadata } from '../lib/tool-seo'
+import { isTranscriptionPick, TRANSCRIPTION_ALTERNATIVES, TRANSCRIPTION_GUIDE_PATH, TRANSCRIPTION_PICKS } from '../lib/transcription-guide'
+import { metadata as guideMetadata } from '../app/categories/ai-transcription-subtitles/page'
 import evidence from './fixtures/bing-seo-before.json'
 
 test('all catalog descriptions are unique, bounded and based on product data', () => {
@@ -47,7 +49,8 @@ test('identify title outliers from captured evidence before shortening them', ()
   for (const row of evidence.filter(row => new URL(row.url).pathname.startsWith('/tools/'))) {
     const tool = TOOLS.find(t => '/tools/' + t.slug === new URL(row.url).pathname)!
     const title = String(toolMetadata(tool).title) + ' | AIBeat.dev'
-    if (row.titleLength <= 65) assert.equal(title, row.title)
+    if (isTranscriptionPick(tool.slug)) assert.doesNotMatch(title, /Review/)
+    else if (row.titleLength <= 65) assert.equal(title, row.title)
     else assert.ok(title.length < row.titleLength)
   }
 })
@@ -61,4 +64,24 @@ test('sparse submissions do not become invented pricing or feature claims', () =
   const whitespace = { ...rewords, description: '  AI rewriter   for text.  ', pricing: 'From $10/mo' }
   assert.doesNotMatch(toolDescription(whitespace), / {2}|\n/)
   assert.match(toolDescription(whitespace), /From \$10\/mo/)
+})
+
+test('transcription guide picks have evidence and two valid editorial alternatives', () => {
+  assert.equal(Object.keys(TRANSCRIPTION_PICKS).length, 5)
+  for (const slug of Object.keys(TRANSCRIPTION_PICKS)) {
+    assert.ok(isTranscriptionPick(slug))
+    assert.ok(getToolBySlug(slug), slug)
+    assert.match(TRANSCRIPTION_PICKS[slug].source, /^https:\/\/.+\/pricing$/)
+    const alternatives = TRANSCRIPTION_ALTERNATIVES[slug]
+    assert.equal(new Set(alternatives).size, 2)
+    assert.ok(alternatives.every(alt => alt !== slug && getToolBySlug(alt) && TRANSCRIPTION_PICKS[alt].fit))
+    assert.doesNotMatch(String(toolMetadata(getToolBySlug(slug)!).title), /Review/)
+  }
+  assert.equal(isTranscriptionPick('constructor'), false)
+})
+
+test('transcription guide uses a clean self-canonical', () => {
+  const canonical = 'https://www.aibeat.dev' + TRANSCRIPTION_GUIDE_PATH
+  assert.equal(guideMetadata.alternates?.canonical, canonical)
+  assert.equal(guideMetadata.openGraph && 'url' in guideMetadata.openGraph && guideMetadata.openGraph.url, canonical)
 })

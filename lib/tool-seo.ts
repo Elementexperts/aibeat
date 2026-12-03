@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { Tool } from './data'
 import type { Article } from './articles'
 import { canonicalUrl, safeHttpUrl } from './site-seo'
+import { isTranscriptionPick } from './transcription-guide'
 
 
 const DESCRIPTION_MIN = 120
@@ -44,7 +45,7 @@ export function toolDescription(tool: Tool): string {
 
 export function toolMetadata(tool: Tool): Metadata {
   const description = toolDescription(tool)
-  let title = tool.rating === null
+  let title = tool.rating === null || isTranscriptionPick(tool.slug)
     ? tool.name + ' — Features, Pricing & Alternatives'
     : tool.name + ' Review (2026) — Is It Worth It?'
   if (title.length > TOOL_TITLE_MAX) title = tool.name + ' — Features & Pricing'

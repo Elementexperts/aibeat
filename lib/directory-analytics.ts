@@ -1,4 +1,5 @@
 import { privatePaymentPathname } from './payment-route-privacy'
+import { isTranscriptionPick, TRANSCRIPTION_GUIDE_PATH } from './transcription-guide'
 // Custom event payloads only. GA automatic collection/property settings need
 // separate verification before activation. No consent is inferred from a URL.
 export type AnalyticsConsent = 'unknown' | 'granted' | 'denied'
@@ -13,10 +14,11 @@ export function subscribeDirectoryAnalyticsConsent(listener: () => void) {
   subscribers.add(listener)
   return () => { subscribers.delete(listener) }
 }
-export type DiscoverySource = 'directory' | 'tool_reviews'
-export function directoryAnalyticsPath(value: string): '/directory' | '/tools' | null {
+export type DiscoverySource = 'directory' | 'tool_reviews' | 'transcription_guide'
+const discoveryPaths = { directory: '/directory', tool_reviews: '/tools', transcription_guide: TRANSCRIPTION_GUIDE_PATH } as const
+export function directoryAnalyticsPath(value: string): (typeof discoveryPaths)[DiscoverySource] | null {
   const path = privatePaymentPathname(value).replace(/\/+$/, '')
-  return path === '/directory' || path === '/tools' ? path : null
+  return path === '/directory' || path === '/tools' || path === TRANSCRIPTION_GUIDE_PATH ? path : null
 }
 export const DIRECTORY_EVENTS = ['directory_view', 'directory_search', 'directory_category_select',
   'directory_filter_change', 'directory_zero_results', 'directory_tool_click'] as const
@@ -38,10 +40,11 @@ export function createDirectoryAnalytics(options: Options) {
   return (name: DirectoryEvent, input: Record<string, unknown>): boolean => {
     try {
       if (!options.enabled || options.consent() !== 'granted' || !member(name, DIRECTORY_EVENTS) ||
-          !member(input.source, ['directory', 'tool_reviews'])) return false
+          !member(input.source, ['directory', 'tool_reviews', 'transcription_guide'])) return false
       const source = input.source as DiscoverySource
+      if (source === 'transcription_guide' && (name !== 'directory_tool_click' || !isTranscriptionPick(String(input.tool_slug)) || input.listing_position !== undefined)) return false
       const parameters: Record<string, string | number> = { source, event_category: 'directory_discovery',
-        page_location: 'https://www.aibeat.dev/' + (source === 'directory' ? 'directory' : 'tools'), page_referrer: '' }
+        page_location: 'https://www.aibeat.dev' + discoveryPaths[source], page_referrer: '' }
       switch (name) {
         case 'directory_view':
           if (source !== 'directory' || !keys(input, ['source']) || !options.storage) return false
