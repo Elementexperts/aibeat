@@ -4081,4 +4081,31 @@ export const SUBMITTED_TOOLS: Tool[] = [
     ],
     "alternatives": []
   },
+
+  {
+    "slug": "clemta",
+    "listingType": "service",
+    "name": "Clemta",
+    "tagline": "U.S. company formation and compliance support for international founders",
+    "description": "Clemta helps founders outside the U.S. register and manage a U.S. business. It supports LLC and C corporation formation, EIN applications, and post-formation paperwork. Founders can also get help applying for a business bank account and access bookkeeping and tax filing services as their business grows. Clemta is an AIBeat partner; this listing links directly to Clemta.",
+    "category": "Business",
+    "logo": "#172554",
+    "logoInitials": "CL",
+    "rating": null,
+    "pricing": "Paid plans and services; check Clemta for current pricing and what is included",
+    "pricingType": "paid",
+    "websiteUrl": "https://clemta.com/",
+    "affiliateUrl": "https://clemta.com/",
+    "featured": false,
+    "pros": [
+      "Remote U.S. LLC and C corporation formation",
+      "Support with EIN and business bank account applications",
+      "Bookkeeping and tax filing services available"
+    ],
+    "cons": [
+      "Service coverage varies by plan",
+      "Bank account approval is not guaranteed"
+    ],
+    "alternatives": []
+  },
 ]

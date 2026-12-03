@@ -5,7 +5,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 171)
+  assert.equal(SUBMITTED_TOOLS.length, 172)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -56,4 +56,17 @@ test('ShopChief has one standard listing with factual signup credits and no inve
   assert.equal(tool.rating, null)
   assert.match(tool.pricing, /1,500 free signup credits/)
   assert.equal(tool.websiteUrl, 'https://shopchief.ai/')
+})
+
+test('Clemta is an unscored business service linked directly without an affiliate offer', () => {
+  const tool = TOOLS.find(tool => tool.slug === 'clemta')
+  assert.ok(tool)
+  assert.equal(tool.listingType, 'service')
+  assert.equal(tool.category, 'Business')
+  assert.equal(tool.rating, null)
+  assert.equal(tool.featured, false)
+  assert.equal(tool.websiteUrl, 'https://clemta.com/')
+  assert.equal(tool.affiliateUrl, tool.websiteUrl)
+  assert.equal(tool.affiliateOffer, undefined)
+  assert.match(tool.description, /AIBeat partner/)
 })
