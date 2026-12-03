@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from 'next/font/google'
-import Script from 'next/script'
-import { Analytics } from '@vercel/analytics/next'
 import { organizationSchema, websiteSchema, jsonLd } from '@/lib/site-seo'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
@@ -10,6 +8,7 @@ import { BreakingTicker } from '@/components/layout/BreakingTicker'
 import { Footer } from '@/components/layout/Footer'
 import { SubscribePopup } from '@/components/subscribe/SubscribePopup'
 import { PublicAnalytics } from '@/components/analytics/PublicAnalytics'
+import { PublicTracking } from '@/components/analytics/PublicTracking'
 
 const displayFont = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const bodyFont = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -98,23 +97,7 @@ export default function RootLayout({
     <html lang="en" className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
       <head>
         <link rel="alternate" type="application/rss+xml" title="AIBeat AI News" href="https://www.aibeat.dev/feed.xml" />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
-          strategy="afterInteractive"
-        />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8952238826290438"
-          crossOrigin="anonymous"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${analyticsId}');
-          `}
-        </Script>
+        <PublicTracking analyticsId={analyticsId} />
         <script
           id="organization-schema"
           type="application/ld+json"
@@ -129,7 +112,6 @@ export default function RootLayout({
         <Footer />
         <SubscribePopup />
         <PublicAnalytics />
-        <Analytics />
       </body>
     </html>
   )

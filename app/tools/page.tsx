@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { DirectoryDiscoveryAnalytics } from '@/components/analytics/DirectoryDiscoveryAnalytics'
 import { getToolRatingLabel, TOOLS, TRENDING } from '@/lib/data'
 import type { Metadata } from 'next'
 import { ToolLogo } from '@/components/ui/ToolLogo'
@@ -16,6 +17,7 @@ export default function ToolsPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-0 border-x border-border">
+      <DirectoryDiscoveryAnalytics source="tool_reviews" />
 
       {/* PAGE HEADER */}
       <div className="px-6 py-5 border-b-2 border-ink flex items-end justify-between">
@@ -32,7 +34,7 @@ export default function ToolsPage() {
         </p>
       </div>
 
-      <form action="/directory" method="get" role="search" className="px-6 py-4 border-b border-border">
+      <form data-directory-search action="/directory" method="get" role="search" className="px-6 py-4 border-b border-border">
         <label htmlFor="tools-search" className="block text-sm text-ink-3 mb-2">Search the tool directory</label>
         <div className="flex gap-2">
           <input id="tools-search" name="q" type="search" maxLength={400} placeholder="Tool name, category or keywords" className="min-w-0 flex-1 border border-border bg-transparent px-3 py-2.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink" />
@@ -48,6 +50,7 @@ export default function ToolsPage() {
         {categories.map((cat) => (
           <Link
             key={cat}
+            data-directory-category={cat}
             href={directoryFilterHref({ q: '', category: cat, pricing: '' }, new URLSearchParams())}
             className="font-mono text-xs px-4 py-3 border-r border-border text-ink-3 whitespace-nowrap hover:bg-paper-2 hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:-outline-offset-2"
           >
@@ -60,7 +63,7 @@ export default function ToolsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
         {TOOLS.map((tool, i) => (
           <article key={tool.slug} className={`min-w-0 p-4 border-b border-border ${i % 4 !== 3 ? 'md:border-r' : ''}`}>
-            <Link href={`/tools/${tool.slug}`} aria-label={`View details for ${tool.name}`} className="block min-w-0 card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2">
+            <Link href={`/tools/${tool.slug}`} data-directory-tool={tool.slug} aria-label={`View details for ${tool.name}`} className="block min-w-0 card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2">
               <div aria-hidden="true"><ToolLogo tool={tool} className="w-9 h-9 rounded-md text-sm mb-3" /></div>
               <h2 className="break-words text-base font-semibold leading-snug text-ink mb-0.5">{tool.name}</h2>
               <div className="break-words font-mono text-xs text-ink-3 uppercase tracking-wide mb-1.5">{tool.category}</div>

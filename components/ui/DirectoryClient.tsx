@@ -10,6 +10,10 @@ import { ToolLogo } from '@/components/ui/ToolLogo'
 import { ToolAffiliateOffer } from '@/components/ui/ToolAffiliateOffer'
 import { PaidCategoryPlacements } from '@/components/ui/PaidCategoryPlacements'
 
+import { DirectoryDiscoveryAnalytics } from '@/components/analytics/DirectoryDiscoveryAnalytics'
+import { trackDirectoryEvent } from '@/lib/directory-analytics-client'
+import { analyticsCategorySlug, resultCountBucket } from '@/lib/directory-analytics'
+
 const ALL = 'All'
 const PRICING_OPTIONS = [ALL, 'Free', 'Freemium', 'Paid'] as const
 
@@ -56,11 +60,22 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
   const activePricing = pricing ? pricing[0].toUpperCase() + pricing.slice(1) : ALL
   const isFiltering = Boolean(q || category || pricing)
 
-  function commit(next: DirectoryFilters) {
+  function commit(next: DirectoryFilters, interaction: 'search' | 'filter' = 'filter') {
     const labels = categories.filter(cat => cat !== ALL)
     const normalized = parseDirectoryFilters(next, labels)
     const navigation = directoryNavigation(window.location.href, normalized, labels)
-    if (navigation) router[navigation.method](navigation.href, { scroll: false })
+    if (navigation) {
+      router[navigation.method](navigation.href, { scroll: false })
+      const source = 'directory'
+      const count = filterDirectoryTools(rankedTools, normalized).length
+      const active_filters = Number(Boolean(normalized.q)) + Number(Boolean(normalized.category)) + Number(Boolean(normalized.pricing))
+      if (interaction === 'search' && normalized.q) trackDirectoryEvent('directory_search', { source, interaction_type: 'submit', result_bucket: resultCountBucket(count) })
+      const changed = (['q','category','pricing'] as const).filter(key => normalized[key] !== initialFilters[key])
+      if (normalized.category && normalized.category !== category) trackDirectoryEvent('directory_category_select', { source, category_slug: analyticsCategorySlug(normalized.category) })
+      trackDirectoryEvent('directory_filter_change', { source, filter_type: changed.length > 1 ? 'all' : changed[0] === 'q' ? 'search' : changed[0],
+        action: active_filters === 0 ? 'clear' : changed.length === 1 && !normalized[changed[0]] ? 'remove' : 'apply', active_filters })
+      if (count === 0) trackDirectoryEvent('directory_zero_results', { source })
+    }
     setSearch(normalized.q)
   }
 
@@ -75,6 +90,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
 
   return (
     <div data-directory-ready={interactive} className="max-w-5xl mx-auto px-0 border-x border-border">
+      <DirectoryDiscoveryAnalytics source="directory" />
 
       {/* PAGE HEADER */}
       <div className="px-6 py-5 border-b-2 border-ink flex items-end justify-between">
@@ -92,7 +108,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
       </div>
 
       {/* SEARCH BAR */}
-      <form action="/directory" method="get" role="search" className="px-6 py-4 border-b border-border" onSubmit={event => { event.preventDefault(); commit({ q: search, category, pricing }) }}>
+      <form action="/directory" method="get" role="search" className="px-6 py-4 border-b border-border" onSubmit={event => { event.preventDefault(); commit({ q: search, category, pricing }, 'search') }}>
         {category && <input type="hidden" name="category" value={category} />}
         {pricing && <input type="hidden" name="pricing" value={pricing} />}
         <label htmlFor="directory-search" className="block text-xs text-ink-3 mb-2">Search tools</label>
@@ -235,6 +251,7 @@ function ToolCard({ tool, i, rank }: { tool: typeof TOOLS[number]; i: number; ra
     <article className={`min-w-0 p-4 border-b border-border ${i % 4 !== 3 ? 'md:border-r' : ''}`}>
       <Link
         href={`/tools/${tool.slug}`}
+        data-directory-tool={tool.slug}
         aria-label={`View details for ${tool.name}`}
         className="block min-w-0 card-hover hover:bg-paper-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2"
       >
