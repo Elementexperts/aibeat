@@ -9,6 +9,7 @@ import { ToolLogo } from '@/components/ui/ToolLogo'
 import { ToolShareLinks } from '@/components/ui/ToolShareLinks'
 import { ToolAffiliateOffer } from '@/components/ui/ToolAffiliateOffer'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
+import { isTranscriptionPick, TRANSCRIPTION_ALTERNATIVES, TRANSCRIPTION_GUIDE_PATH, TRANSCRIPTION_PICKS, TRANSCRIPTION_PRICING_CHECKED } from '@/lib/transcription-guide'
 import { PaidListingDisclosure } from '@/components/ui/PaidListingDisclosure'
 import placementRegistry from '@/data/paid-placements.json'
 import { validatePaidPlacements } from '@/lib/paid-placements'
@@ -26,6 +27,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default function ToolPage({ params }: { params: { slug: string } }) {
   const tool = getToolBySlug(params.slug)
   if (!tool) notFound()
+  const guideSlug = isTranscriptionPick(tool.slug) ? tool.slug : null
+  const guidePick = guideSlug ? TRANSCRIPTION_PICKS[guideSlug] : null
+  const pricing = guidePick?.plan ?? tool.pricing
+  const alternatives = guideSlug ? TRANSCRIPTION_ALTERNATIVES[guideSlug] : tool.alternatives
   const relatedNews = getArticles().filter(article => articleMentionsTool(article, tool)).slice(0, 3)
   const hasAffiliateLink = tool.affiliateUrl !== tool.websiteUrl
   const paidPlacement = validatePaidPlacements(placementRegistry).find(p => p.toolSlug === tool.slug)
@@ -63,7 +68,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
                   tool.pricingType === 'free' ? 'bg-beat-green-light text-beat-green' :
                   tool.pricingType === 'freemium' ? 'bg-yellow-50 text-yellow-700' :
                   'bg-paper-3 text-ink-2'
-                }`}>{tool.pricing}</span>
+                }`}>{pricing}</span>
               </div>
             </div>
           </div>
@@ -75,10 +80,17 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           )}
 
           <p className="text-sm mb-4"><Link href={`/directory?category=${encodeURIComponent(tool.category)}`} className="underline">Explore {tool.category} tools</Link></p>
+          {guidePick && (
+            <div className="mb-5 space-y-2 border border-border p-4 text-sm text-ink-2">
+              <p><strong>Editorial overview:</strong> Based on published product information, not hands-on testing.</p>
+              <p><a href={guidePick.source} className="underline">Provider pricing</a> checked <time dateTime={TRANSCRIPTION_PRICING_CHECKED}>December 3, 2026</time>.</p>
+              <p><Link href={TRANSCRIPTION_GUIDE_PATH} className="font-semibold text-beat-red underline">Compare transcription and subtitle tools</Link></p>
+            </div>
+          )}
           {relatedNews.length > 0 && <section className="mb-6"><h2 className="font-serif text-xl mb-2">Related news</h2><ul>{relatedNews.map(article => <li key={article.slug}><Link className="text-sm underline" href={`/news/${article.slug}`}>{article.title}</Link></li>)}</ul></section>}
           {/* Quick Verdict */}
           <div className="bg-paper-2 border border-border p-4 mb-6">
-            <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-2">{tool.rating === null ? 'Product overview' : 'Quick verdict'}</div>
+            <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-2">{tool.rating === null || guidePick ? 'Product overview' : 'Quick verdict'}</div>
             <p className="text-sm text-ink-2 leading-relaxed">{tool.description}</p>
           </div>
 
@@ -120,7 +132,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
             <div>
               <div className="text-white text-sm font-semibold mb-0.5">Try {tool.name}</div>
               <div className="text-ink-4 text-xs">
-                {tool.pricing} · {hasAffiliateLink ? 'Affiliate link — we earn a commission' : 'Official website'}
+                {pricing} · {hasAffiliateLink ? 'Affiliate link — we earn a commission' : 'Official website'}
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -158,7 +170,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           {/* Alternatives */}
           <div className="border border-border p-4">
             <div className="section-label">Alternatives to {tool.name}</div>
-            {tool.alternatives.map((alt) => {
+            {alternatives.map((alt) => {
               const altTool = TOOLS.find(t => t.slug === alt)
               if (!altTool) return null
               return (
@@ -167,7 +179,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
                     <ToolLogo tool={altTool} className="w-7 h-7 rounded text-xs" imageClassName="p-1" />
                     <div>
                       <div className="text-xs font-medium">{altTool.name}</div>
-                      <div className="text-[10px] text-ink-4">{altTool.pricing}</div>
+                      <div className="text-[10px] text-ink-4">{guidePick && isTranscriptionPick(alt) ? TRANSCRIPTION_PICKS[alt].fit : altTool.pricing}</div>
                     </div>
                   </div>
                 </Link>

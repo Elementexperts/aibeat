@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { TOOLS } from '@/lib/data'
+import { TRANSCRIPTION_GUIDE_PATH, TRANSCRIPTION_GUIDE_TITLE } from '@/lib/transcription-guide'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/categories' },
@@ -20,6 +21,10 @@ export default function CategoriesPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Categories</p>
         <h1 className="mt-4 text-5xl font-black text-white md:text-6xl">Explore AI tools by workflow</h1>
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <Link href={TRANSCRIPTION_GUIDE_PATH} className="premium-card p-6">
+            <h2 className="text-2xl font-black text-white">{TRANSCRIPTION_GUIDE_TITLE}</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-400">Compare transcript exports, subtitles, and captioned clips in one guide.</p>
+          </Link>
           {categories.map((item) => (
             <Link key={item.category} href={`/directory?category=${encodeURIComponent(item.category)}`} className="premium-card p-6">
               <div className="flex items-center justify-between gap-4">

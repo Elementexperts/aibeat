@@ -4,6 +4,7 @@ import test from 'node:test'
 import { existsSync, readFileSync } from 'node:fs'
 import { TOOLS } from '../lib/data'
 import { toolMetadata } from '../lib/tool-seo'
+import { TRANSCRIPTION_GUIDE_PATH, TRANSCRIPTION_PICKS } from '../lib/transcription-guide'
 import evidence from './fixtures/bing-seo-before.json'
 
 function decode(value: string) {
@@ -25,7 +26,10 @@ test('production HTML has the expected bounded tool metadata and semantic logo A
       const tag = html.match(new RegExp('<meta ' + property + ' content="([^"]*)"'))
       assert.equal(decode(tag![1]), description, tool.slug)
     }
-    if (tool.logoUrl) assert.ok(html.includes('alt="' + tool.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + ' logo"'), tool.slug)
+    if (tool.logoUrl) {
+      const altTexts = Array.from(html.matchAll(/<img\b[^>]*\balt="([^"]*)"/g), match => decode(match[1]))
+      assert.ok(altTexts.includes(tool.name + ' logo'), tool.slug)
+    }
     descriptions.add(description)
   }
   assert.equal(descriptions.size, TOOLS.length)
@@ -45,4 +49,21 @@ test('rendered images on supplied static pages retain ALT, including decorative 
   }
   assert.ok(pages >= 40, 'Missing production HTML; run npm run build first')
   assert.ok(images > 0)
+})
+
+test('built workflow guide is linked, indexable, and contains five tracked profile links', () => {
+  const html = readFileSync('.next/server/app' + TRANSCRIPTION_GUIDE_PATH + '.html', 'utf8')
+  const canonical = 'https://www.aibeat.dev' + TRANSCRIPTION_GUIDE_PATH
+  assert.ok(html.includes('<link rel="canonical" href="' + canonical + '"'))
+  assert.match(html, /<meta name="robots" content="index, follow"/)
+  assert.match(html, /<h1[^>]*>AI Transcription &amp; Subtitle Tools<\/h1>/)
+  const categories = readFileSync('.next/server/app/categories.html', 'utf8')
+  assert.ok(categories.includes('href="' + TRANSCRIPTION_GUIDE_PATH + '"'))
+  for (const slug of Object.keys(TRANSCRIPTION_PICKS)) {
+    assert.ok(html.includes('href="/tools/' + slug + '"'))
+    assert.ok(html.includes('data-directory-tool="' + slug + '"'))
+    const profile = readFileSync('.next/server/app/tools/' + slug + '.html', 'utf8')
+    assert.ok(profile.includes('href="' + TRANSCRIPTION_GUIDE_PATH + '"'))
+    assert.ok(profile.includes('Provider pricing'))
+  }
 })

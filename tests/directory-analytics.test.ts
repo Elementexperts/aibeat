@@ -93,3 +93,26 @@ test('encoded or case-variant discovery paths cannot bypass tracking gates', asy
   assert.equal(directoryAnalyticsPath('/tools/'), '/tools')
   assert.equal(directoryAnalyticsPath('/news'), null)
 })
+
+test('guide analytics reuse the consent gate and only emit curated tool clicks', async () => {
+  const { directoryAnalyticsPath } = await import('../lib/directory-analytics')
+  const path = '/categories/ai-transcription-subtitles'
+  assert.equal(directoryAnalyticsPath(path.toUpperCase() + '/'), path)
+  const f = fixture()
+  f.options.toolSlugs.add('blablascribe')
+  f.options.categorySlugs.add('ai-video')
+  const click = { source: 'transcription_guide', tool_slug: 'blablascribe', category_slug: 'ai-video' }
+  f.consent('unknown')
+  assert.equal(f.emit('directory_tool_click', click), false)
+  f.consent('granted')
+  assert.equal(f.emit('directory_view', { source: 'transcription_guide' }), false)
+  assert.equal(f.emit('directory_tool_click', { ...click, tool_slug: 'chatgpt' }), false)
+  assert.equal(f.emit('directory_tool_click', { ...click, q: 'not permitted' }), false)
+  assert.equal(f.emit('directory_tool_click', { ...click, listing_position: 1 }), false)
+  assert.equal(f.emit('directory_tool_click', click), true)
+  assert.deepEqual(f.sent, [['directory_tool_click', {
+    source: 'transcription_guide', event_category: 'directory_discovery',
+    page_location: 'https://www.aibeat.dev' + path, page_referrer: '',
+    tool_slug: 'blablascribe', category_slug: 'ai-video',
+  }]])
+})
