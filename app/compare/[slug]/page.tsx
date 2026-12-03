@@ -33,7 +33,7 @@ export default function ComparisonPage({ params }: { params: { slug: string } })
   const relatedComparisons = COMPARISONS.filter((c) => comp.related.includes(c.slug))
 
   return (
-    <div className="max-w-5xl mx-auto px-0 border-x border-border">
+    <div className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
 
       {/* BREADCRUMB */}
       <div className="font-mono text-[11px] text-ink-4 px-6 py-4 border-b border-border flex items-center gap-2">

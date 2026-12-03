@@ -16,7 +16,7 @@ export default function FreeToolsPage() {
   const freemium = TOOLS.filter((t) => t.pricingType === 'freemium')
 
   return (
-    <div className="max-w-5xl mx-auto px-0 border-x border-border">
+    <div className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
 
       {/* PAGE HEADER */}
       <div className="px-6 py-5 border-b-2 border-ink flex items-end justify-between">

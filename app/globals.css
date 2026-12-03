@@ -4,6 +4,7 @@
 
 :root {
   --aibeat-bg: #07080b;
+  --editorial-canvas: #0b0e14;
   --aibeat-bg-elevated: #0d0f14;
   --aibeat-surface: #13161d;
   --aibeat-card: rgba(255, 255, 255, 0.035);
@@ -26,6 +27,7 @@
 
 :root[data-site-theme='light'] {
   --aibeat-bg: #f7f8fb;
+  --editorial-canvas: #fff;
   --aibeat-bg-elevated: #ffffff;
   --aibeat-surface: #edf1f7;
   --aibeat-card: rgba(15, 23, 42, 0.045);
@@ -252,9 +254,84 @@
   :root[data-site-theme='light'] footer .bg-white\/\[0\.04\] {
     background-color: rgba(255, 255, 255, 0.74) !important;
   }
-  body > main > div:not(.dark-page) {
+  body > main > div:not(.dark-page, .editorial-page) {
     @apply bg-paper text-ink;
   }
+}
+
+/* Only opt-in editorial routes change the outer canvas. Keep the reading
+   column constrained without a light panel or vertical seams at its edges. */
+:root body:has(> main > .editorial-page) {
+  background: var(--editorial-canvas);
+}
+body:has(> main > .editorial-page) > :is(main, nav, footer, [data-site-topbar]) {
+  background-color: var(--editorial-canvas) !important;
+}
+.editorial-page {
+  --editorial-ink-rgb: 247 248 250;
+  --editorial-ink-2-rgb: 218 226 239;
+  --editorial-ink-3-rgb: 182 196 216;
+  --editorial-ink-4-rgb: 165 180 202;
+  --editorial-paper-rgb: 11 14 20;
+  --editorial-paper-2-rgb: 20 26 37;
+  --editorial-paper-3-rgb: 30 40 56;
+  --editorial-border-rgb: 52 64 83;
+  --editorial-border-strong-rgb: 104 124 151;
+  --editorial-red-rgb: 253 163 145;
+  --editorial-red-tint-rgb: 64 32 35;
+  --editorial-green-rgb: 134 239 172;
+  --editorial-green-tint-rgb: 21 52 43;
+  --editorial-blue-rgb: 147 197 253;
+  --editorial-blue-tint-rgb: 25 46 77;
+  --editorial-action-panel: #202a3a;
+  --editorial-action-panel-alt: #273447;
+  background-color: var(--editorial-canvas);
+  border-inline-width: 0;
+  color: var(--aibeat-text);
+}
+:root[data-site-theme='light'] .editorial-page {
+  --editorial-ink-rgb: 15 23 42;
+  --editorial-ink-2-rgb: 45 55 72;
+  --editorial-ink-3-rgb: 71 85 105;
+  --editorial-ink-4-rgb: 81 94 113;
+  --editorial-paper-rgb: 255 255 255;
+  --editorial-paper-2-rgb: 244 246 250;
+  --editorial-paper-3-rgb: 232 237 245;
+  --editorial-border-rgb: 218 225 236;
+  --editorial-border-strong-rgb: 120 136 157;
+  --editorial-red-rgb: 185 46 9;
+  --editorial-red-tint-rgb: 255 241 238;
+  --editorial-green-rgb: 26 107 60;
+  --editorial-green-tint-rgb: 234 245 239;
+  --editorial-blue-rgb: 26 58 138;
+  --editorial-blue-tint-rgb: 238 242 251;
+  --editorial-action-panel: #0f172a;
+  --editorial-action-panel-alt: #1e293b;
+}
+/* White-on-solid actions are distinct from theme-colored editorial text. */
+.editorial-page :is(.bg-ink, .hover\:bg-ink:hover) {
+  background-color: var(--editorial-action-panel);
+}
+.editorial-page :is(.bg-ink-2, .hover\:bg-ink-2:hover) {
+  background-color: var(--editorial-action-panel-alt);
+}
+.editorial-page :is(.bg-beat-red, .hover\:bg-beat-red:hover) {
+  background-color: #b92e09;
+}
+.editorial-page .hover\:bg-red-700:hover {
+  background-color: #b91c1c;
+}
+:root:not([data-site-theme='light']) .editorial-page .text-cyan-700 {
+  color: #67e8f9;
+}
+:root:not([data-site-theme='light']) .editorial-page .text-yellow-800 {
+  color: #fde68a;
+}
+:root:not([data-site-theme='light']) .editorial-page .bg-yellow-50 {
+  background-color: #3d321b;
+}
+:root:not([data-site-theme='light']) .editorial-page .text-yellow-700 {
+  color: #fde68a;
 }
 
 /* Article body content rendering */

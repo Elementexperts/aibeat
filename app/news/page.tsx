@@ -54,7 +54,7 @@ export default async function NewsPage({
 
   if (articles.length === 0) {
     return (
-      <div className="max-w-5xl mx-auto px-6 py-20 text-center">
+      <div className="editorial-page max-w-5xl mx-auto px-6 py-20 text-center">
         <h1 className="display-section text-ink mb-4">First articles coming soon</h1>
         <p className="text-ink-3 text-sm">The automation runs 3x daily - check back shortly.</p>
       </div>
@@ -81,7 +81,7 @@ export default async function NewsPage({
   const activeLabel = selectedCategory ? CATEGORY_LABELS[selectedCategory] : 'All News'
 
   return (
-    <div className="max-w-5xl mx-auto px-0 border-x border-border">
+    <div className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
       <div className="px-6 py-5 border-b-2 border-ink flex items-end justify-between gap-5">
         <div>
           <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-1">

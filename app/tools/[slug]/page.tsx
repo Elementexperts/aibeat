@@ -36,7 +36,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
   const paidPlacement = validatePaidPlacements(placementRegistry).find(p => p.toolSlug === tool.slug)
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-8">
+    <div className="editorial-page max-w-5xl mx-auto px-6 py-8">
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([toolSchema(tool), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Directory', path: '/directory' }, { name: tool.name, path: `/tools/${tool.slug}` }])]) }} />
       {/* BREADCRUMB */}

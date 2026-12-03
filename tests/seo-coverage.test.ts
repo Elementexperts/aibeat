@@ -128,3 +128,44 @@ test('white action labels contrast against every gradient stop even with the shi
     assert.ok(contrastRatio('#ffffff', '#' + bright) >= 4.5, stop)
   }
 })
+
+test('editorial routes opt in to a shared full-width canvas without changing the homepage', () => {
+  const editorialFiles = [
+    'components/ui/DirectoryClient.tsx', 'app/tools/page.tsx', 'app/tools/[slug]/page.tsx', 'app/news/page.tsx',
+    'app/news/[slug]/page.tsx', 'app/news/best-ai-writing-tools-2026/page.tsx', 'app/compare/page.tsx',
+    'app/compare/[slug]/page.tsx', 'app/free-tools/page.tsx', 'app/free-tools/roi-calculator/page.tsx',
+    'app/newsletter/page.tsx', 'app/unsubscribe/page.tsx', 'app/affiliate-disclosure/page.tsx', 'app/privacy/page.tsx',
+    'app/categories/ai-transcription-subtitles/page.tsx',
+  ]
+  for (const file of editorialFiles) assert.match(readFileSync(file, 'utf8'), /className="editorial-page\b/, file)
+  for (const file of ['app/page.tsx', 'app/marketing/page.tsx', 'app/business/page.tsx']) {
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /className="editorial-page\b/, file)
+  }
+  const css = readFileSync('app/globals.css', 'utf8')
+  assert.match(css, /body:has\(> main > \.editorial-page\)\s*\{\s*background: var\(--editorial-canvas\)/)
+  assert.match(css, /body:has\(> main > \.editorial-page\) > :is\(main, nav, footer, \[data-site-topbar\]\)/)
+})
+
+test('editorial text colors have readable contrast on each surface in both themes', () => {
+  const css = readFileSync('app/globals.css', 'utf8')
+  const styles = [
+    css.match(/^\.editorial-page\s*\{([^}]+)\}/m)?.[1],
+    css.match(/^:root\[data-site-theme='light'\] \.editorial-page\s*\{([^}]+)\}/m)?.[1],
+  ]
+  for (const s of styles) {
+    assert.ok(s)
+    const lookup = (token: string) => {
+      const rgb = s.match(new RegExp('--editorial-' + token + '-rgb: (\\d+ \\d+ \\d+);'))?.[1]
+      assert.ok(rgb, token)
+      return '#' + rgb.split(' ').map(channel => Number(channel).toString(16).padStart(2, '0')).join('')
+    }
+    for (const surface of ['paper', 'paper-2', 'paper-3']) {
+      for (const ink of ['ink', 'ink-2', 'ink-3', 'ink-4', 'red', 'green', 'blue']) {
+        assert.ok(contrastRatio(lookup(ink), lookup(surface)) >= 4.5, ink + ' on ' + surface)
+      }
+    }
+    for (const accent of ['red', 'green', 'blue']) {
+      assert.ok(contrastRatio(lookup(accent), lookup(accent + '-tint')) >= 4.5)
+    }
+  }
+})

@@ -90,7 +90,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
   }, [isFiltering, rankedTools])
 
   return (
-    <div data-directory-ready={interactive} className="max-w-5xl mx-auto px-0 border-x border-border">
+    <div data-directory-ready={interactive} className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
       <DirectoryDiscoveryAnalytics source="directory" />
 
       {/* PAGE HEADER */}

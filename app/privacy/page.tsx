@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-5xl mx-auto px-6 py-10 border-x border-border min-h-screen">
+    <div className="editorial-page max-w-5xl mx-auto px-6 py-10 border-x border-border min-h-screen">
       <div className="max-w-2xl mx-auto">
 
         <div className="font-mono text-[11px] text-ink-4 mb-6 flex items-center gap-2">
