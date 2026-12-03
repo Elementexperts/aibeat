@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 function ScoreBadge({ score }: { score: number }) {
   const stars = Array.from({ length: 5 }, (_, i) => i < Math.floor(score) ? '★' : '☆').join('')
   return (
-    <span className="text-yellow-500 text-sm">{stars} <span className="font-mono text-xs">{score}</span></span>
+    <span className="text-yellow-800 text-sm">{stars} <span className="font-mono text-xs">{score}</span></span>
   )
 }
 
@@ -206,7 +206,7 @@ export default function ComparisonPage({ params }: { params: { slug: string } })
             {[comp.toolA, comp.toolB].map((tool, idx) => (
               <div key={tool.slug} className={`bg-ink p-5 ${idx === 0 ? 'md:border-r border-ink-3' : ''}`}>
                 <div className="text-white text-xs font-semibold mb-0.5">Try {tool.name}</div>
-                <div className="text-ink-4 text-[11px] mb-3">{tool.pricing} · Affiliate link</div>
+                <div className="text-slate-300 text-[11px] mb-3">{tool.pricing} · Affiliate link</div>
                 <a
                   href={tool.affiliateUrl}
                   target="_blank"
@@ -244,7 +244,7 @@ export default function ComparisonPage({ params }: { params: { slug: string } })
           {/* Newsletter */}
           <div className="bg-ink p-4 text-white">
             <div className="font-serif text-lg font-bold mb-1">Get the daily brief</div>
-            <p className="text-xs text-ink-4 mb-3">AI news + top tools every morning. Free.</p>
+            <p className="text-xs text-slate-300 mb-3">AI news + top tools every morning. Free.</p>
             <SubscribeForm dark buttonLabel="Subscribe →" className="[&_div]:flex-col [&_div]:gap-2 [&_button]:w-full [&_input]:w-full" />
           </div>
 

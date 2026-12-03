@@ -17,7 +17,7 @@ export default function BusinessDemoPage({ searchParams }: { searchParams: { vie
 
   return (
     <>
-      <div className="dark-page border-b border-cyan-300/20 bg-[#0b1117] text-white">
+      <div className="dark-page border-b border-cyan-300/20 bg-[var(--aibeat-bg)] text-white">
         <div className="site-shell flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-100">Interactive demo</p>

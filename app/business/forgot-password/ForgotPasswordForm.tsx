@@ -25,7 +25,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <section className="w-full max-w-md rounded-lg border border-white/10 bg-[#101820] p-6 text-white">
+    <section className="w-full max-w-md rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-6 text-white">
       <h1 className="text-3xl font-black">Reset your password</h1>
       <p className="mt-3 text-sm leading-6 text-slate-400">Enter your work email and we will send a password reset link if an account can receive one.</p>
       {sent ? (

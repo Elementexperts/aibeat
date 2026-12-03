@@ -10,8 +10,8 @@ module.exports = {
         ink: {
           DEFAULT: '#0a0a0a',
           2: '#2d2d2d',
-          3: '#666666',
-          4: '#999999',
+          3: '#514e4b',
+          4: '#625e58',
         },
         paper: {
           DEFAULT: '#f8f7f4',
@@ -19,7 +19,7 @@ module.exports = {
           3: '#e5e0d8',
         },
         beat: {
-          red: '#d4380d',
+          red: '#b92e09',
           'red-light': '#fff1ee',
           green: '#1a6b3c',
           'green-light': '#eaf5ef',

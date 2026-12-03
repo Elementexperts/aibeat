@@ -42,7 +42,7 @@ const plans = [
 
 export default function BusinessPricingPage() {
   return (
-    <main className="dark-page min-h-screen bg-[#0b1117] text-white">
+    <main className="dark-page min-h-screen bg-[var(--aibeat-bg)] text-white">
       <nav className="border-b border-white/10">
         <div className="site-shell flex flex-wrap items-center justify-between gap-3 py-4">
           <Link href="/business" className="text-sm font-black uppercase tracking-[0.14em]">AIBeat Business</Link>
@@ -64,7 +64,7 @@ export default function BusinessPricingPage() {
 
       <section className="site-shell grid gap-4 pb-16 lg:grid-cols-4">
         {plans.map((plan) => (
-          <article key={plan.id} className={`relative rounded-lg border p-5 ${plan.badge ? 'border-emerald-300/40 bg-emerald-300/[0.08]' : 'border-white/10 bg-[#101820]'}`}>
+          <article key={plan.id} className={`relative rounded-lg border p-5 ${plan.badge ? 'border-emerald-300/40 bg-emerald-300/[0.08]' : 'border-white/10 bg-[var(--aibeat-surface)]'}`}>
             {plan.badge && <span className="absolute right-4 top-4 rounded-md bg-emerald-400 px-2 py-1 text-xs font-black text-slate-950">{plan.badge}</span>}
             <h2 className="text-2xl font-black">{plan.name}</h2>
             <p className="mt-3 text-3xl font-black text-emerald-100">{plan.price}</p>
@@ -100,7 +100,7 @@ export default function BusinessPricingPage() {
               ['Is there a free trial?', 'Not yet. The public interactive demo is the exploration path before account creation.'],
               ['What happens after requesting access?', 'You create an account, verify email if required, complete organization onboarding, and AIBeat can follow up on guided setup.'],
             ].map(([question, answer]) => (
-              <div key={question} className="rounded-lg border border-white/10 bg-[#101820] p-5">
+              <div key={question} className="rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-5">
                 <h3 className="font-black">{question}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-400">{answer}</p>
               </div>

@@ -8,6 +8,8 @@ import { middleware } from '../middleware'
 import { privateBusinessRobots } from '../lib/business/metadata'
 import { BUSINESS_PRIVATE_PREFIXES, BUSINESS_AUTHENTICATED_PATHS } from '../lib/business/routes'
 import { generateMetadata as directoryMetadata } from '../app/directory/page'
+import { readableLogoColors } from '../lib/logo-contrast'
+import { TOOLS } from '../lib/data'
 
 function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)])
@@ -68,5 +70,61 @@ test('unauthenticated workspace requests redirect to sign-in without exposing wo
   } finally {
     if (saved === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL
     else process.env.NEXT_PUBLIC_SUPABASE_URL = saved
+  }
+})
+
+function contrastRatio(a: string, b: string): number {
+  function luminance(hex: string) {
+    const expanded = hex.slice(1).replace(/^(.)(.)(.)$/, '$1$1$2$2$3$3')
+    const channels = [0, 2, 4].map(index => {
+      const x = Number.parseInt(expanded.slice(index, index + 2), 16) / 255
+      return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4
+    })
+    return channels.reduce((sum, x, i) => sum + x * [.2126, .7152, .0722][i], 0)
+  }
+  const values = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (values[0] + .05) / (values[1] + .05)
+}
+
+test('fallback tool initials meet the normal-text contrast threshold for all catalog colors', () => {
+  for (const color of ['#111', '#fff', '#777777', 'invalid', ...TOOLS.map(tool => tool.logo)]) {
+    const pair = readableLogoColors(color)
+    assert.ok(contrastRatio(pair.color, pair.background) >= 4.5, color)
+  }
+  assert.deepEqual(readableLogoColors('invalid'), { background: '#1e293b', color: '#ffffff' })
+})
+
+test('core modern body, muted copy, and link colors remain readable on theme surfaces', () => {
+  const css = readFileSync('app/globals.css', 'utf8')
+  const palettes = [
+    css.match(/:root\s*\{([^}]+)\}/)?.[1],
+    css.match(/:root\[data-site-theme='light'\]\s*\{([^}]+)\}/)?.[1],
+  ]
+  for (const palette of palettes) {
+    assert.ok(palette)
+    const get = (token: string) => palette.match(new RegExp('--aibeat-' + token + ': (#(?:[a-f0-9]{6}));', 'i'))?.[1]
+    for (const fore of ['text', 'text-secondary', 'link-accent']) {
+      const fg = get(fore)
+      assert.ok(fg, fore)
+      for (const back of ['bg', 'surface', 'bg-elevated']) {
+        const bg = get(back)
+        assert.ok(bg, back)
+        assert.ok(contrastRatio(fg, bg) >= 4.5, fore + ' on ' + back)
+      }
+    }
+  }
+})
+
+test('white action labels contrast against every gradient stop even with the shine overlay', () => {
+  const css = readFileSync('app/globals.css', 'utf8')
+  const gradient = css.match(/--aibeat-action-gradient: ([^;]+);/)?.[1]
+  assert.ok(gradient)
+  const stops = gradient.match(/#[a-f0-9]{6}/g) ?? []
+  assert.equal(stops.length, 3)
+  for (const stop of stops) {
+    // Conservatively stack 4% base highlight with the peak 10% shine.
+    const bright = [1, 3, 5].map(i => Math.ceil(255 * .136 + Number.parseInt(stop.slice(i, i + 2), 16) * .864))
+      .map(channel => channel.toString(16).padStart(2, '0')).join('')
+    assert.ok(contrastRatio('#ffffff', '#' + bright) >= 4.5, stop)
   }
 })

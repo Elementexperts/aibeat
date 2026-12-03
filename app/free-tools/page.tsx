@@ -37,11 +37,11 @@ export default function FreeToolsPage() {
       <div className="bg-ink px-6 py-5 border-b-2 border-ink">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-1">New tool</div>
+            <div className="font-mono text-[10px] text-slate-300 uppercase tracking-widest mb-1">New tool</div>
             <h2 className="font-serif text-lg font-bold text-white leading-tight mb-1">
               ROI Calculator — Is a Paid Tool Worth It?
             </h2>
-            <p className="text-xs text-ink-4">
+            <p className="text-xs text-slate-300">
               Enter your hourly rate + time saved and we&apos;ll tell you if it pays for itself.
             </p>
           </div>
@@ -123,11 +123,11 @@ export default function FreeToolsPage() {
             <h3 className="font-serif text-xl font-bold mb-1.5 leading-tight">
               The AI Beat.<br />Daily.
             </h3>
-            <p className="text-xs text-ink-4 mb-4 leading-relaxed">
+            <p className="text-xs text-slate-300 mb-4 leading-relaxed">
               Get free tool picks every morning. Join 8,400+ founders.
             </p>
             <SubscribeForm dark buttonLabel="Get the daily brief →" className="[&_div]:flex-col [&_div]:gap-2 [&_button]:w-full [&_input]:w-full" />
-            <p className="font-mono text-[10px] text-ink-4 mt-2">Free. No spam. Unsubscribe anytime.</p>
+            <p className="font-mono text-[10px] text-slate-300 mt-2">Free. No spam. Unsubscribe anytime.</p>
           </div>
 
           {/* Trending */}

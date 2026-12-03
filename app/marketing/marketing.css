@@ -10,7 +10,7 @@
   --blue-pale: #eff4ff;
   --text: #0a0c14;
   --muted: #5a5e72;
-  --muted-light: #9499b0;
+  --muted-light: #5a5e72;
   --border: #e4e7f0;
   --border-dark: rgba(255,255,255,0.1);
   --ff-serif: var(--font-display, Georgia), serif;
@@ -187,7 +187,7 @@
 }
 .marketing-page .quote-strip cite {
   font-size: 13px;
-  color: rgba(255,255,255,0.4);
+  color: #fff;
   font-style: normal;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -244,13 +244,13 @@
   padding: 40px 32px;
   position: relative;
 }
-.marketing-page .plan.featured { background: var(--blue); }
+.marketing-page .plan.featured { background: var(--blue-dark); }
 .marketing-page .plan-badge {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.7);
+  color: #fff;
   margin-bottom: 20px;
   display: block;
 }
@@ -263,7 +263,7 @@
   margin-bottom: 10px;
   display: block;
 }
-.marketing-page .plan.featured .plan-name { color: rgba(255,255,255,0.7); }
+.marketing-page .plan.featured .plan-name { color: #fff; }
 .marketing-page .plan-headline {
   font-family: var(--ff-serif);
   font-size: 19px;
@@ -282,14 +282,14 @@
 }
 .marketing-page .plan.featured .plan-amount { color: #fff; }
 .marketing-page .plan-period { font-size: 14px; color: var(--muted); margin-left: 4px; }
-.marketing-page .plan.featured .plan-period { color: rgba(255,255,255,0.6); }
+.marketing-page .plan.featured .plan-period { color: #fff; }
 .marketing-page .plan-renewal { font-size: 13px; color: var(--muted-light); margin-top: 4px; margin-bottom: 28px; }
-.marketing-page .plan.featured .plan-renewal { color: rgba(255,255,255,0.55); }
+.marketing-page .plan.featured .plan-renewal { color: #fff; }
 .marketing-page .plan-rule { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
 .marketing-page .plan.featured .plan-rule { border-color: rgba(255,255,255,0.2); }
 .marketing-page .feature-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 36px; }
 .marketing-page .feature-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
-.marketing-page .plan.featured .feature-list li { color: rgba(255,255,255,0.8); }
+.marketing-page .plan.featured .feature-list li { color: #fff; }
 .marketing-page .feature-list li::before { content: '--'; color: var(--blue); flex-shrink: 0; font-weight: 600; }
 .marketing-page .plan.featured .feature-list li::before { color: rgba(255,255,255,0.5); }
 .marketing-page .plan-cta {

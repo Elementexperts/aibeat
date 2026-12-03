@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { readableLogoColors } from '@/lib/logo-contrast'
 
 type ToolLogoData = {
   name: string
@@ -21,8 +22,8 @@ export function ToolLogo({ tool, className = 'w-9 h-9 rounded-md text-sm', image
 
   return (
     <div
-      className={`flex items-center justify-center font-bold text-white shrink-0 overflow-hidden ${showImage ? 'bg-white border border-border' : ''} ${className}`}
-      style={showImage ? undefined : { background: tool.logo }}
+      className={`flex items-center justify-center font-bold shrink-0 overflow-hidden ${showImage ? 'bg-white border border-border' : ''} ${className}`}
+      style={showImage ? undefined : readableLogoColors(tool.logo)}
       aria-label={showImage ? undefined : `${tool.name} logo`}
     >
       {showImage ? (

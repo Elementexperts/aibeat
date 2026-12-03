@@ -134,7 +134,7 @@ export function AISpendCalculator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-      <div className="rounded-[1.75rem] border border-white/10 bg-[#111722]/85 p-5 shadow-2xl shadow-cyan-950/20 md:p-7">
+      <div className="rounded-[1.75rem] border border-white/10 bg-[var(--aibeat-surface)] p-5 shadow-2xl shadow-cyan-950/20 md:p-7">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-300/10 text-cyan-100">
             <Calculator className="h-5 w-5" />

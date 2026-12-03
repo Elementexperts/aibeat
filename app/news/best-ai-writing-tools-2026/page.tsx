@@ -446,7 +446,7 @@ export default function BestAIWritingToolsPage() {
                         </span>
                       </td>
                       <td className="p-3 font-mono text-ink-2">{tool.pricing}</td>
-                      <td className="p-3 text-yellow-600 font-mono">★ {tool.rating}</td>
+                      <td className="p-3 text-yellow-800 font-mono">★ {tool.rating}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -470,7 +470,7 @@ export default function BestAIWritingToolsPage() {
                     <span className="font-mono text-[10px] bg-paper-3 text-ink-3 px-2 py-0.5">{tool.tagline}</span>
                   </div>
                   <div className="flex items-center gap-3 mt-1 font-mono text-[11px] text-ink-4">
-                    <span className="text-yellow-600">★ {tool.rating}</span>
+                    <span className="text-yellow-800">★ {tool.rating}</span>
                     <span>·</span>
                     <span>{tool.pricing}</span>
                     <span>·</span>
@@ -595,7 +595,7 @@ export default function BestAIWritingToolsPage() {
           {/* Newsletter */}
           <div className="bg-ink p-4 text-white">
             <div className="font-serif text-lg font-bold mb-1">Get the daily brief</div>
-            <p className="text-xs text-ink-4 mb-3">AI news + top tools every morning. Free.</p>
+            <p className="text-xs text-slate-300 mb-3">AI news + top tools every morning. Free.</p>
             <SubscribeForm dark buttonLabel="Subscribe →" className="[&_div]:flex-col [&_div]:gap-2 [&_button]:w-full [&_input]:w-full" />
           </div>
 

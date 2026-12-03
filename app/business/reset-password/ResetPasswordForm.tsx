@@ -25,7 +25,7 @@ export function ResetPasswordForm({ initialError }: { initialError?: string }) {
   }
 
   return (
-    <section className="w-full max-w-md rounded-lg border border-white/10 bg-[#101820] p-6 text-white">
+    <section className="w-full max-w-md rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-6 text-white">
       <h1 className="text-3xl font-black">Set a new password</h1>
       {done ? (
         <div className="mt-5">

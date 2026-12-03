@@ -215,8 +215,8 @@ export function BusinessWorkspace({
   }
 
   return (
-    <div className="dark-page min-h-screen bg-[#0b1117] text-white">
-      <div className="border-b border-white/10 bg-[#101820]">
+    <div className="dark-page min-h-screen bg-[var(--aibeat-bg)] text-white">
+      <div className="border-b border-white/10 bg-[var(--aibeat-surface)]">
         <div className="site-shell py-6">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
             <div className="max-w-5xl">
@@ -649,7 +649,7 @@ function Workflows({ data, runs, findings, approvals, onReviewApproval, onRunWor
         {preparedInput && <div className="rounded-lg border border-cyan-300/30 bg-cyan-300/[0.07] p-5">
           <p className="text-xs font-black uppercase tracking-[0.14em] text-cyan-100">Recommended by Ask AIBeat</p>
           <h3 className="mt-2 text-xl font-black">Lead Research &amp; Qualification</h3>
-          <label className="mt-4 block max-w-xl text-sm font-semibold text-slate-200">Prospect website<input aria-label="Prepared prospect website" value={preparedLeadUrl} onChange={(event) => { setPreparedLeadUrl(event.target.value); setPreparedError(null) }} className="mt-2 w-full rounded-md border border-white/10 bg-[#101820] px-3 py-2.5 text-sm text-white" /></label>
+          <label className="mt-4 block max-w-xl text-sm font-semibold text-slate-200">Prospect website<input aria-label="Prepared prospect website" value={preparedLeadUrl} onChange={(event) => { setPreparedLeadUrl(event.target.value); setPreparedError(null) }} className="mt-2 w-full rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2.5 text-sm text-white" /></label>
           {preparedError && <p className="mt-2 text-sm text-rose-200">{preparedError}</p>}
           <div className="mt-4"><p className="text-sm font-semibold text-white">AIBeat will:</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-300"><li>Research the prospect&apos;s public website</li><li>Compare it against Business Memory and your ICP</li><li>Calculate qualification and confidence</li><li>Identify evidence, likely needs, and risks</li><li>Prepare the recommended next action</li><li>Stop at the approval boundary before external action</li></ul></div>
           <div className="mt-5 flex flex-wrap gap-2"><Link href="/business/ask" className="rounded-md border border-white/15 px-4 py-2 text-sm font-black text-white">Back to Ask AIBeat</Link><button type="button" disabled={runningWorkflowId === 'tpl-lead-research' || !preparedLeadUrl.trim()} onClick={runPreparedLeadResearch} className="inline-flex items-center gap-2 rounded-md bg-emerald-400 px-4 py-2 text-sm font-black text-slate-950 disabled:bg-slate-700 disabled:text-slate-400"><Play className="h-4 w-4" />{runningWorkflowId === 'tpl-lead-research' ? 'Running…' : 'Run Lead Research'}</button></div>
@@ -669,7 +669,7 @@ function Workflows({ data, runs, findings, approvals, onReviewApproval, onRunWor
                 </div>
               </div>
               <div className="w-full max-w-sm space-y-2">
-              {workflow.inputs.map((input) => <label key={input.key} className="block text-xs font-semibold text-slate-300">{input.label}<input aria-label={input.label} value={workflowInputs[workflow.id]?.[input.key] ?? ''} onChange={(event) => setWorkflowInputs((current) => ({ ...current, [workflow.id]: { ...current[workflow.id], [input.key]: event.target.value } }))} placeholder={input.key === 'leadUrl' ? 'example.com' : input.label} className="mt-1 w-full rounded-md border border-white/10 bg-[#101820] px-3 py-2 text-sm text-white placeholder:text-slate-500" /></label>)}
+              {workflow.inputs.map((input) => <label key={input.key} className="block text-xs font-semibold text-slate-300">{input.label}<input aria-label={input.label} value={workflowInputs[workflow.id]?.[input.key] ?? ''} onChange={(event) => setWorkflowInputs((current) => ({ ...current, [workflow.id]: { ...current[workflow.id], [input.key]: event.target.value } }))} placeholder={input.key === 'leadUrl' ? 'example.com' : input.label} className="mt-1 w-full rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2 text-sm text-white placeholder:text-slate-500" /></label>)}
               <button type="button" disabled={workflow.status !== 'ACTIVE' || runningWorkflowId === workflow.id || workflow.inputs.some((input) => input.required && !(workflowInputs[workflow.id]?.[input.key] ?? '').trim())} onClick={() => onRunWorkflow(workflow.id, workflowInputs[workflow.id] ?? {})} className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-400 px-4 py-2 text-sm font-black text-slate-950 disabled:bg-slate-700 disabled:text-slate-400">
                 <Play className="h-4 w-4" />
                 {runningWorkflowId === workflow.id ? 'Running…' : mode === 'demo' ? 'Simulate Manual Run' : 'Manual Run'}
@@ -737,7 +737,7 @@ function WorkflowDetail({ workflow, runs, onRunWorkflow, mode }: { workflow: Ret
           <Metric label="Trigger" value={workflow.schedule ?? workflow.trigger} />
           <Metric label="Approval Boundary" value={workflow.approvalPolicy.requiredForRisks.join(', ')} />
         </div>
-        <div className="mt-5 max-w-md space-y-3">{workflow.inputs.map((input) => <label key={input.key} className="block text-xs font-semibold text-slate-300">{input.label}<input value={inputs[input.key] ?? ''} onChange={(event) => setInputs((current) => ({ ...current, [input.key]: event.target.value }))} className="mt-1 w-full rounded-md border border-white/10 bg-[#101820] px-3 py-2 text-sm text-white" /></label>)}</div>
+        <div className="mt-5 max-w-md space-y-3">{workflow.inputs.map((input) => <label key={input.key} className="block text-xs font-semibold text-slate-300">{input.label}<input value={inputs[input.key] ?? ''} onChange={(event) => setInputs((current) => ({ ...current, [input.key]: event.target.value }))} className="mt-1 w-full rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2 text-sm text-white" /></label>)}</div>
         <button type="button" disabled={workflow.status !== 'ACTIVE' || workflow.inputs.some((input) => input.required && !(inputs[input.key] ?? '').trim())} onClick={() => onRunWorkflow(workflow.id, inputs)} className="mt-5 inline-flex items-center gap-2 rounded-md bg-emerald-400 px-4 py-2 text-sm font-black text-slate-950 disabled:bg-slate-700 disabled:text-slate-400">
           <Play className="h-4 w-4" />
           {mode === 'demo' ? 'Simulate Workflow' : 'Run Workflow'}
@@ -768,7 +768,7 @@ function Agents({ selectedProfile, setSelectedProfile, demoAgentOutput, onRunAge
     <div className="space-y-6">
       <Panel title="Industry-Tailored Agents" icon={Bot}>
         <label className="text-sm font-semibold text-slate-300" htmlFor="industry-profile">What type of company are you?</label>
-        <select id="industry-profile" value={selectedProfile} onChange={(event) => setSelectedProfile(event.target.value as IndustryProfile)} className="mt-2 w-full max-w-md rounded-md border border-white/10 bg-[#101820] px-3 py-2 text-white">
+        <select id="industry-profile" value={selectedProfile} onChange={(event) => setSelectedProfile(event.target.value as IndustryProfile)} className="mt-2 w-full max-w-md rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2 text-white">
           {Object.entries(INDUSTRY_PROFILE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
@@ -825,10 +825,10 @@ function ContextView({ data, onUploadDocument, mode }: { data: ReturnType<typeof
       <Panel title="Document Ingestion" icon={UploadCloud}>
         <div className="grid gap-4 xl:grid-cols-[0.8fr_1.2fr]">
           <form action={uploadDocument} className="grid gap-3 rounded-lg border border-white/10 bg-black/20 p-4">
-            <input name="title" placeholder="Document title" className="rounded-md border border-white/10 bg-[#0b1117] px-3 py-2 text-sm text-white placeholder:text-slate-500" />
-            <input name="source" placeholder="Source, e.g. Customer success playbook" className="rounded-md border border-white/10 bg-[#0b1117] px-3 py-2 text-sm text-white placeholder:text-slate-500" />
-            <input name="sourceUrl" placeholder="Source URL (optional)" className="rounded-md border border-white/10 bg-[#0b1117] px-3 py-2 text-sm text-white placeholder:text-slate-500" />
-            <input name="file" type="file" accept=".txt,.md,.mdx,.csv,.json,.html,.htm" disabled={mode === 'demo'} className="rounded-md border border-white/10 bg-[#0b1117] px-3 py-2 text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-emerald-400 file:px-3 file:py-1.5 file:text-sm file:font-black file:text-slate-950 disabled:opacity-60" />
+            <input name="title" placeholder="Document title" className="rounded-md border border-white/10 bg-[var(--aibeat-bg)] px-3 py-2 text-sm text-white placeholder:text-slate-500" />
+            <input name="source" placeholder="Source, e.g. Customer success playbook" className="rounded-md border border-white/10 bg-[var(--aibeat-bg)] px-3 py-2 text-sm text-white placeholder:text-slate-500" />
+            <input name="sourceUrl" placeholder="Source URL (optional)" className="rounded-md border border-white/10 bg-[var(--aibeat-bg)] px-3 py-2 text-sm text-white placeholder:text-slate-500" />
+            <input name="file" type="file" accept=".txt,.md,.mdx,.csv,.json,.html,.htm" disabled={mode === 'demo'} className="rounded-md border border-white/10 bg-[var(--aibeat-bg)] px-3 py-2 text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-emerald-400 file:px-3 file:py-1.5 file:text-sm file:font-black file:text-slate-950 disabled:opacity-60" />
             <button type="submit" disabled={mode === 'demo' || !onUploadDocument} className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-400 px-3 py-2 text-sm font-black text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400">
               <UploadCloud className="h-4 w-4" />
               Upload & Index
@@ -1110,7 +1110,7 @@ function SettingsView({
         <div className="rounded-lg border border-white/10 bg-black/20 p-5">
           <h3 className="font-black">Industry Profile</h3>
           <p className="mt-2 text-sm leading-6 text-slate-400">Profile selection changes terminology, workflow defaults, KPI suggestions, scoring logic, and agent instructions.</p>
-          <select value={selectedProfile} onChange={(event) => setSelectedProfile(event.target.value as IndustryProfile)} className="mt-4 w-full rounded-md border border-white/10 bg-[#101820] px-3 py-2 text-white">
+          <select value={selectedProfile} onChange={(event) => setSelectedProfile(event.target.value as IndustryProfile)} className="mt-4 w-full rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2 text-white">
             {Object.entries(INDUSTRY_PROFILE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </div>
@@ -1129,8 +1129,8 @@ function SettingsView({
           <StatusBadge status={`${members.length} seats`} tone="cyan" />
         </div>
         <form action={inviteMember} className="mt-4 grid gap-3 md:grid-cols-[1fr_180px_auto]">
-          <input name="email" type="email" required placeholder="teammate@company.com" disabled={disabled || !onInviteMember} className="rounded-md border border-white/10 bg-[#101820] px-3 py-2 text-sm text-white placeholder:text-slate-500 disabled:cursor-not-allowed disabled:opacity-60" />
-          <select name="role" defaultValue="MEMBER" disabled={disabled || !onInviteMember} className="rounded-md border border-white/10 bg-[#101820] px-3 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-60">
+          <input name="email" type="email" required placeholder="teammate@company.com" disabled={disabled || !onInviteMember} className="rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2 text-sm text-white placeholder:text-slate-500 disabled:cursor-not-allowed disabled:opacity-60" />
+          <select name="role" defaultValue="MEMBER" disabled={disabled || !onInviteMember} className="rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-60">
             {(['ADMIN', 'MANAGER', 'MEMBER'] as Role[]).map((role) => <option key={role} value={role}>{role}</option>)}
           </select>
           <button type="submit" disabled={disabled || !onInviteMember} className="rounded-md bg-emerald-400 px-4 py-2 text-sm font-black text-slate-950 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400">Invite</button>
@@ -1142,7 +1142,7 @@ function SettingsView({
                 <p className="font-semibold text-white">{member.invitedEmail ?? member.userId}</p>
                 <p className="mt-1 text-xs text-slate-500">{member.status ?? 'ACTIVE'}{member.invitedBy ? ` by ${member.invitedBy}` : ''}</p>
               </div>
-              <select value={member.role} disabled={disabled || !onUpdateMemberRole} onChange={(event) => updateMemberRole(member.id, event.target.value as Role)} className="rounded-md border border-white/10 bg-[#101820] px-3 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-60">
+              <select value={member.role} disabled={disabled || !onUpdateMemberRole} onChange={(event) => updateMemberRole(member.id, event.target.value as Role)} className="rounded-md border border-white/10 bg-[var(--aibeat-surface)] px-3 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-60">
                 {(['OWNER', 'ADMIN', 'MANAGER', 'MEMBER'] as Role[]).map((role) => <option key={role} value={role}>{role}</option>)}
               </select>
             </div>
@@ -1237,7 +1237,7 @@ function formatConnectorStatus(value: string) {
 
 function Panel({ title, icon: Icon, children, action }: { title: string; icon: typeof LayoutDashboard; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-[#101820] p-5 shadow-2xl shadow-black/20">
+    <div className="rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-5 shadow-2xl shadow-black/20">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-md bg-emerald-300/10 text-emerald-100"><Icon className="h-5 w-5" /></span>

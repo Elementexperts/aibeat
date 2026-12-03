@@ -154,7 +154,7 @@ export default async function HomePage() {
                 key={label}
                 href={href}
                 aria-label={`Explore ${label}`}
-                className={`group absolute z-10 flex items-center gap-3 rounded-2xl border border-white/[0.14] bg-gradient-to-br from-[#1b2732]/95 to-[#0b111b]/95 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl transition duration-200 hover:border-cyan-200/40 hover:shadow-[0_12px_40px_rgba(34,211,238,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-4 focus-visible:ring-offset-[#080A10] motion-safe:hover:-translate-y-1 ${position}`}
+                className={`group absolute z-10 flex items-center gap-3 rounded-2xl border border-white/[0.14] bg-gradient-to-br from-[var(--aibeat-surface)] to-[var(--aibeat-bg-elevated)] p-3 shadow-[0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl transition duration-200 hover:border-cyan-200/40 hover:shadow-[0_12px_40px_rgba(34,211,238,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-4 focus-visible:ring-offset-[#080A10] motion-safe:hover:-translate-y-1 ${position}`}
               >
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] ${accent}`}>
                   <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.7} />
