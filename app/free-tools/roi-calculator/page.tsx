@@ -62,7 +62,7 @@ export default function ROICalculatorPage() {
   }, [monthlyCost, hoursSaved, hourlyRate])
 
   return (
-    <div className="max-w-5xl mx-auto px-0 border-x border-border">
+    <div className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
 
       {/* PAGE HEADER */}
       <div className="px-6 py-5 border-b-2 border-ink">
@@ -123,7 +123,7 @@ export default function ROICalculatorPage() {
           <div className="section-label">Your results</div>
 
           {/* Verdict banner */}
-          <div className={`mt-4 mb-5 p-4 border-l-4 ${results.breaksEven ? 'border-beat-green bg-beat-green-light' : 'border-beat-red bg-red-50'}`}>
+          <div className={`mt-4 mb-5 p-4 border-l-4 ${results.breaksEven ? 'border-beat-green bg-beat-green-light' : 'border-beat-red bg-beat-red-light'}`}>
             <div className={`font-mono text-[10px] uppercase tracking-widest mb-1 ${results.breaksEven ? 'text-beat-green' : 'text-beat-red'}`}>
               {results.breaksEven ? 'Worth it' : 'Not yet worth it'}
             </div>

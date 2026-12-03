@@ -42,7 +42,7 @@ const SAMPLE_ITEMS = [
 
 export default function NewsletterPage() {
   return (
-    <main className="max-w-5xl mx-auto border-x border-border bg-paper text-ink">
+    <div className="editorial-page max-w-5xl mx-auto border-x border-border bg-paper text-ink">
       <div className="font-mono text-[11px] text-ink-4 px-6 py-4 border-b border-border flex items-center gap-2">
         <Link href="/" className="hover:text-ink">Home</Link>
         <span>/</span>
@@ -89,7 +89,7 @@ export default function NewsletterPage() {
                     <span className="font-mono text-[10px] text-orange-200 pt-1">{number}</span>
                     <div>
                       <p className="text-sm font-semibold">{title}</p>
-                      <p className="text-xs text-white/50 leading-relaxed mt-1">{body}</p>
+                      <p className="text-xs text-slate-300 leading-relaxed mt-1">{body}</p>
                     </div>
                   </div>
                 ))}
@@ -197,6 +197,6 @@ export default function NewsletterPage() {
           <Link href="/privacy" className="font-mono text-[11px] text-ink-3 hover:text-beat-red">Privacy</Link>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

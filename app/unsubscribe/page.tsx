@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function UnsubscribePage() {
   return (
-    <main className="max-w-3xl mx-auto border-x border-border bg-paper min-h-screen">
+    <div className="editorial-page max-w-3xl mx-auto border-x border-border bg-paper min-h-screen">
       <div className="font-mono text-[11px] text-ink-4 px-6 py-4 border-b border-border flex items-center gap-2">
         <Link href="/" className="hover:text-ink">Home</Link>
         <span>/</span>
@@ -44,6 +44,6 @@ export default function UnsubscribePage() {
         </Link>
         <p className="text-xs text-ink-4">Questions? <span className="font-mono">hello@aibeat.dev</span></p>
       </div>
-    </main>
+    </div>
   )
 }

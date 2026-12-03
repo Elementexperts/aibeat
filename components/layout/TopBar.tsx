@@ -16,7 +16,7 @@ export function TopBar() {
   }, [])
 
   return (
-    <div className="border-b border-[var(--aibeat-border)] bg-[var(--aibeat-card)] py-1.5 font-mono text-[11px] tracking-[0.01em] text-[var(--aibeat-text-secondary)]">
+    <div data-site-topbar className="border-b border-[var(--aibeat-border)] bg-[var(--aibeat-card)] py-1.5 font-mono text-[11px] tracking-[0.01em] text-[var(--aibeat-text-secondary)]">
       <div className="site-shell flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3">
           <span>{date}</span>

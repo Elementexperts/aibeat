@@ -16,7 +16,7 @@ export default function ToolsPage() {
   const categories = Array.from(new Set(TOOLS.map((t) => t.category)))
 
   return (
-    <div className="max-w-5xl mx-auto px-0 border-x border-border">
+    <div className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
       <DirectoryDiscoveryAnalytics source="tool_reviews" />
 
       {/* PAGE HEADER */}

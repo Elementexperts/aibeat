@@ -331,7 +331,7 @@ const moreArticles = getArticles().filter(a => a.category === 'tools').slice(0, 
 
 export default function BestAIWritingToolsPage() {
   return (
-    <div className="max-w-5xl mx-auto px-6 py-8">
+    <div className="editorial-page max-w-5xl mx-auto px-6 py-8">
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([articleSchema(story), articleBreadcrumbs(story)]) }} />
       {/* BREADCRUMB */}

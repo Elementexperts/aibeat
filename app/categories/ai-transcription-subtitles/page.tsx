@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function TranscriptionGuidePage() {
   return (
-    <article className="mx-auto max-w-5xl bg-[var(--aibeat-bg)] px-5 py-10 text-[color:var(--aibeat-text)] sm:px-8 sm:py-14">
+    <article className="editorial-page mx-auto max-w-5xl px-5 py-10 text-[color:var(--aibeat-text)] sm:px-8 sm:py-14">
       <DirectoryDiscoveryAnalytics source="transcription_guide" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs([
         { name: 'Directory', path: '/directory' }, { name: 'Categories', path: '/categories' },
