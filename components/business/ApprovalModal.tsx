@@ -22,7 +22,7 @@ export function ApprovalModal({ approval, open, simulated, onClose, onDecide }: 
 
   if (!open || !approval) return null
   return <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
-    <section role="dialog" aria-modal="true" aria-labelledby="approval-modal-title" className="flex max-h-[96dvh] w-full max-w-2xl flex-col rounded-t-2xl border border-white/10 bg-[#101820] shadow-2xl sm:max-h-[90vh] sm:rounded-xl">
+    <section role="dialog" aria-modal="true" aria-labelledby="approval-modal-title" className="flex max-h-[96dvh] w-full max-w-2xl flex-col rounded-t-2xl border border-white/10 bg-[var(--aibeat-surface)] shadow-2xl sm:max-h-[90vh] sm:rounded-xl">
       <header className="flex items-start justify-between gap-4 border-b border-white/10 p-5">
         <div><p className="text-xs font-black uppercase tracking-[0.14em] text-amber-200">Approval required</p><h2 id="approval-modal-title" className="mt-1 text-xl font-black text-white">{AGENT_REGISTRY[approval.agentType].name}</h2><p className="mt-1 text-sm text-slate-400">{approval.affectedEntity}</p></div>
         <button ref={closeButton} type="button" aria-label="Close approval dialog" onClick={onClose} className="rounded-md border border-white/10 p-2 text-slate-300 hover:text-white"><X className="h-4 w-4" /></button>

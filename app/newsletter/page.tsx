@@ -42,7 +42,7 @@ const SAMPLE_ITEMS = [
 
 export default function NewsletterPage() {
   return (
-    <main className="max-w-5xl mx-auto border-x border-border bg-paper">
+    <main className="max-w-5xl mx-auto border-x border-border bg-paper text-ink">
       <div className="font-mono text-[11px] text-ink-4 px-6 py-4 border-b border-border flex items-center gap-2">
         <Link href="/" className="hover:text-ink">Home</Link>
         <span>/</span>
@@ -78,7 +78,7 @@ export default function NewsletterPage() {
             <div className="w-full border border-white/15 bg-white/[0.06] backdrop-blur-sm p-5 md:p-6 shadow-2xl">
               <div className="flex items-center justify-between pb-4 border-b border-white/15">
                 <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-beat-red">Today&apos;s brief</p>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-orange-200">Today&apos;s brief</p>
                   <p className="font-serif text-lg font-bold mt-1">AIBeat Morning Edition</p>
                 </div>
                 <Clock3 size={18} className="text-white/40" />
@@ -86,7 +86,7 @@ export default function NewsletterPage() {
               <div className="divide-y divide-white/10">
                 {SAMPLE_ITEMS.map(([number, title, body]) => (
                   <div key={number} className="py-4 flex gap-4">
-                    <span className="font-mono text-[10px] text-beat-red pt-1">{number}</span>
+                    <span className="font-mono text-[10px] text-orange-200 pt-1">{number}</span>
                     <div>
                       <p className="text-sm font-semibold">{title}</p>
                       <p className="text-xs text-white/50 leading-relaxed mt-1">{body}</p>
@@ -94,7 +94,7 @@ export default function NewsletterPage() {
                   </div>
                 ))}
               </div>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-white/35 pt-1">Read time: about 5 minutes</p>
+              <p className="font-mono text-[9px] uppercase tracking-widest text-white/65 pt-1">Read time: about 5 minutes</p>
             </div>
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function NewsletterPage() {
       <section className="bg-beat-red text-white px-6 py-12 md:px-10 md:py-16 text-center">
         <Search size={24} className="mx-auto mb-5 text-white/70" />
         <h2 className="font-serif text-3xl md:text-4xl font-black">Spend less time searching.<br />Start each day informed.</h2>
-        <p className="text-sm text-white/75 max-w-md mx-auto mt-4 mb-7">Join the AIBeat daily brief and get the signal delivered directly to your inbox.</p>
+        <p className="text-sm text-white max-w-md mx-auto mt-4 mb-7">Join the AIBeat daily brief and get the signal delivered directly to your inbox.</p>
         <div className="max-w-md mx-auto bg-ink p-4 text-left">
           <SubscribeForm buttonLabel="Join AIBeat ->" dark />
         </div>

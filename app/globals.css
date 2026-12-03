@@ -10,6 +10,8 @@
   --aibeat-border: rgba(255, 255, 255, 0.08);
   --aibeat-border-strong: rgba(255, 255, 255, 0.14);
   --aibeat-text: #f7f8fa;
+  --aibeat-on-dark: #ffffff;
+  --aibeat-on-dark-secondary: #cbd5e1;
   --aibeat-text-secondary: #a7adba;
   --aibeat-text-muted: #747b8a;
   --aibeat-purple: #8b5cf6;
@@ -18,6 +20,7 @@
   --aibeat-link-accent: #cffafe;
   --aibeat-green: #34d399;
   --aibeat-amber: #f59e0b;
+  --aibeat-action-gradient: linear-gradient(135deg, #5b21b6 0%, #1e40af 52%, #155e75 100%);
   --aibeat-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 52%, #22d3ee 100%);
 }
 
@@ -116,7 +119,7 @@
     background-image: linear-gradient(135deg, #6d28d9, #1d4ed8 55%, #0e7490);
   }
   .gradient-button {
-    background: var(--aibeat-gradient);
+    background: var(--aibeat-action-gradient);
     color: #fff;
     box-shadow: 0 16px 42px rgba(59, 130, 246, 0.28);
   }
@@ -125,8 +128,8 @@
     isolation: isolate;
     overflow: hidden;
     background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 34%),
-      var(--aibeat-gradient);
+      linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 34%),
+      var(--aibeat-action-gradient);
     box-shadow:
       0 18px 46px rgba(34, 211, 238, 0.28),
       0 0 0 1px rgba(255, 255, 255, 0.16) inset;
@@ -138,7 +141,7 @@
     z-index: -1;
     width: 42%;
     transform: rotate(18deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.10), transparent);
     animation: order-button-shine 2.8s ease-in-out infinite;
   }
   .shiny-order-button:hover {
@@ -190,26 +193,51 @@
     background: rgba(255, 255, 255, 0.74) !important;
     box-shadow: 0 20px 70px rgba(15, 23, 42, 0.08);
   }
-  :root[data-site-theme='light'] .dark-page .text-white,
-  :root[data-site-theme='light'] nav .text-white,
-  :root[data-site-theme='light'] footer .text-white {
-    color: #0f172a !important;
+  /* Shared copy colors for theme-aware pages and site chrome. Legacy paper
+     surfaces keep their own ink colors rather than inheriting these rules. */
+  :is(.dark-page, nav, header, footer) :is(.text-slate-500, .text-slate-600) {
+    color: var(--aibeat-text-secondary);
   }
-  :root[data-site-theme='light'] .dark-page .text-slate-200,
-  :root[data-site-theme='light'] .dark-page .text-slate-300,
-  :root[data-site-theme='light'] nav .text-slate-200,
-  :root[data-site-theme='light'] nav .text-slate-300,
-  :root[data-site-theme='light'] footer .text-slate-200,
-  :root[data-site-theme='light'] footer .text-slate-300 {
-    color: #334155 !important;
+  :is(.dark-page, footer) :is(.placeholder\:text-slate-500, .placeholder\:text-slate-600, .placeholder\:text-slate-400)::placeholder {
+    color: var(--aibeat-text-secondary);
+    opacity: 1;
   }
-  :root[data-site-theme='light'] .dark-page .text-slate-400,
-  :root[data-site-theme='light'] .dark-page .text-slate-500,
-  :root[data-site-theme='light'] nav .text-slate-400,
-  :root[data-site-theme='light'] nav .text-slate-500,
-  :root[data-site-theme='light'] footer .text-slate-400,
-  :root[data-site-theme='light'] footer .text-slate-500 {
-    color: #64748b !important;
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.text-white, .hover\:text-white:hover) {
+    color: var(--aibeat-text) !important;
+  }
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600) {
+    color: var(--aibeat-text-secondary) !important;
+  }
+  :root[data-site-theme='light'] footer {
+    --aibeat-form-text: var(--aibeat-text);
+    --aibeat-form-muted: var(--aibeat-text-secondary);
+    --aibeat-form-error: #9f1239;
+  }
+  :root[data-site-theme='light'] footer .subscribe-confirmation {
+    background: var(--aibeat-surface);
+  }
+  /* Dark translucent panels would make light-mode copy unnecessarily faint. */
+  :root[data-site-theme='light'] .dark-page :is(.bg-black\/20, .bg-black\/25, .bg-black\/30, .bg-black\/40):not(.fixed) {
+    background-color: rgba(15, 23, 42, 0.045);
+  }
+  /* Brand and gradient buttons retain their own dark surface in both themes. */
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.bg-beat-red, .shiny-order-button).text-white {
+    color: #fff !important;
+  }
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.text-cyan-50, .text-cyan-100, .text-cyan-200, .text-cyan-300, .text-blue-100) {
+    color: #155e75;
+  }
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.text-amber-50, .text-amber-100, .text-amber-200, .text-amber-300, .text-orange-100, .text-orange-200, .text-orange-200\/70) {
+    color: #78350f;
+  }
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.text-emerald-50, .text-emerald-100, .text-emerald-200, .text-emerald-300, .text-green-100, .text-green-200, .text-green-300) {
+    color: #065f46;
+  }
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.text-rose-100, .text-rose-200, .text-rose-300, .text-red-100, .text-red-200) {
+    color: #9f1239;
+  }
+  :root[data-site-theme='light'] :is(.dark-page, nav, header, footer) :is(.text-purple-100, .text-violet-300) {
+    color: #5b21b6;
   }
   :root[data-site-theme='light'] .dark-page .border-white\/10,
   :root[data-site-theme='light'] nav .border-white\/10,
@@ -224,7 +252,7 @@
   :root[data-site-theme='light'] footer .bg-white\/\[0\.04\] {
     background-color: rgba(255, 255, 255, 0.74) !important;
   }
-  main > div:not(.dark-page) {
+  body > main > div:not(.dark-page) {
     @apply bg-paper text-ink;
   }
 }

@@ -160,7 +160,7 @@ export default async function NewsPage({
               pagedArticles.map((article, i) => (
                 <Link key={article.slug} href={`/news/${article.slug}`}>
                   <div className="flex gap-3 p-5 border-b border-border card-hover">
-                    <span className="font-mono text-lg font-medium text-border-dark min-w-[28px] leading-tight">
+                    <span className="font-mono text-lg font-medium text-ink-4 min-w-[28px] leading-tight">
                       {String(pageStart + i + 2).padStart(2, '0')}
                     </span>
                     <NewsImage src={article.coverImageUrl} title={article.title} thumbnail />

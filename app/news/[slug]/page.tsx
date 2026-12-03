@@ -133,7 +133,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           {/* Newsletter */}
           <div className="bg-ink p-4 text-white">
             <div className="font-serif text-lg font-bold mb-1">Get the daily brief</div>
-            <p className="text-xs text-ink-4 mb-3">AI news + top tools every morning. Free.</p>
+            <p className="text-xs text-slate-300 mb-3">AI news + top tools every morning. Free.</p>
             <SubscribeForm dark buttonLabel="Subscribe →" className="[&_div]:flex-col [&_div]:gap-2 [&_button]:w-full [&_input]:w-full" />
           </div>
 

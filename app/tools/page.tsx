@@ -37,7 +37,7 @@ export default function ToolsPage() {
       <form data-directory-search action="/directory" method="get" role="search" className="px-6 py-4 border-b border-border">
         <label htmlFor="tools-search" className="block text-sm text-ink-3 mb-2">Search the tool directory</label>
         <div className="flex gap-2">
-          <input id="tools-search" name="q" type="search" maxLength={400} placeholder="Tool name, category or keywords" className="min-w-0 flex-1 border border-border bg-transparent px-3 py-2.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink" />
+          <input id="tools-search" name="q" type="search" maxLength={400} placeholder="Tool name, category or keywords" className="min-w-0 flex-1 border border-border bg-transparent px-3 py-2.5 text-sm placeholder:text-ink-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink" />
           <button type="submit" className="bg-ink px-4 py-2.5 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-red">Search</button>
         </div>
       </form>

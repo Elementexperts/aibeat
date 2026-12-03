@@ -131,7 +131,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           <div className="bg-ink p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="text-white text-sm font-semibold mb-0.5">Try {tool.name}</div>
-              <div className="text-ink-4 text-xs">
+              <div className="text-slate-300 text-xs">
                 {pricing} · {hasAffiliateLink ? 'Affiliate link — we earn a commission' : 'Official website'}
               </div>
             </div>

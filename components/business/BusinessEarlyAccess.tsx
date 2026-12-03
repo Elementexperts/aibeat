@@ -119,7 +119,7 @@ export function BusinessEarlyAccess() {
                 value={form.email}
                 onChange={(event) => update('email', event.target.value)}
                 placeholder="you@company.com"
-                className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d0f14] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/50"
+                className="mt-2 w-full rounded-2xl border border-white/10 bg-[var(--aibeat-bg-elevated)] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/50"
               />
             </label>
             <label>
@@ -130,7 +130,7 @@ export function BusinessEarlyAccess() {
                 value={form.company}
                 onChange={(event) => update('company', event.target.value)}
                 placeholder="Company name"
-                className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d0f14] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/50"
+                className="mt-2 w-full rounded-2xl border border-white/10 bg-[var(--aibeat-bg-elevated)] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/50"
               />
             </label>
             <label>
@@ -139,7 +139,7 @@ export function BusinessEarlyAccess() {
                 required
                 value={form.companySize}
                 onChange={(event) => update('companySize', event.target.value)}
-                className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d0f14] px-4 py-3 text-sm text-white outline-none focus:border-cyan-300/50"
+                className="mt-2 w-full rounded-2xl border border-white/10 bg-[var(--aibeat-bg-elevated)] px-4 py-3 text-sm text-white outline-none focus:border-cyan-300/50"
               >
                 <option value="">Select size</option>
                 {COMPANY_SIZES.map((size) => (

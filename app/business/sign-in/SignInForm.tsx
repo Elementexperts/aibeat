@@ -33,7 +33,7 @@ export function SignInForm({ nextPath, initialError }: { nextPath?: string; init
   }
 
   return (
-    <main className="dark-page min-h-screen bg-[#0b1117] text-white">
+    <main className="dark-page min-h-screen bg-[var(--aibeat-bg)] text-white">
       <div className="site-shell grid min-h-screen items-center gap-10 py-12 lg:grid-cols-[0.95fr_1fr]">
         <section className="max-w-xl">
           <Link href="/business" className="inline-flex items-center gap-2 rounded-md border border-emerald-300/30 bg-emerald-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-100">
@@ -49,7 +49,7 @@ export function SignInForm({ nextPath, initialError }: { nextPath?: string; init
           </Link>
         </section>
 
-        <section className="w-full rounded-lg border border-white/10 bg-[#101820] p-6 shadow-2xl shadow-black/20 md:p-8">
+        <section className="w-full rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-6 shadow-2xl shadow-black/20 md:p-8">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-md bg-emerald-300/10 text-emerald-100">
               <LockKeyhole className="h-5 w-5" />

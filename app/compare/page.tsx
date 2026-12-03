@@ -40,7 +40,7 @@ export default function ComparePage() {
           {COMPARISONS.map((comp, i) => (
             <Link key={comp.slug} href={`/compare/${comp.slug}`}>
               <div className="flex gap-3 px-5 py-4 border-t border-border card-hover">
-                <span className="font-mono text-lg font-medium text-border-dark min-w-[28px] leading-tight">
+                <span className="font-mono text-lg font-medium text-ink-4 min-w-[28px] leading-tight">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex-1">
@@ -71,11 +71,11 @@ export default function ComparePage() {
             <h3 className="font-serif text-xl font-bold mb-1.5 leading-tight">
               The AI Beat.<br />Daily.
             </h3>
-            <p className="text-xs text-ink-4 mb-4 leading-relaxed">
+            <p className="text-xs text-slate-300 mb-4 leading-relaxed">
               Join 8,400+ founders and freelancers getting AI news + top tool picks every morning. Free.
             </p>
             <SubscribeForm dark buttonLabel="Get the daily brief →" className="[&_div]:flex-col [&_div]:gap-2 [&_button]:w-full [&_input]:w-full" />
-            <p className="font-mono text-[10px] text-ink-4 mt-2">Free. No spam. Unsubscribe anytime.</p>
+            <p className="font-mono text-[10px] text-slate-300 mt-2">Free. No spam. Unsubscribe anytime.</p>
           </div>
 
           {/* Trending */}

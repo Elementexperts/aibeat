@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function AISpendCalculatorPage() {
   return (
-    <div className="dark-page overflow-hidden bg-[#0B0F19]">
+    <div className="dark-page overflow-hidden bg-[var(--aibeat-bg)]">
       <section className="relative border-b border-white/10">
         <div className="absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-0 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-cyan-300/10 blur-3xl" />

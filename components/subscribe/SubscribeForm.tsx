@@ -64,9 +64,9 @@ export function SubscribeForm({
 
   if (submitted) {
     return (
-      <div className={`border p-4 ${dark ? 'border-beat-green bg-ink-2 text-white' : 'bg-beat-green-light border-beat-green'}`}>
-        <p className={`text-sm font-semibold mb-1 ${dark ? 'text-white' : 'text-beat-green'}`}>Request received.</p>
-        <p className={`text-xs ${dark ? 'text-ink-4' : 'text-ink-2'}`}>Your subscription request has been received.</p>
+      <div className={`subscribe-confirmation border p-4 ${dark ? 'border-beat-green bg-ink-2 text-[color:var(--aibeat-form-text,var(--aibeat-on-dark))]' : 'bg-beat-green-light border-beat-green'}`}>
+        <p className={`text-sm font-semibold mb-1 ${dark ? 'text-[color:var(--aibeat-form-text,var(--aibeat-on-dark))]' : 'text-beat-green'}`}>Request received.</p>
+        <p className={`text-xs ${dark ? 'text-[color:var(--aibeat-form-muted,var(--aibeat-on-dark-secondary))]' : 'text-ink-2'}`}>Your subscription request has been received.</p>
       </div>
     )
   }
@@ -83,7 +83,7 @@ export function SubscribeForm({
           placeholder="your@email.com"
           className={`min-w-0 flex-1 bg-transparent border text-sm px-3 py-2.5 outline-none transition-colors ${
             dark
-              ? 'border-ink-3 text-white placeholder:text-ink-4 focus:border-white'
+              ? 'border-ink-3 text-[color:var(--aibeat-form-text,var(--aibeat-on-dark))] placeholder:text-[color:var(--aibeat-form-muted,var(--aibeat-on-dark-secondary))] focus:border-white'
               : 'border-border text-ink placeholder:text-ink-4 focus:border-ink-2'
           }`}
         />
@@ -95,7 +95,7 @@ export function SubscribeForm({
           {loading ? '...' : buttonLabel}
         </button>
       </div>
-      {error && <p className="text-xs text-beat-red mt-2">{error}</p>}
+      {error && <p className={`mt-2 text-xs ${dark ? 'text-[color:var(--aibeat-form-error,#fca5a5)]' : 'text-beat-red'}`}>{error}</p>}
     </form>
   )
 }

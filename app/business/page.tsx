@@ -13,7 +13,7 @@ const problems = ['Fragmented AI subscriptions', 'Repeated business context', 'D
 
 export default function BusinessPage() {
   return (
-    <main className="dark-page bg-[#0b1117] text-white">
+    <main className="dark-page bg-[var(--aibeat-bg)] text-white">
       <BusinessNav />
       <section className="border-b border-white/10">
         <div className="site-shell grid min-h-[680px] items-center gap-10 py-16 lg:grid-cols-[0.92fr_1.08fr]">
@@ -61,7 +61,7 @@ export default function BusinessPage() {
           <SectionHeading eyebrow="Shared Company Memory" title="Every workflow starts from the same governed business context." body="AIBeat Business is designed to keep ICPs, client context, brand voice, tool usage, approvals, and agent findings in one tenant-scoped workspace." />
           <div className="grid gap-3 sm:grid-cols-2">
             {['Company knowledge', 'Operational context', 'People and access', 'AI operational memory'].map((item) => (
-              <div key={item} className="rounded-lg border border-white/10 bg-[#101820] p-5">
+              <div key={item} className="rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-5">
                 <Database className="h-5 w-5 text-cyan-100" />
                 <h3 className="mt-4 font-black">{item}</h3>
               </div>
@@ -74,7 +74,7 @@ export default function BusinessPage() {
         <SectionHeading eyebrow="Five workflows" title="Specialized AI work, with approval boundaries where they matter." />
         <div className="mt-8 grid gap-4 lg:grid-cols-5">
           {workflows.map((workflow) => (
-            <div key={workflow} className="rounded-lg border border-white/10 bg-[#101820] p-5">
+            <div key={workflow} className="rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-5">
               <Bot className="h-5 w-5 text-emerald-100" />
               <h3 className="mt-4 text-base font-black leading-6">{workflow}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-400">Uses company memory, structured outputs, workflow history, and review steps.</p>
@@ -83,7 +83,7 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#101820] py-16">
+      <section className="border-y border-white/10 bg-[var(--aibeat-surface)] py-16">
         <div className="site-shell">
           <SectionHeading eyebrow="How it works" title="Connect, configure, run, approve, measure." />
           <div className="mt-8 grid gap-3 md:grid-cols-5">
@@ -118,7 +118,7 @@ export default function BusinessPage() {
         <SectionHeading eyebrow="Governance and security" title="Built around tenant isolation and reviewable actions." body="The authenticated workspace keeps organization data behind Supabase auth, RLS, active membership checks, and server-side authorization. External actions are designed to stop at approval boundaries." />
         <div className="grid gap-3">
           {['Organization membership required', 'RLS-backed tenant isolation', 'Approval center for important outputs', 'Audit-ready workflow history'].map((item) => (
-            <div key={item} className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#101820] p-4">
+            <div key={item} className="flex items-center gap-3 rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-4">
               <ShieldCheck className="h-5 w-5 text-emerald-100" />
               <span className="font-semibold">{item}</span>
             </div>
@@ -126,7 +126,7 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <section id="pricing" className="border-y border-white/10 bg-[#101820] py-16">
+      <section id="pricing" className="border-y border-white/10 bg-[var(--aibeat-surface)] py-16">
         <div className="site-shell">
           <SectionHeading eyebrow="Early Access" title="Pricing hypotheses while entitlements and billing are validated." />
           <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -174,7 +174,7 @@ export default function BusinessPage() {
 
 function BusinessNav() {
   return (
-    <nav className="sticky top-0 z-30 border-b border-white/10 bg-[#0b1117]/95 backdrop-blur">
+    <nav className="sticky top-0 z-30 border-b border-white/10 bg-[var(--aibeat-bg)] backdrop-blur">
       <div className="site-shell flex min-h-16 flex-wrap items-center justify-between gap-3 py-3">
         <Link href="/business" className="text-sm font-black uppercase tracking-[0.14em] text-white">AIBeat Business</Link>
         <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-300">
@@ -202,7 +202,7 @@ function SectionHeading({ eyebrow, title, body }: { eyebrow: string; title: stri
 
 function DashboardPreview({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-[#101820] p-4 shadow-2xl shadow-black/20">
+    <div className="rounded-lg border border-white/10 bg-[var(--aibeat-surface)] p-4 shadow-2xl shadow-black/20">
       <div className="mb-4 flex items-center justify-between">
         <span className="rounded-md bg-emerald-300/10 px-2 py-1 text-xs font-black text-emerald-100">Illustrative preview</span>
         <span className="text-xs text-slate-500">Growth Labs - Demo</span>
