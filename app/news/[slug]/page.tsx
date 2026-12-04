@@ -53,6 +53,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         <article>
           <div className="flex items-center gap-2 mb-4">
             <span className={`cat-tag ${CATEGORY_COLORS[article.category]}`}>{article.category}</span>
+            {article.partnerName && <span className="cat-tag border-beat-blue bg-beat-blue-light text-beat-blue">Partner feature</span>}
             <time dateTime={article.publishedAt} className="font-mono text-[10px] text-ink-4">{article.publishedAt.slice(0, 10)}</time>
             <span className="font-mono text-[10px] text-ink-4">· {article.readTime} min read</span>
           </div>
@@ -72,7 +73,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             <NewsImage src={article.coverImageUrl} title={article.title} alt={article.coverImageAlt} width={article.coverImageWidth} height={article.coverImageHeight} priority />
             {article.coverImageUrl?.startsWith('/news-images/') && article.coverImageSource !== 'placeholder' && (
               <figcaption className="text-xs text-ink-4">
-                {article.coverImageSource === 'ai' ? 'AI-generated illustration' : 'Source image'}
+                {article.coverImageSource === 'ai' ? 'AI-generated illustration' : article.coverImageSource === 'editorial' ? 'Illustration by AIBeat' : 'Source image'}
                 {article.coverImageSource === 'og' && /^https?:\/\//.test(article.coverImageSourceUrl || '') && (
                   <> · <a href={article.coverImageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Original source</a></>
                 )}
@@ -97,7 +98,9 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           </section>}
           {/* AFFILIATE DISCLOSURE */}
           <div className="mt-8 p-3 bg-paper-2 border border-border text-[11px] text-ink-4 font-mono">
-            Disclosure: Some links in this article are affiliate links. AIBeat.dev earns a commission if you sign up — at no extra cost to you. We never let affiliate relationships influence our editorial judgments.
+            {article.partnerName
+              ? <>Disclosure: {article.partnerName} is an AIBeat partner. This feature uses direct links without referral tracking. It is general information, not legal or tax advice.</>
+              : <>Disclosure: Some links in this article are affiliate links. AIBeat.dev earns a commission if you sign up — at no extra cost to you. We never let affiliate relationships influence our editorial judgments.</>}
           </div>
         </article>
 

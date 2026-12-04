@@ -12,6 +12,7 @@ export interface Article {
   deck: string
   category: 'breaking' | 'news' | 'tools' | 'compare' | 'deep-dive'
   author: string
+  partnerName?: string
   publishedAt: string
   updatedAt?: string
   draft?: boolean
