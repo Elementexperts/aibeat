@@ -5,6 +5,106 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "walktru",
+  "name": "Walktru",
+  "websiteUrl": "https://walktru.io/",
+  "category": "AI Video",
+  "tagline": "Turn property photos into enhanced images and branded listing reels",
+  "description": "Walktru is an AI content studio for real estate agents. It combines photo enhancement, branded listing reels and virtual staging with tools for property marketing assets. Agents upload property photos and choose the services they need. Generated or staged imagery should be checked against the actual property and disclosed appropriately; advertised engagement and turnaround figures are not independently verified guarantees.",
+  "pricing": "Paid individual services: photo enhancement $1, virtual staging $3, listing reels $5; subscriptions $49/month or $499/year; service scope varies",
+  "pricingType": "paid",
+  "pros": [
+    "Property photos, reels and staging in one workflow",
+    "Individual purchases and subscription options"
+  ],
+  "cons": [
+    "Generated edits need accuracy review and disclosure",
+    "Some marketing assets are charged separately"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Wa",
+  "logoUrl": "/tool-logos/walktru.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://walktru.io/",
+  "alternatives": []
+},
+{
+  "slug": "deartale",
+  "name": "DearTale",
+  "websiteUrl": "https://www.aurflowai.io/",
+  "category": "Image",
+  "tagline": "Create personalized illustrated digital storybooks from photos and memories",
+  "description": "DearTale by Aurflow AI creates personalized illustrated stories featuring children, partners, families or pets. Users provide photos and memories, review the written story and preview four illustrated pages before unlocking a 36-page digital book. Unlocked books can be read online and shared through a reading link. Illustrations are artistic interpretations and may not preserve exact likeness. File downloads, printed books and shipping are not included.",
+  "pricing": "Free written-story and four-page illustrated preview; $4.99 one-time unlock per 36-page digital book; no subscription",
+  "pricingType": "freemium",
+  "pros": [
+    "Review the written story and illustrations before purchase",
+    "Online reading and shareable unlocked books"
+  ],
+  "cons": [
+    "No PDF downloads or physical printing",
+    "Generated likeness and story details need review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "De",
+  "logoUrl": "/tool-logos/deartale.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://www.aurflowai.io/",
+  "alternatives": []
+},
+{
+  "slug": "astrodaivika",
+  "name": "AstroDaivika",
+  "websiteUrl": "https://astrodaivika.com/",
+  "category": "AI Tools",
+  "tagline": "Explore Vedic birth charts with AI-assisted astrological interpretations",
+  "description": "AstroDaivika combines a Vedic birth-chart calculator with AI conversations about a selected chart. Users enter birth details to inspect planetary placements, then ask questions about their interpretation within the Vedic astrology tradition. Chart calculation, AI readings and human consultations are separate offerings. Astrological readings are for personal reflection and entertainment, not scientifically established predictions or a substitute for professional advice.",
+  "pricing": "Free birth-chart calculation; AI questions and personalized readings may use account gold coins; human consultations are priced separately",
+  "pricingType": "freemium",
+  "pros": [
+    "Separates calculated chart details from interpretations",
+    "AI questions focused on a selected chart"
+  ],
+  "cons": [
+    "Interpretations may be mistaken and cannot guarantee outcomes",
+    "AI readings may require credits and account access"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "As",
+  "logoUrl": "/tool-logos/astrodaivika.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://astrodaivika.com/",
+  "alternatives": []
+},
+{
+  "slug": "audio2text",
+  "name": "Audio2Text.io",
+  "websiteUrl": "https://audio2text.io/",
+  "category": "Audio",
+  "tagline": "Turn live speech and uploaded recordings into editable transcripts",
+  "description": "Audio2Text.io offers free browser microphone dictation and a separate recording-upload transcription workflow. Live dictation creates editable text without an account, while recording uploads offer transcript and SRT, VTT or TXT exports. The free dictation mode does not provide speaker labels, timestamps or subtitle files. Accuracy depends on speech, language support and recording conditions; review names and numbers before using a transcript.",
+  "pricing": "Free live dictation; eligible new accounts may claim up to 30 upload minutes, subject to daily limits. Advertised paid top-ups are currently unavailable.",
+  "pricingType": "freemium",
+  "pros": [
+    "Account-free live dictation",
+    "Separate upload workflow with subtitle exports"
+  ],
+  "cons": [
+    "Live dictation has no timestamps or speaker labels",
+    "Trial eligibility is limited and paid top-ups are unavailable"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Au",
+  "logoUrl": "/tool-logos/audio2text.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://audio2text.io/",
+  "alternatives": []
+},
+{
   "slug": "routemux",
   "name": "RouteMux",
   "websiteUrl": "https://routemux.com/",
@@ -4084,6 +4184,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 
   {
     "slug": "clemta",
+    "logoUrl": "/tool-logos/clemta.png",
     "listingType": "service",
     "name": "Clemta",
     "tagline": "U.S. company formation and compliance support for international founders",

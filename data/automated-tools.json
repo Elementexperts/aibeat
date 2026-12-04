@@ -787,6 +787,7 @@
   },
   {
     "slug": "mock-interview-practice",
+    "logoUrl": "/tool-logos/mock-interview-practice.png",
     "name": "Mock Interview Practice",
     "tagline": "Practice role-specific interview questions by voice or text with AI feedback.",
     "description": "Mock Interview Simulator allows job seekers to practice interview questions tailored to preset roles or custom job descriptions. Candidates can answer using voice or text against a timer, receiving automated feedback on clarity, structure, and areas that require further detail.",
@@ -811,6 +812,7 @@
   },
   {
     "slug": "loomis-drawing",
+    "logoUrl": "/tool-logos/loomis-drawing.png",
     "name": "Loomis Drawing",
     "tagline": "Turn portrait photos into step-by-step Loomis head drawing tutorials and printable worksheets",
     "description": "Loomis Drawing breaks down portrait photos into structured Andrew Loomis method drawing steps. It automatically fits the initial cranium circle, center line, and brow line to the subject's face angle directly in the browser, and generates complete nine-step pencil, line art, or anime drawing guides alongside printable practice worksheets.",
