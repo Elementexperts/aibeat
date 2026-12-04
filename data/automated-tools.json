@@ -784,5 +784,54 @@
     "logo": "#2563eb",
     "logoInitials": "S",
     "alternatives": []
+  },
+  {
+    "slug": "mock-interview-practice",
+    "name": "Mock Interview Practice",
+    "tagline": "Practice role-specific interview questions by voice or text with AI feedback.",
+    "description": "Mock Interview Simulator allows job seekers to practice interview questions tailored to preset roles or custom job descriptions. Candidates can answer using voice or text against a timer, receiving automated feedback on clarity, structure, and areas that require further detail.",
+    "category": "Education",
+    "pricing": "Free plan includes 3 answers per month; Pro plan is available for $9.99 per month.",
+    "pricingType": "freemium",
+    "pros": [
+      "Supports both voice and text responses tailored to custom job descriptions",
+      "Provides immediate structured feedback on answer completeness and gaps"
+    ],
+    "cons": [
+      "Free plan is restricted to 3 completed answers per month with a 3-minute limit",
+      "Resume grading and review features require a Pro subscription"
+    ],
+    "websiteUrl": "https://mockinterviewpractice.org/",
+    "affiliateUrl": "https://mockinterviewpractice.org/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "MI",
+    "alternatives": []
+  },
+  {
+    "slug": "loomis-drawing",
+    "name": "Loomis Drawing",
+    "tagline": "Turn portrait photos into step-by-step Loomis head drawing tutorials and printable worksheets",
+    "description": "Loomis Drawing breaks down portrait photos into structured Andrew Loomis method drawing steps. It automatically fits the initial cranium circle, center line, and brow line to the subject's face angle directly in the browser, and generates complete nine-step pencil, line art, or anime drawing guides alongside printable practice worksheets.",
+    "category": "Education",
+    "pricing": "Free for initial step and tools; new accounts receive 1 free credit. Additional credit packs start at $1.99 for 5 credits.",
+    "pricingType": "freemium",
+    "pros": [
+      "Generates step-by-step head construction lines directly from uploaded photos in any browser",
+      "Provides printable A4 PDF worksheets with faint guide lines for offline practice",
+      "First construction step is free to test without requiring an account"
+    ],
+    "cons": [
+      "Unlocking full nine-step tutorials and PDF exports requires credits",
+      "Works best only on single, unobstructed faces"
+    ],
+    "websiteUrl": "https://loomis-drawing.com/",
+    "affiliateUrl": "https://loomis-drawing.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "LD",
+    "alternatives": []
   }
 ]
