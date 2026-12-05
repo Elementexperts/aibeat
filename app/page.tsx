@@ -200,38 +200,41 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-white/[0.025] py-20">
-        <div className="site-shell">
-          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Trending Tools</p>
-              <h2 className="mt-3 display-section text-white">Tools worth comparing this week</h2>
+      {heroArticle && (
+        <section className="border-y border-white/10 bg-white/[0.025] py-20">
+          <div className="site-shell">
+            <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">AI News</p>
+                <h2 className="mt-3 display-section text-white">Editorial signal for the AI industry</h2>
+              </div>
+              <Link href="/news" className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:border-cyan-300/40">Read the Latest AI News</Link>
             </div>
-            <div className="flex overflow-x-auto rounded-full border border-white/10 bg-black/20 p-1 text-sm text-slate-400">
-              {['Today', 'This Week', 'This Month', 'All Time'].map((tab, index) => (
-                <span key={tab} className={`shrink-0 rounded-full px-4 py-2 ${index === 1 ? 'bg-white text-black' : ''}`}>{tab}</span>
-              ))}
-            </div>
-          </div>
 
-          <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-            <PremiumToolCard tool={popularTools[0]} variant="featured" />
-            <div className="grid gap-3">
-              {popularTools.slice(1, 6).map((tool, index) => (
-                <Link key={tool.slug} href={`/tools/${tool.slug}`} className="premium-card flex items-center gap-4 p-4">
-                  <span className="text-sm font-mono text-slate-500">{String(index + 1).padStart(2, '0')}</span>
-                  <ToolLogo tool={tool} className="h-10 w-10 rounded-xl text-xs" imageClassName="p-2" />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-semibold text-white">{tool.name}</div>
-                    <div className="truncate text-xs text-slate-500">{tool.tagline}</div>
-                  </div>
-                  <span className="hidden rounded-full bg-white/[0.06] px-3 py-1 text-xs text-slate-300 sm:block">{tool.category}</span>
-                </Link>
-              ))}
+            <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+              <Link href={`/news/${heroArticle.slug}`} className="premium-card p-6">
+                <NewsImage src={heroArticle.coverImageUrl} title={heroArticle.title} alt={heroArticle.coverImageAlt} width={heroArticle.coverImageWidth} height={heroArticle.coverImageHeight} />
+                <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-100">{heroArticle.category}</span>
+                <h3 className="mt-6 text-3xl font-black leading-tight text-white md:text-5xl">{heroArticle.title}</h3>
+                <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400">{heroArticle.deck}</p>
+                <div className="mt-6 text-xs text-slate-500">{heroArticle.author} - {heroArticle.publishedAt} - {heroArticle.readTime} min read</div>
+              </Link>
+              <div className="grid gap-4">
+                {secondaryArticles.map((article) => (
+                  <Link key={article.slug} href={`/news/${article.slug}`} className="premium-card flex items-start gap-4 p-5">
+                    <NewsImage src={article.coverImageUrl} title={article.title} thumbnail />
+                    <div className="min-w-0">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{article.category}</div>
+                    <h3 className="mt-3 text-lg font-semibold leading-snug text-white">{article.title}</h3>
+                    <div className="mt-3 text-xs text-slate-500">{article.publishedAt} - {article.readTime} min read</div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="site-shell py-20">
         <div className="mb-10">
@@ -298,41 +301,38 @@ export default async function HomePage() {
         </section>
       )}
 
-      {heroArticle && (
-        <section className="border-y border-white/10 bg-white/[0.025] py-20">
-          <div className="site-shell">
-            <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">AI News</p>
-                <h2 className="mt-3 display-section text-white">Editorial signal for the AI industry</h2>
-              </div>
-              <Link href="/news" className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:border-cyan-300/40">Read the Latest AI News</Link>
+      <section className="border-y border-white/10 bg-white/[0.025] py-20">
+        <div className="site-shell">
+          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Trending Tools</p>
+              <h2 className="mt-3 display-section text-white">Tools worth comparing this week</h2>
             </div>
-
-            <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-              <Link href={`/news/${heroArticle.slug}`} className="premium-card p-6">
-                <NewsImage src={heroArticle.coverImageUrl} title={heroArticle.title} alt={heroArticle.coverImageAlt} width={heroArticle.coverImageWidth} height={heroArticle.coverImageHeight} />
-                <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-100">{heroArticle.category}</span>
-                <h3 className="mt-6 text-3xl font-black leading-tight text-white md:text-5xl">{heroArticle.title}</h3>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400">{heroArticle.deck}</p>
-                <div className="mt-6 text-xs text-slate-500">{heroArticle.author} - {heroArticle.publishedAt} - {heroArticle.readTime} min read</div>
-              </Link>
-              <div className="grid gap-4">
-                {secondaryArticles.map((article) => (
-                  <Link key={article.slug} href={`/news/${article.slug}`} className="premium-card flex items-start gap-4 p-5">
-                    <NewsImage src={article.coverImageUrl} title={article.title} thumbnail />
-                    <div className="min-w-0">
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{article.category}</div>
-                    <h3 className="mt-3 text-lg font-semibold leading-snug text-white">{article.title}</h3>
-                    <div className="mt-3 text-xs text-slate-500">{article.publishedAt} - {article.readTime} min read</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+            <div className="flex overflow-x-auto rounded-full border border-white/10 bg-black/20 p-1 text-sm text-slate-400">
+              {['Today', 'This Week', 'This Month', 'All Time'].map((tab, index) => (
+                <span key={tab} className={`shrink-0 rounded-full px-4 py-2 ${index === 1 ? 'bg-white text-black' : ''}`}>{tab}</span>
+              ))}
             </div>
           </div>
-        </section>
-      )}
+
+          <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+            <PremiumToolCard tool={popularTools[0]} variant="featured" />
+            <div className="grid gap-3">
+              {popularTools.slice(1, 6).map((tool, index) => (
+                <Link key={tool.slug} href={`/tools/${tool.slug}`} className="premium-card flex items-center gap-4 p-4">
+                  <span className="text-sm font-mono text-slate-500">{String(index + 1).padStart(2, '0')}</span>
+                  <ToolLogo tool={tool} className="h-10 w-10 rounded-xl text-xs" imageClassName="p-2" />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-semibold text-white">{tool.name}</div>
+                    <div className="truncate text-xs text-slate-500">{tool.tagline}</div>
+                  </div>
+                  <span className="hidden rounded-full bg-white/[0.06] px-3 py-1 text-xs text-slate-300 sm:block">{tool.category}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="site-shell grid gap-6 py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="premium-card p-6 md:p-8">
