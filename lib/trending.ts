@@ -26,7 +26,7 @@ function utcHour(input: unknown) {
   return Number.isFinite(parsed) && new Date(parsed).toISOString() === input ? parsed : NaN
 }
 
-export function buildTrendingSnapshot(rows: Iterable<HourlyClicks>, coverageStart: string, through: string, eligible: ReadonlySet<string>): TrendingSnapshot {
+export function buildTrendingSnapshot(rows: readonly HourlyClicks[], coverageStart: string, through: string, eligible: ReadonlySet<string>): TrendingSnapshot {
   const begin = utcHour(coverageStart)
   const end = utcHour(through)
   if (!Number.isFinite(begin) || !Number.isFinite(end) || begin >= end) throw new Error('Invalid UTC coverage interval')
@@ -47,7 +47,7 @@ export function buildTrendingSnapshot(rows: Iterable<HourlyClicks>, coverageStar
   }
   const rankings = {} as TrendingRankings
   for (const { id } of TRENDING_PERIODS) {
-    rankings[id] = [...counts.get(id)!]
+    rankings[id] = Array.from(counts.get(id)!)
       .filter(([, clicks]) => clicks >= MIN_CLICKS)
       .sort(([a, ca], [b, cb]) => cb - ca || (a < b ? -1 : a > b ? 1 : 0))
       .slice(0, TRENDING_LIMIT)
