@@ -13,6 +13,7 @@ export interface Article {
   category: 'breaking' | 'news' | 'tools' | 'compare' | 'deep-dive'
   author: string
   partnerName?: string
+  unpaidEditorial?: boolean
   publishedAt: string
   updatedAt?: string
   draft?: boolean
