@@ -67,3 +67,20 @@ test('built workflow guide is linked, indexable, and contains five tracked profi
     assert.ok(profile.includes('Provider pricing'))
   }
 })
+
+
+test('the publication has a website listing and both pages link to each other', () => {
+  const articlePath = '/news/intelligenz-welt-ai-news-and-model-radar'
+  const listingPath = '/tools/intelligenz-welt'
+  const read = (path: string) => readFileSync('.next/server/app' + path + '.html', 'utf8')
+  const listing = read(listingPath)
+  const article = read(articlePath)
+  assert.ok(listing.includes('href="' + articlePath + '"'))
+  assert.ok(article.includes('href="' + listingPath + '"'))
+  assert.match(listing, /"@type":"WebSite","name":"Intelligenz Welt"/)
+  assert.doesNotMatch(listing, /"@type":"SoftwareApplication"/)
+  assert.match(listing, /Website overview/)
+  assert.doesNotMatch(listing, /Compare head to head|Not yet rated/)
+  assert.doesNotMatch(read('/free-tools'), /href="\/tools\/intelligenz-welt"/)
+  assert.doesNotMatch(read('/tools'), /href="\/tools\/intelligenz-welt"/)
+})

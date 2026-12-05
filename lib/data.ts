@@ -20,7 +20,7 @@ export interface Article {
 }
 
 export interface Tool {
-  listingType?: 'software' | 'service'
+  listingType?: 'software' | 'service' | 'website'
   slug: string
   name: string
   tagline: string

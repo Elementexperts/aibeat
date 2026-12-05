@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 }
 
 export default function FreeToolsPage() {
-  const freeTools = TOOLS.filter((t) => t.pricingType === 'free' || t.pricingType === 'freemium')
-  const trulyFree = TOOLS.filter((t) => t.pricingType === 'free')
-  const freemium = TOOLS.filter((t) => t.pricingType === 'freemium')
+  const freeTools = TOOLS.filter((t) => t.listingType !== 'website' && (t.pricingType === 'free' || t.pricingType === 'freemium'))
+  const trulyFree = freeTools.filter((t) => t.pricingType === 'free')
+  const freemium = freeTools.filter((t) => t.pricingType === 'freemium')
 
   return (
     <div className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
