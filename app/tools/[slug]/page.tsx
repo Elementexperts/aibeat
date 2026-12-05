@@ -1,3 +1,4 @@
+import { ClemtaWordmark } from '@/components/partners/ClemtaWordmark'
 import { breadcrumbs, canonicalUrl, jsonLd } from '@/lib/site-seo'
 import { toolSchema, articleMentionsTool, toolMetadata } from '@/lib/tool-seo'
 import { getArticles } from '@/lib/articles'
@@ -53,6 +54,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
         {/* MAIN CONTENT */}
         <div>
           {/* Header */}
+          {tool.slug === 'clemta' && <ClemtaWordmark />}
           <PaidListingDisclosure slug={tool.slug} />
           <div className="flex items-start gap-4 mb-6">
             <ToolLogo tool={tool} className="w-16 h-16 rounded-xl text-xl" imageClassName="p-2.5" />

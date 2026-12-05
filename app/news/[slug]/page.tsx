@@ -1,3 +1,4 @@
+import { ClemtaWordmark } from '@/components/partners/ClemtaWordmark'
 import { articleMetadata, articleSchema, articleBreadcrumbs, articleSources, modifiedDate } from '@/lib/article-seo'
 import { jsonLd } from '@/lib/site-seo'
 import { articleMentionsTool } from '@/lib/tool-seo'
@@ -51,6 +52,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
         {/* ARTICLE */}
         <article>
+          {article.slug === 'clemta-us-company-formation-for-international-founders' && <ClemtaWordmark />}
           <div className="flex items-center gap-2 mb-4">
             <span className={`cat-tag ${CATEGORY_COLORS[article.category]}`}>{article.category}</span>
             {article.partnerName && <span className="cat-tag border-beat-blue bg-beat-blue-light text-beat-blue">Partner feature</span>}
