@@ -101,6 +101,6 @@ test('Intelligenz Welt is an unpaid website, searchable without software markup'
   const schema = toolSchema(site)
   assert.equal(schema['@type'], 'WebPage')
   assert.deepEqual(schema.mainEntity, { '@type': 'WebSite', name: site.name, url: site.websiteUrl })
-  assert.equal(schema.applicationCategory, undefined)
+  assert.equal('applicationCategory' in schema, false)
   assert.match(String(toolMetadata(site).title), /AI News & Resources/)
 })

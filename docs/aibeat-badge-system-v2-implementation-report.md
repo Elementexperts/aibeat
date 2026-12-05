@@ -69,3 +69,7 @@ Production recommendation: CONDITIONAL GO for review of the design/UI and backwa
 - Tests used a localhost production build with a sanitized environment and blocked external browser requests. Installation outcomes were mocked; these are not claims of live third-party verification.
 
 Additional changed file: `tests/aibeat-badges.test.ts`. The six asset files and all implementation files are enumerated above. Local helpers, logs, downloads and screenshots under `tmp-review/` are review evidence, not release files; `debug.log` is a local runtime artifact. Exclude them from any future scoped commit.
+
+## Authorized main integration
+
+Rebased the approved badge commit onto current main b4ccee8, preserving four newer upstream commits. Expanded regression checks passed 64/64 using a local automatic JSX-runtime configuration. The upstream website-schema regression test accessed an intentionally absent software-only property, causing TypeScript TS2339; its assertion was changed to an equivalent type-safe property-absence check. No application behavior was changed by that compatibility correction. Local runtime artifacts remain excluded from commits.
