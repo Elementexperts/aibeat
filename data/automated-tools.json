@@ -835,5 +835,105 @@
     "logo": "#2563eb",
     "logoInitials": "LD",
     "alternatives": []
+  },
+  {
+    "slug": "warmloop",
+    "name": "Warmloop",
+    "tagline": "LinkedIn automation and AI SDR platform that manages outbound outreach, replies, and meeting booking.",
+    "description": "Warmloop is a cloud-based LinkedIn automation platform equipped with an AI SDR that manages prospecting, outreach, and meeting scheduling. It automates multi-step sequences across LinkedIn and email, monitors intent signals like profile visits and post engagements, and uses a custom knowledge base to generate responses. The service also features dedicated residential IPs, automated warm-up safety limits, calendar syncing with Google Calendar and Outlook, and CRM integrations.",
+    "category": "Marketing",
+    "pricing": "Paid plans start at $39/month billed annually ($49/month billed monthly) with a 7-day free trial available.",
+    "pricingType": "paid",
+    "pros": [
+      "Automates LinkedIn outreach, AI reply handling, and direct calendar booking",
+      "Uses dedicated residential IPs and human pacing limits to protect accounts",
+      "Integrates with major CRMs including HubSpot, Salesforce, and Pipedrive"
+    ],
+    "cons": [
+      "Does not offer a permanent free tier",
+      "Full autopilot AI replies and email sequencing require higher-tier plans"
+    ],
+    "websiteUrl": "https://warmloop.org/",
+    "affiliateUrl": "https://warmloop.org/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "W",
+    "alternatives": []
+  },
+  {
+    "slug": "chimpseo",
+    "name": "ChimpSEO",
+    "tagline": "AI article writer and programmatic SEO engine for scaling search rankings.",
+    "description": "ChimpSEO is an SEO automation platform that connects with Google Search Console and CMS platforms like WordPress and Webflow. It identifies ranking opportunities for positions 4 to 20, conducts SERP research, generates long-form articles with structured FAQs and schema markup, and builds programmatic SEO landing pages from dynamic variable templates.",
+    "category": "Marketing",
+    "pricing": "Paid plans start at $29/month with a 7-day free trial available. Agency plan is $79/month.",
+    "pricingType": "paid",
+    "pros": [
+      "Connects directly with Google Search Console, WordPress, and Webflow",
+      "Generates long-form content with schema markup and localized programmatic landing pages",
+      "Offers automated ranking opportunity discovery from existing Search Console data"
+    ],
+    "cons": [
+      "Free trial is limited to 7 days and 3 articles",
+      "Programmatic SEO matrix and automated publishing are excluded from the free trial and lower tier features"
+    ],
+    "websiteUrl": "https://chimpseo.com/",
+    "affiliateUrl": "https://chimpseo.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "C",
+    "alternatives": []
+  },
+  {
+    "slug": "ai-health-export",
+    "name": "AI Health Export",
+    "tagline": "Export Apple Health metrics to CSV and analyze health trends with AI chat",
+    "description": "AI Health Export is an application that converts Apple Health data into AI-ready CSV files and provides conversational analysis. It supports up to 172 metrics, including activity, sleep, cardiovascular data, and connected medical records. Users can chat directly within the app using integrated AI or export structured data files to tools such as ChatGPT, Claude, and spreadsheets.",
+    "category": "Productivity",
+    "pricing": "Free tier available; Lifetime Export is a one-time purchase of $14.99; AI Health Chat subscription is $14.99/month or $149.99/year with a 7-day free trial.",
+    "pricingType": "freemium",
+    "pros": [
+      "Supports export of up to 172 Apple Health metrics into compact, structured CSV files",
+      "Offers an optional built-in conversational AI chat to query health metrics directly",
+      "Provides a free forever plan and a one-time payment option for full metric export"
+    ],
+    "cons": [
+      "Free plan is restricted to a 7-day export window and 20 foundational metrics",
+      "AI Health Chat requires an ongoing monthly or annual subscription after the trial period"
+    ],
+    "websiteUrl": "https://aihealthexport.com/",
+    "affiliateUrl": "https://aihealthexport.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "AH",
+    "alternatives": []
+  },
+  {
+    "slug": "quicksinq",
+    "name": "QuickSinq",
+    "tagline": "Sync PayPal sales and expenses directly to Wave Accounting.",
+    "description": "QuickSinq connects PayPal Business accounts to Wave Accounting to import supported sales and expenses. It automatically separates processing fees into distinct expense entries and queues transactions for user review before booking them into Wave.",
+    "category": "Business",
+    "pricing": "Paid plans start at $9/month or $90/year. A founding lifetime license is available for $149, and historical calendar year syncs are available for $25/year.",
+    "pricingType": "paid",
+    "pros": [
+      "Separates PayPal processing fees into distinct expense records",
+      "Requires review and approval before booking entries to Wave",
+      "Supports both ongoing nightly syncing and past year historical imports"
+    ],
+    "cons": [
+      "Requires an eligible PayPal Business account and a Wave account",
+      "No free tier is offered"
+    ],
+    "websiteUrl": "https://quicksinq.com/",
+    "affiliateUrl": "https://quicksinq.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "Q",
+    "alternatives": []
   }
 ]
