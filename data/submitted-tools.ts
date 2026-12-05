@@ -5,6 +5,87 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "lansy-desk",
+  "name": "Lansy Desk",
+  "websiteUrl": "https://lansy.ai/desk",
+  "category": "Productivity",
+  "tagline": "Capture meetings without a joining bot and turn discussions into actionable notes",
+  "description": "Lansy Desk records computer audio on Mac and Windows without adding a bot to the call. Its AI meeting reports organize decisions, numbers, tasks, owners and deadlines, with links back to the recording. Meeting information can be queried through connected AI assistants such as Claude and ChatGPT. A limited free tier includes two meetings. Users should obtain appropriate recording consent and check generated notes against the source audio.",
+  "pricing": "Free tier includes two meetings and limited AI requests; paid Pro and Team plans available, with regional and billing-period pricing",
+  "pricingType": "freemium",
+  "pros": [
+    "Meeting notes linked to source recordings",
+    "Tasks with owners and deadlines",
+    "AI-assistant access to meeting context"
+  ],
+  "cons": [
+    "Desktop installation required for computer recording",
+    "Free usage is limited",
+    "Generated notes require verification"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "La",
+  "logoUrl": "/tool-logos/lansy-desk.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://lansy.ai/desk",
+  "alternatives": []
+},
+{
+  "slug": "ai-clothes-changer",
+  "name": "AI Clothes Changer",
+  "websiteUrl": "https://aiclotheschange.net/",
+  "category": "Image",
+  "tagline": "Preview garments on model photos with single and batch virtual try-on",
+  "description": "AI Clothes Changer generates virtual try-on images from a person photo and garment or footwear references. Batch mode creates separate results for up to ten garments, with PNG and ZIP downloads. The service advertises a 2000-pixel longest output edge. Guest previews are watermarked; new accounts receive one free HD generation and download, followed by paid credits. Small garment details can vary, and users need permission for uploaded images.",
+  "pricing": "Free watermarked previews and one HD generation/download for new accounts; one-time credit packs from $1 for 4 credits, valid 365 days",
+  "pricingType": "freemium",
+  "pros": [
+    "Single and batch garment previews",
+    "PNG and ZIP exports",
+    "One-time credit packs without automatic renewal"
+  ],
+  "cons": [
+    "Free HD allowance is limited",
+    "Small prints and garment details may vary",
+    "Images are processed through external AI providers"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AI",
+  "logoUrl": "/tool-logos/ai-clothes-changer.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aiclotheschange.net/",
+  "alternatives": []
+},
+{
+  "slug": "aimusicloom",
+  "name": "AiMusicLoom",
+  "websiteUrl": "https://aimusicloom.com/",
+  "category": "Audio",
+  "tagline": "Convert audio to MIDI and explore chords with browser-based music tools",
+  "description": "AiMusicLoom combines browser-based audio-to-MIDI conversion with chord, key and tempo analysis. Its chord finder describes an on-device neural model, guitar capo suggestions, instrument diagrams and printable chord sheets. MIDI exports can be used in compatible music software. The provider states that processing runs locally without audio uploads or account registration. Transcription quality depends on the recording, and dense mixes may require manual correction.",
+  "pricing": "Free browser tools with no account required; MIDI and chord-sheet exports included",
+  "pricingType": "free",
+  "pros": [
+    "Audio-to-MIDI and chord analysis in one toolkit",
+    "MIDI and printable PDF exports",
+    "Provider describes local browser processing"
+  ],
+  "cons": [
+    "Browser and device performance affect processing",
+    "Dense recordings may need transcription corrections",
+    "Advertised accuracy has not been independently benchmarked"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ai",
+  "logoUrl": "/tool-logos/aimusicloom.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aimusicloom.com/",
+  "alternatives": []
+},
+{
   "slug": "walktru",
   "name": "Walktru",
   "websiteUrl": "https://walktru.io/",
