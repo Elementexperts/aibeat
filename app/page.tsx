@@ -11,6 +11,10 @@ import { ToolLogo } from '@/components/ui/ToolLogo'
 import { MarketingHomepageTeaser } from '@/components/marketing/MarketingHomepageTeaser'
 import { BusinessHomepageTeaser } from '@/components/business/BusinessHomepageTeaser'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
+import { TrendingTools } from '@/components/ui/TrendingTools'
+import { getHomeTrending } from '@/lib/trending-home'
+import { eligibleTrendingTool, TRENDING_PERIODS, type TrendingPeriod } from '@/lib/trending'
+import type { ReactNode } from 'react'
 
 export const revalidate = 3600
 
@@ -64,7 +68,40 @@ function categorySummary() {
 
 export default async function HomePage() {
   const articles = await getArticles()
-  const popularTools = getPopularTools(8)
+  const popularTools = getPopularTools(5)
+  const trendingCatalog = new Map(TOOLS.filter(eligibleTrendingTool).map((tool) => [tool.slug, tool]))
+  const { snapshot, sample } = await getHomeTrending(new Set(trendingCatalog.keys()))
+  const boards: Partial<Record<TrendingPeriod, ReactNode>> = {}
+  for (const { id } of TRENDING_PERIODS) {
+    const ranked = (snapshot?.rankings[id] ?? []).flatMap((slug) => {
+      const tool = trendingCatalog.get(slug)
+      return tool ? [tool] : []
+    })
+    if (!ranked.length) continue
+    const [top, ...rest] = ranked
+    const rowSpan = ["lg:col-span-2", "lg:row-span-1", "lg:row-span-2", "lg:row-span-3", "lg:row-span-4", "lg:row-span-5"][rest.length]
+    boards[id] = (
+      <ol className="grid gap-4 lg:grid-cols-2" aria-label="Ranked tools">
+        <li className={`min-w-0 ${rowSpan}`}>
+          <span className="sr-only">Rank 1</span>
+          <PremiumToolCard tool={top} variant="featured" />
+        </li>
+        {rest.map((tool, index) => (
+          <li key={tool.slug} className="min-w-0">
+            <Link href={`/tools/${tool.slug}`} className="premium-card flex items-center gap-4 p-4">
+              <span className="text-sm font-mono text-[var(--aibeat-text-secondary)]">{String(index + 2).padStart(2, '0')}</span>
+              <ToolLogo tool={tool} className="h-10 w-10 rounded-xl text-xs" imageClassName="p-2" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-semibold text-white">{tool.name}</div>
+                <div className="truncate text-xs text-[var(--aibeat-text-secondary)]">{tool.tagline}</div>
+              </div>
+              <span className="hidden rounded-full bg-white/[0.06] px-3 py-1 text-xs text-slate-300 sm:block">{tool.category}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    )
+  }
   const latestLaunches = getFeaturedTools().slice(0, 4)
   const categories = categorySummary()
   const heroArticle = articles[0]
@@ -301,38 +338,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="border-y border-white/10 bg-white/[0.025] py-20">
-        <div className="site-shell">
-          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Trending Tools</p>
-              <h2 className="mt-3 display-section text-white">Tools worth comparing this week</h2>
-            </div>
-            <div className="flex overflow-x-auto rounded-full border border-white/10 bg-black/20 p-1 text-sm text-slate-400">
-              {['Today', 'This Week', 'This Month', 'All Time'].map((tab, index) => (
-                <span key={tab} className={`shrink-0 rounded-full px-4 py-2 ${index === 1 ? 'bg-white text-black' : ''}`}>{tab}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-            <PremiumToolCard tool={popularTools[0]} variant="featured" />
-            <div className="grid gap-3">
-              {popularTools.slice(1, 6).map((tool, index) => (
-                <Link key={tool.slug} href={`/tools/${tool.slug}`} className="premium-card flex items-center gap-4 p-4">
-                  <span className="text-sm font-mono text-slate-500">{String(index + 1).padStart(2, '0')}</span>
-                  <ToolLogo tool={tool} className="h-10 w-10 rounded-xl text-xs" imageClassName="p-2" />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-semibold text-white">{tool.name}</div>
-                    <div className="truncate text-xs text-slate-500">{tool.tagline}</div>
-                  </div>
-                  <span className="hidden rounded-full bg-white/[0.06] px-3 py-1 text-xs text-slate-300 sm:block">{tool.category}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <TrendingTools boards={boards} sample={sample} through={snapshot?.through} coverageStart={snapshot?.coverageStart} />
 
       <section className="site-shell grid gap-6 py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="premium-card p-6 md:p-8">
