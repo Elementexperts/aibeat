@@ -45,7 +45,9 @@ export function toolDescription(tool: Tool): string {
 
 export function toolMetadata(tool: Tool): Metadata {
   const description = toolDescription(tool)
-  let title = tool.rating === null || isTranscriptionPick(tool.slug)
+  let title = tool.listingType === 'website'
+    ? tool.name + ' — ' + tool.category
+    : tool.rating === null || isTranscriptionPick(tool.slug)
     ? tool.name + ' — Features, Pricing & Alternatives'
     : tool.name + ' Review (2026) — Is It Worth It?'
   if (title.length > TOOL_TITLE_MAX) title = tool.name + ' — Features & Pricing'
@@ -67,6 +69,13 @@ export function toolMetadata(tool: Tool): Metadata {
 }
 
 export function toolSchema(tool: Tool) {
+  if (tool.listingType === 'website') {
+    return {
+      '@context': 'https://schema.org', '@type': 'WebPage',
+      name: tool.name, description: tool.description, url: canonicalUrl(`/tools/${tool.slug}`),
+      mainEntity: { '@type': 'WebSite', name: tool.name, url: safeHttpUrl(tool.websiteUrl) },
+    }
+  }
   return {
     '@context': 'https://schema.org', '@type': tool.listingType === 'service' ? 'Service' : 'SoftwareApplication',
     name: tool.name, description: tool.description, url: canonicalUrl(`/tools/${tool.slug}`),

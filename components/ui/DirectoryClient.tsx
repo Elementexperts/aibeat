@@ -33,7 +33,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
     if (searchInput.current) searchInput.current.value = q
   }, [q, category, pricing])
   const rankedTools = useMemo(() => getPopularTools(), [])
-  const ranks = useMemo(() => new Map(rankedTools.map((tool, i) => [tool.slug, i + 1])), [rankedTools])
+  const ranks = useMemo(() => new Map(rankedTools.filter(tool => tool.listingType !== 'website').map((tool, i) => [tool.slug, i + 1])), [rankedTools])
   const categories = useMemo(() => [ALL, ...Array.from(new Set(rankedTools.map(t => t.category)))], [rankedTools])
   useEffect(() => {
     let frame: number | undefined
@@ -104,7 +104,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
           <h1 className="display-section text-ink">Tool Directory</h1>
         </div>
         <p className="text-xs text-ink-3 text-right hidden md:block">
-          {TOOLS.length} tools listed · <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="hover:text-beat-red">AIBeat Score</Link>
+          {TOOLS.length} listings · <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="hover:text-beat-red">AIBeat Score</Link>
         </p>
       </div>
 
@@ -211,7 +211,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
               {filtered.map((tool, i) => (
-                <ToolCard key={tool.slug} tool={tool} i={i} rank={ranks.get(tool.slug)!} />
+                <ToolCard key={tool.slug} tool={tool} i={i} rank={ranks.get(tool.slug)} />
               ))}
             </div>
           )}
@@ -223,11 +223,11 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
             <PaidCategoryPlacements category={cat} />
             <div className="flex items-center justify-between px-6 pt-5 pb-3">
               <div className="section-label">{cat}</div>
-              <span className="font-mono text-[10px] text-ink-4">{tools.length} tool{tools.length !== 1 ? 's' : ''}</span>
+              <span className="font-mono text-[10px] text-ink-4">{tools.length} {tools.every(tool => tool.listingType === 'website') ? (tools.length === 1 ? 'website' : 'websites') : (tools.length === 1 ? 'tool' : 'tools')}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
               {tools.map((tool, i) => (
-                <ToolCard key={tool.slug} tool={tool} i={i} rank={ranks.get(tool.slug)!} />
+                <ToolCard key={tool.slug} tool={tool} i={i} rank={ranks.get(tool.slug)} />
               ))}
             </div>
           </div>
@@ -252,7 +252,8 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
   )
 }
 
-function ToolCard({ tool, i, rank }: { tool: typeof TOOLS[number]; i: number; rank: number }) {
+function ToolCard({ tool, i, rank }: { tool: typeof TOOLS[number]; i: number; rank: number | undefined }) {
+  const isWebsite = tool.listingType === 'website'
   return (
     <article className={`min-w-0 p-4 border-b border-border ${i % 4 !== 3 ? 'md:border-r' : ''}`}>
       <Link
@@ -265,13 +266,13 @@ function ToolCard({ tool, i, rank }: { tool: typeof TOOLS[number]; i: number; ra
           <div aria-hidden="true" className="shrink-0">
             <ToolLogo tool={tool} className="w-9 h-9 rounded-md text-sm" />
           </div>
-          <span className="shrink-0 font-mono text-xs text-ink-3">#{rank}</span>
+          <span className="shrink-0 font-mono text-xs text-ink-3">{isWebsite ? 'Website' : `#${rank}`}</span>
         </div>
         <h2 className="min-w-0 break-words text-base font-semibold leading-snug text-ink mb-0.5">{tool.name}</h2>
         <div className="min-w-0 break-words font-mono text-xs text-ink-3 uppercase tracking-wide mb-1.5">{tool.category}</div>
         <p className="break-words text-sm text-ink-3 leading-relaxed mb-2 line-clamp-2">{tool.tagline}</p>
         <div className="flex flex-wrap justify-between items-start gap-2">
-          <span className="min-w-0 break-words text-xs font-semibold text-cyan-700">{getToolRatingLabel(tool)}</span>
+          {!isWebsite && <span className="min-w-0 break-words text-xs font-semibold text-cyan-700">{getToolRatingLabel(tool)}</span>}
           <span className={`min-w-0 max-w-full break-words font-mono text-xs px-1.5 py-0.5 ${
             tool.pricingType === 'free'     ? 'bg-beat-green-light text-beat-green' :
             tool.pricingType === 'freemium' ? 'bg-yellow-50 text-yellow-700' :

@@ -7,7 +7,8 @@ import { TOOLS } from '../lib/data'
 import { filterDirectoryTools, parseDirectoryFilters } from '../lib/directory-filters'
 
 const markup = renderToStaticMarkup(createElement(ToolsPage))
-const categories = Array.from(new Set(TOOLS.map(tool => tool.category)))
+const reviewListings = TOOLS.filter(tool => tool.listingType !== 'website')
+const categories = Array.from(new Set(reviewListings.map(tool => tool.category)))
 const unescape = (value: string) => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'")
 
 test('every category is a native link to its exact existing directory filter', () => {
@@ -36,13 +37,13 @@ test('tool reviews provide a labelled native GET search using the existing q con
   assert.match(form[1], /<button[^>]*type="submit"/)
 })
 
-test('each catalog tool keeps one permanent detail link and a semantic product heading', () => {
+test('each review listing keeps one permanent detail link and a semantic product heading', () => {
   const cards = Array.from(markup.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g))
-  assert.equal(cards.length, TOOLS.length)
+  assert.equal(cards.length, reviewListings.length)
   cards.forEach((card, index) => {
     const links = Array.from(card[1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g))
     assert.equal(links.length, 1)
-    assert.ok(links[0][1].includes(`href="/tools/${TOOLS[index].slug}"`))
+    assert.ok(links[0][1].includes(`href="/tools/${reviewListings[index].slug}"`))
     assert.match(links[0][1], /aria-label="View details for /)
     assert.match(links[0][2], /<h2\b/)
     assert.doesNotMatch(links[0][2], /<(?:a|button|input)\b/)
@@ -50,11 +51,11 @@ test('each catalog tool keeps one permanent detail link and a semantic product h
 })
 
 test('review counts and cards come from the same catalog without changing its order', () => {
-  assert.ok(markup.includes(`${TOOLS.length} tools listed.`))
+  assert.ok(markup.includes(`${reviewListings.length} tools listed.`))
   const cards = Array.from(markup.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g))
   const detailSlugs = cards.map(card => card[1].match(/href="\/tools\/([^"]+)"/)![1])
-  assert.deepEqual(detailSlugs, TOOLS.map(tool => tool.slug))
-  assert.equal(new Set(detailSlugs).size, TOOLS.length)
+  assert.deepEqual(detailSlugs, reviewListings.map(tool => tool.slug))
+  assert.equal(new Set(detailSlugs).size, reviewListings.length)
 })
 
 test('tools canonical stays permanent and category filtering stays on directory', () => {

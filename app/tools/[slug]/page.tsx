@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default function ToolPage({ params }: { params: { slug: string } }) {
   const tool = getToolBySlug(params.slug)
   if (!tool) notFound()
+  const isWebsite = tool.listingType === 'website'
   const guideSlug = isTranscriptionPick(tool.slug) ? tool.slug : null
   const guidePick = guideSlug ? TRANSCRIPTION_PICKS[guideSlug] : null
   const pricing = guidePick?.plan ?? tool.pricing
@@ -62,10 +63,12 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
               <h1 className="font-serif text-3xl font-bold text-ink leading-tight">{tool.name}</h1>
               <p className="text-ink-3 text-sm mt-1">{tool.tagline}</p>
               <div className="flex items-center gap-3 mt-2">
-                <span className="text-cyan-700 text-sm font-semibold">{getToolRatingLabel(tool)}</span>
-                <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="text-xs text-ink-3 hover:text-beat-red">
-                  How it works
-                </Link>
+                {isWebsite
+                  ? <span className="text-ink-2 text-sm font-semibold">Website</span>
+                  : <>
+                    <span className="text-cyan-700 text-sm font-semibold">{getToolRatingLabel(tool)}</span>
+                    <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="text-xs text-ink-3 hover:text-beat-red">How it works</Link>
+                  </>}
                 <span className={`font-mono text-[10px] px-2 py-0.5 ${
                   tool.pricingType === 'free' ? 'bg-beat-green-light text-beat-green' :
                   tool.pricingType === 'freemium' ? 'bg-yellow-50 text-yellow-700' :
@@ -81,7 +84,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
             </div>
           )}
 
-          <p className="text-sm mb-4"><Link href={`/directory?category=${encodeURIComponent(tool.category)}`} className="underline">Explore {tool.category} tools</Link></p>
+          <p className="text-sm mb-4"><Link href={`/directory?category=${encodeURIComponent(tool.category)}`} className="underline">Explore {tool.category}{isWebsite ? '' : ' tools'}</Link></p>
           {guidePick && (
             <div className="mb-5 space-y-2 border border-border p-4 text-sm text-ink-2">
               <p><strong>Editorial overview:</strong> Based on published product information, not hands-on testing.</p>
@@ -92,14 +95,14 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           {relatedNews.length > 0 && <section className="mb-6"><h2 className="font-serif text-xl mb-2">Related news</h2><ul>{relatedNews.map(article => <li key={article.slug}><Link className="text-sm underline" href={`/news/${article.slug}`}>{article.title}</Link></li>)}</ul></section>}
           {/* Quick Verdict */}
           <div className="bg-paper-2 border border-border p-4 mb-6">
-            <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-2">{tool.rating === null || guidePick ? 'Product overview' : 'Quick verdict'}</div>
+            <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-2">{isWebsite ? 'Website overview' : tool.rating === null || guidePick ? 'Product overview' : 'Quick verdict'}</div>
             <p className="text-sm text-ink-2 leading-relaxed">{tool.description}</p>
           </div>
 
           {/* Pros & Cons */}
           <div className="grid grid-cols-2 gap-4 mb-6">
             <div className="border border-beat-green p-4">
-              <div className="font-mono text-[10px] text-beat-green uppercase tracking-widest mb-3">Pros</div>
+              <div className="font-mono text-[10px] text-beat-green uppercase tracking-widest mb-3">{isWebsite ? 'What you’ll find' : 'Pros'}</div>
               <ul className="space-y-1.5">
                 {tool.pros.map((pro) => (
                   <li key={pro} className="text-xs text-ink-2 flex gap-2">
@@ -109,7 +112,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
               </ul>
             </div>
             <div className="border border-beat-red p-4">
-              <div className="font-mono text-[10px] text-beat-red uppercase tracking-widest mb-3">Cons</div>
+              <div className="font-mono text-[10px] text-beat-red uppercase tracking-widest mb-3">{isWebsite ? 'What to know' : 'Cons'}</div>
               <ul className="space-y-1.5">
                 {tool.cons.map((con) => (
                   <li key={con} className="text-xs text-ink-2 flex gap-2">
@@ -132,7 +135,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           {/* CTA */}
           <div className="bg-ink p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="text-white text-sm font-semibold mb-0.5">Try {tool.name}</div>
+              <div className="text-white text-sm font-semibold mb-0.5">{isWebsite ? 'Read' : 'Try'} {tool.name}</div>
               <div className="text-slate-300 text-xs">
                 {pricing} · {hasAffiliateLink ? 'Affiliate link — we earn a commission' : 'Official website'}
               </div>
@@ -170,7 +173,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           <ToolShareLinks name={tool.name} path={`/tools/${tool.slug}`} tagline={tool.tagline} />
 
           {/* Alternatives */}
-          <div className="border border-border p-4">
+          {(!isWebsite || alternatives.length > 0) && <div className="border border-border p-4">
             <div className="section-label">Alternatives to {tool.name}</div>
             {alternatives.map((alt) => {
               const altTool = TOOLS.find(t => t.slug === alt)
@@ -187,16 +190,16 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
                 </Link>
               )
             })}
-          </div>
+          </div>}
 
           {/* Compare link */}
-          <div className="bg-beat-blue-light border border-beat-blue p-4">
+          {!isWebsite && <div className="bg-beat-blue-light border border-beat-blue p-4">
             <div className="text-xs font-semibold text-beat-blue mb-1">Compare head to head</div>
             <p className="text-[11px] text-ink-3 mb-3">See how {tool.name} stacks up against alternatives.</p>
             <Link href="/compare" className="text-xs text-beat-blue font-semibold hover:underline">
               Browse comparisons →
             </Link>
-          </div>
+          </div>}
         </div>
       </div>
     </div>

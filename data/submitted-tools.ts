@@ -4290,4 +4290,30 @@ export const SUBMITTED_TOOLS: Tool[] = [
     ],
     "alternatives": []
   },
+  {
+    "slug": "intelligenz-welt",
+    "listingType": "website",
+    "name": "Intelligenz Welt",
+    "tagline": "German-first AI news, editorial analysis, and model discovery",
+    "description": "Intelligenz Welt is a German-first AI news website with editorial analysis, a Hugging Face model radar, and separate German and English RSS feeds.",
+    "category": "AI News & Resources",
+    "logo": "#19354a",
+    "logoInitials": "IW",
+    "rating": null,
+    "pricing": "Free to read",
+    "pricingType": "free",
+    "websiteUrl": "https://intelligenz-welt.de/",
+    "affiliateUrl": "https://intelligenz-welt.de/",
+    "featured": false,
+    "pros": [
+      "German news and analysis, with selected English coverage",
+      "Model radar links to trending Hugging Face listings",
+      "Separate RSS feeds for both editions"
+    ],
+    "cons": [
+      "English coverage is smaller than the German edition",
+      "The radar is a discovery aid, not a benchmark or model evaluation"
+    ],
+    "alternatives": []
+  },
 ]

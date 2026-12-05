@@ -131,14 +131,14 @@ test('server markup restores draft, selected controls, global rank labels and li
   assert.ok(selected.length)
   const links = Array.from(markup.matchAll(/href="\/tools\/([^"?]+)"/g), match => match[1])
   assert.deepEqual(links, selected.map(tool => tool.slug))
-  assert.deepEqual(Array.from(markup.matchAll(/>#(\d+)<\/span>/g), match => Number(match[1])), selected.map(tool => ranked.indexOf(tool) + 1))
+  assert.deepEqual(Array.from(markup.matchAll(/>#(\d+)<\/span>/g), match => Number(match[1])), selected.filter(tool => tool.listingType !== 'website').map(tool => softwareRanks().indexOf(tool) + 1))
   assert.match(html({ ...empty, q: 'ChatGPT' }), /value="ChatGPT"/)
 })
 
 test('unfiltered grouping follows first category occurrence and empty state stays recoverable', () => {
   const markup = html(empty)
   const labels = Array.from(markup.matchAll(/class="section-label">([^<]+)<\/div>/g), match => match[1])
-  assert.deepEqual(labels, Array.from(new Set(ranked.map(tool => tool.category))))
+  assert.deepEqual(labels, Array.from(new Set(ranked.map(tool => escapedText(tool.category)))))
   const emptyMarkup = html({ ...empty, q: 'zzzz-no-such-tool' })
   assert.match(emptyMarkup, /No tools match your filters/)
   assert.match(emptyMarkup, /Clear all filters/)
@@ -185,6 +185,7 @@ test('client wiring commits only via submit/buttons, keeps scroll and avoids key
 const cardMarkup = (filters: DirectoryFilters) => Array.from(
   html(filters).matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g), match => match[1])
 const escapedText = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7)
+const softwareRanks = () => ranked.filter(tool => tool.listingType !== 'website')
 const groupedTools = () => Array.from(new Set(ranked.map(tool => tool.category)))
   .flatMap(category => ranked.filter(tool => tool.category === category))
 
@@ -210,7 +211,10 @@ test('directory cards have product headings and one named native detail link in 
       const decorativeLogo = body.match(/<div\b[^>]*aria-hidden="true"[^>]*>([\s\S]*?)<\/div>/)
       assert.ok(decorativeLogo)
       assert.doesNotMatch(decorativeLogo[1], /<(?:a|button|input|select|textarea|h2|p)\b/i)
-      assert.ok(card.includes(`>#${ranked.indexOf(tool) + 1}</span>`))
+      if (tool.listingType === 'website') {
+        assert.match(card, />Website<\/span>/)
+        assert.doesNotMatch(card, />#\d+<\/span>/)
+      } else assert.ok(card.includes(`>#${softwareRanks().indexOf(tool) + 1}</span>`))
     })
   }
   assert.deepEqual(cardMarkup({ ...empty, q: 'zzzz-no-such-tool' }), [])
@@ -230,7 +234,7 @@ test('card presentation retains catalog text, factual score and pricing without 
     const spanText = Array.from(card.matchAll(/<span\b[^>]*>([^<]*)<\/span>/g), match => match[1])
     const score = tool.rating === null ? 'Not yet rated' : `AIBeat Score ${tool.rating}`
     const pricing = tool.pricingType === 'free' ? 'Free' : tool.pricingType === 'freemium' ? 'Freemium' : tool.pricing
-    assert.ok(spanText.includes(escapedText(score)))
+    assert.equal(spanText.includes(escapedText(score)), tool.listingType !== 'website')
     assert.ok(spanText.includes(escapedText(pricing)))
     assert.doesNotMatch(card, />\s*(?:Featured|Sponsored|Editor's Pick)\s*</)
   })

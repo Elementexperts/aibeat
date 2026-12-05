@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { TOOLS, getToolBySlug } from '../lib/data'
-import { toolDescription, toolMetadata } from '../lib/tool-seo'
+import { toolDescription, toolMetadata, toolSchema } from '../lib/tool-seo'
 import { isTranscriptionPick, TRANSCRIPTION_ALTERNATIVES, TRANSCRIPTION_GUIDE_PATH, TRANSCRIPTION_PICKS } from '../lib/transcription-guide'
+import { filterDirectoryTools } from '../lib/directory-filters'
 import { metadata as guideMetadata } from '../app/categories/ai-transcription-subtitles/page'
 import evidence from './fixtures/bing-seo-before.json'
 
@@ -84,4 +85,22 @@ test('transcription guide uses a clean self-canonical', () => {
   const canonical = 'https://www.aibeat.dev' + TRANSCRIPTION_GUIDE_PATH
   assert.equal(guideMetadata.alternates?.canonical, canonical)
   assert.equal(guideMetadata.openGraph && 'url' in guideMetadata.openGraph && guideMetadata.openGraph.url, canonical)
+})
+
+
+test('Intelligenz Welt is an unpaid website, searchable without software markup', () => {
+  const site = getToolBySlug('intelligenz-welt')!
+  assert.equal(site.listingType, 'website')
+  assert.equal(site.category, 'AI News & Resources')
+  assert.equal(site.featured, false)
+  assert.equal(site.rating, null)
+  assert.equal(site.websiteUrl, 'https://intelligenz-welt.de/')
+  assert.equal(site.affiliateUrl, site.websiteUrl)
+  assert.equal(site.affiliateOffer, undefined)
+  assert.ok(filterDirectoryTools(TOOLS, { q: 'Intelligenz Welt', category: site.category, pricing: '' }).includes(site))
+  const schema = toolSchema(site)
+  assert.equal(schema['@type'], 'WebPage')
+  assert.deepEqual(schema.mainEntity, { '@type': 'WebSite', name: site.name, url: site.websiteUrl })
+  assert.equal(schema.applicationCategory, undefined)
+  assert.match(String(toolMetadata(site).title), /AI News & Resources/)
 })

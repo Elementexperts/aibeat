@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 }
 
 export default function ToolsPage() {
-  const categories = Array.from(new Set(TOOLS.map((t) => t.category)))
+  const reviewListings = TOOLS.filter(tool => tool.listingType !== 'website')
+  const categories = Array.from(new Set(reviewListings.map((t) => t.category)))
 
   return (
     <div className="editorial-page max-w-5xl mx-auto px-0 border-x border-border">
@@ -30,7 +31,7 @@ export default function ToolsPage() {
           <h1 className="font-serif text-3xl font-bold text-ink">AI Tool Reviews</h1>
         </div>
         <p className="text-xs text-ink-3 max-w-xs text-right hidden md:block">
-          {TOOLS.length} tools listed. <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="hover:text-beat-red">How AIBeat Score works.</Link>
+          {reviewListings.length} tools listed. <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="hover:text-beat-red">How AIBeat Score works.</Link>
         </p>
       </div>
 
@@ -61,7 +62,7 @@ export default function ToolsPage() {
 
       {/* TOOLS GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-        {TOOLS.map((tool, i) => (
+        {reviewListings.map((tool, i) => (
           <article key={tool.slug} className={`min-w-0 p-4 border-b border-border ${i % 4 !== 3 ? 'md:border-r' : ''}`}>
             <Link href={`/tools/${tool.slug}`} data-directory-tool={tool.slug} aria-label={`View details for ${tool.name}`} className="block min-w-0 card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2">
               <div aria-hidden="true"><ToolLogo tool={tool} className="w-9 h-9 rounded-md text-sm mb-3" /></div>

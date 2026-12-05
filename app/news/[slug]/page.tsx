@@ -122,7 +122,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           {/* Related Tools */}
           {relatedTools.length > 0 && (
             <div className="border border-border p-4">
-              <div className="section-label">Tools mentioned</div>
+              <div className="section-label">{relatedTools.some(tool => tool.listingType === 'website') ? 'From the AIBeat Directory' : 'Tools mentioned'}</div>
               {relatedTools.map((tool) => (
                 <Link key={tool.slug} href={`/tools/${tool.slug}`}>
                   <div className="flex items-center gap-2.5 py-2.5 border-b border-border last:border-0 card-hover">
