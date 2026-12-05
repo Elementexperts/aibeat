@@ -102,7 +102,9 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           <div className="mt-8 p-3 bg-paper-2 border border-border text-[11px] text-ink-4 font-mono">
             {article.partnerName
               ? <>Disclosure: {article.partnerName} is an AIBeat partner. This feature uses direct links without referral tracking. It is general information, not legal or tax advice.</>
-              : <>Disclosure: Some links in this article are affiliate links. AIBeat.dev earns a commission if you sign up — at no extra cost to you. We never let affiliate relationships influence our editorial judgments.</>}
+              : article.unpaidEditorial
+                ? <>Disclosure: This is an unpaid editorial mention. This feature uses direct links, not affiliate links.</>
+                : <>Disclosure: Some links in this article are affiliate links. AIBeat.dev earns a commission if you sign up — at no extra cost to you. We never let affiliate relationships influence our editorial judgments.</>}
           </div>
         </article>
 
