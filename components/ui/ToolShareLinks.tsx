@@ -97,6 +97,7 @@ export function ToolShareLinks({
           <Copy className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
+      {/^\/tools\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path) && <a className="mt-4 block text-sm underline" href={`/badges?tool=${encodeURIComponent(path.slice(7))}`}>Get a Listed on AIBeat badge →</a>}
       <div className="mt-3 break-all font-mono text-[10px] text-ink-4">{copied ? 'Copied' : toolUrl}</div>
     </div>
   )

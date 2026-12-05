@@ -275,6 +275,8 @@ export function SubmitToolForm() {
                 Free listings may need a Listed on AIBeat badge or text link before approval. You can submit now and add it later, or add the page URL here if it is already live.
               </p>
 
+              <p className="mt-4 text-sm text-cyan-100"><Link href="/badges" className="underline">Choose a Premium, Light or Compact badge for a published listing →</Link></p>
+              <p className="mt-2 text-xs leading-6 text-slate-300">Already using an older badge? It remains supported. Nofollow links are accepted; a followed backlink is not required.</p>
               <div className="mt-5 grid gap-3 md:grid-cols-2">
                 <SnippetBox title="Visual badge" value={badgeSnippet()} onCopy={() => copy(badgeSnippet())} />
                 <SnippetBox title="Text link" value={textSnippet()} onCopy={() => copy(textSnippet())} />

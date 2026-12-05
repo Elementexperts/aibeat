@@ -1,4 +1,5 @@
-import { AIBEAT_BADGE_PATHS, AIBEAT_CANONICAL_URL } from '@/data/founder-services'
+import { LEGACY_BADGE_PATHS, V2_BADGE_PATHS, isCanonicalToolSlug } from '@/lib/aibeat-badges'
+import { TOOLS } from '@/lib/data'
 
 export type VerificationMethod = 'badge' | 'text'
 export type VerificationStatus = 'not_required' | 'pending' | 'verified' | 'failed' | 'manual_review' | 'expired'
@@ -21,6 +22,7 @@ type VerifyInput = {
   websiteUrl: string
   verificationPageUrl: string
   verificationMethod: VerificationMethod
+  listingSlug?: string
   fetchImpl?: typeof fetch
   timeoutMs?: number
   maxBytes?: number
@@ -41,6 +43,7 @@ const PRIVATE_IPV4 = [
 function parseHttpsUrl(value: string, allowLocalhost = false): URL | undefined {
   try {
     const url = new URL(value)
+    if (url.username || url.password || url.port) return undefined
     if (url.protocol !== 'https:' && !(allowLocalhost && url.protocol === 'http:' && url.hostname === 'localhost')) return undefined
     return url
   } catch {
@@ -52,27 +55,23 @@ function isUnsafeHost(hostname: string) {
   const host = hostname.toLowerCase()
   if (BLOCKED_HOSTS.includes(host)) return true
   if (PRIVATE_IPV4.some((pattern) => pattern.test(host))) return true
-  return /^\d+\.\d+\.\d+\.\d+$/.test(host)
-}
-
-function rootDomain(hostname: string) {
-  const parts = hostname.toLowerCase().replace(/^www\./, '').split('.')
-  return parts.slice(-2).join('.')
+  return host.includes(':') || /^\d+\.\d+\.\d+\.\d+$/.test(host)
 }
 
 function sameOrSubdomain(pageHost: string, websiteHost: string) {
-  const page = pageHost.toLowerCase()
-  const website = websiteHost.toLowerCase()
-  return page === website || page.endsWith(`.${website}`) || rootDomain(page) === rootDomain(website)
+  const page = pageHost.toLowerCase().replace(/^www\./, '')
+  const website = websiteHost.toLowerCase().replace(/^www\./, '')
+  return page === website || page.endsWith(`.${website}`)
 }
 
 export function normalizeAibeatDestination(raw: string) {
   try {
-    const url = new URL(raw, AIBEAT_CANONICAL_URL)
+    const url = new URL(raw.startsWith('//') ? `https:${raw}` : raw)
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port) return undefined
     const host = url.hostname.toLowerCase()
     const pathname = url.pathname.replace(/\/$/, '') || '/'
     if (!APPROVED_HOSTS.has(host)) return undefined
-    if (!APPROVED_PATHS.has(pathname)) return undefined
+    if (!APPROVED_PATHS.has(pathname) && !(pathname.startsWith('/tools/') && isCanonicalToolSlug(pathname.slice(7)))) return undefined
     return `https://aibeat.dev${pathname === '/' ? '' : pathname}`
   } catch {
     return undefined
@@ -95,51 +94,77 @@ function visibleHtml(fragment: string) {
 }
 
 function attr(fragment: string, name: string) {
-  const match = fragment.match(new RegExp(`${name}\\s*=\\s*["']([^"']+)["']`, 'i'))
-  return match?.[1]
+  // Consume complete attributes so strings inside another attribute cannot spoof href/src.
+  const attributes = fragment.replace(/^<[a-z0-9]+\b/i, '')
+  for (const match of Array.from(attributes.matchAll(/([^\s=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g))) {
+    if (match[1].toLowerCase() === name) return match[2] ?? match[3] ?? match[4] ?? ''
+  }
+  return undefined
 }
-
 function pageTitle(html: string) {
   return html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/\s+/g, ' ').trim().slice(0, 160)
 }
 
-export function inspectAibeatLink(html: string, method: VerificationMethod, checkedAt = new Date().toISOString()): VerificationResult {
-  const anchors = Array.from(html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)).map((match) => match[0])
-  for (const anchor of anchors) {
-    if (!visibleHtml(anchor)) continue
-    const href = attr(anchor, 'href')
-    if (!href) continue
-    const matchedHref = normalizeAibeatDestination(href)
-    if (!matchedHref) continue
-
-    if (method === 'text') {
-      return { ok: true, status: 'verified', evidence: { matchedHref, pageTitle: pageTitle(html), checkedAt } }
-    }
-
-    const imageMatch = anchor.match(/<img\b[^>]*>/i)?.[0]
-    const src = imageMatch ? attr(imageMatch, 'src') : undefined
-    const matchedBadgeSrc = src && AIBEAT_BADGE_PATHS.some((path) => {
-      try {
-        const normalized = new URL(src, AIBEAT_CANONICAL_URL)
-        return APPROVED_HOSTS.has(normalized.hostname.toLowerCase()) && normalized.pathname === path
-      } catch {
-        return false
+export function inspectAibeatLink(html: string, method: VerificationMethod, checkedAt = new Date().toISOString(), expectedSlug?: string): VerificationResult {
+  if (expectedSlug !== undefined && !isCanonicalToolSlug(expectedSlug)) return { ok: false, status: 'failed', reason: 'Invalid listing identity.' }
+  // Ignore comments and inert markup, rather than finding examples inside scripts.
+  const source = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+  const stack: Array<{ tag: string; hidden: boolean }> = []
+  let anchor: { href?: string; visible: boolean; image?: string; text: string } | undefined
+  const tokens = source.match(/<(?:(?:"[^"]*"|'[^']*'|[^'">])*)>|[^<]+/g) || []
+  for (const token of tokens) {
+    const closing = token.match(/^<\/([a-z0-9]+)/i)?.[1]?.toLowerCase()
+    if (closing) {
+      if (closing === 'a' && anchor) {
+        const { href, visible, image, text } = anchor
+        anchor = undefined
+        if (visible && href) {
+          const isGeneral = APPROVED_PATHS.has(new URL(href).pathname)
+          const exactListing = expectedSlug && href === `https://aibeat.dev/tools/${expectedSlug}`
+          if (method === 'text' && text.trim() && (isGeneral || exactListing)) return { ok: true, status: 'verified', evidence: { matchedHref: href, pageTitle: pageTitle(html), checkedAt } }
+          if (method === 'badge' && image) {
+            const url = new URL(image.startsWith('//') ? 'https:' + image : image)
+            const legacy = LEGACY_BADGE_PATHS.includes(url.pathname)
+            if ((legacy && (isGeneral || exactListing)) || (V2_BADGE_PATHS.includes(url.pathname) && exactListing)) return { ok: true, status: 'verified', evidence: { matchedHref: href, matchedBadgeSrc: image, pageTitle: pageTitle(html), checkedAt } }
+          }
+        }
       }
-    }) ? src : undefined
-
-    if (matchedBadgeSrc) {
-      return { ok: true, status: 'verified', evidence: { matchedHref, matchedBadgeSrc, pageTitle: pageTitle(html), checkedAt } }
+      const index = stack.map(s => s.tag).lastIndexOf(closing)
+      if (index >= 0) stack.splice(index)
+      continue
     }
-    return { ok: false, status: 'failed', reason: 'The badge image was found, but it is not wrapped in the required AIBeat link.' }
+    const tag = token.match(/^<([a-z0-9]+)/i)?.[1]?.toLowerCase()
+    if (!tag) { if (anchor && !stack.some(s => s.hidden)) anchor.text += token; continue }
+    const hidden = stack.some(s => s.hidden) || !visibleHtml(token)
+    if (tag === 'a') anchor = { href: normalizeAibeatDestination(attr(token, 'href') || ''), visible: !hidden, text: '' }
+    if (tag === 'img' && anchor && !hidden && attr(token, 'srcset') === undefined && !stack.some(s => s.tag === 'picture')) {
+      const src = attr(token, 'src')
+      try {
+        const url = new URL(src?.startsWith('//') ? 'https:' + src : src || '')
+        const legacy = LEGACY_BADGE_PATHS.includes(url.pathname)
+        if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password && !url.port && APPROVED_HOSTS.has(url.hostname) && (legacy || (V2_BADGE_PATHS.includes(url.pathname) && !url.search && !url.hash))) anchor.image = src
+      } catch { /* Invalid or unrelated images cannot prove installation. */ }
+    }
+    if (!['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'].includes(tag)) stack.push({ tag, hidden })
   }
-
-  return { ok: false, status: 'failed', reason: method === 'badge' ? 'The page does not contain the approved linked AIBeat badge.' : 'The page does not contain a visible link to AIBeat.' }
+  return { ok: false, status: 'failed', reason: expectedSlug ? 'No visible approved badge or text link to this listing was found. Keep the badge inside the correct listing link; existing legacy homepage badges remain supported.' : 'No supported legacy AIBeat link was found. For a V2 badge, select its published listing before checking.' }
 }
 
 async function readLimitedText(response: Response, maxBytes: number) {
-  const text = await response.text()
-  if (text.length > maxBytes) throw new Error('The verification page response is too large.')
-  return text
+  if (!response.body) return ''
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let size = 0, text = ''
+  try {
+    while (true) {
+      const { value, done } = await reader.read()
+      if (done) break
+      size += value.byteLength
+      if (size > maxBytes) { await reader.cancel(); throw new Error('The verification page response is too large.') }
+      text += decoder.decode(value, { stream: true })
+    }
+    return text + decoder.decode()
+  } finally { reader.releaseLock() }
 }
 
 export async function verifyAibeatLink(input: VerifyInput): Promise<VerificationResult> {
@@ -149,6 +174,9 @@ export async function verifyAibeatLink(input: VerifyInput): Promise<Verification
   if (isUnsafeHost(websiteUrl.hostname) || isUnsafeHost(pageUrl.hostname)) return { ok: false, status: 'failed', reason: 'Unsafe internal or IP hostnames are not allowed.' }
   if (!sameOrSubdomain(pageUrl.hostname, websiteUrl.hostname)) return { ok: false, status: 'failed', reason: 'Verification page must be on the official website domain or an allowed subdomain.' }
 
+  const identity = (value: string) => { const url = new URL(value); return url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '') }
+  const listing = input.listingSlug ? TOOLS.find(t => t.slug === input.listingSlug) : TOOLS.find(t => identity(t.websiteUrl) === identity(input.websiteUrl))
+  if (input.listingSlug && (!listing || identity(listing.websiteUrl) !== identity(input.websiteUrl))) return { ok: false, status: 'failed', reason: 'The listing does not match the official product website.' }
   const fetchImpl = input.fetchImpl || fetch
   const timeoutMs = input.timeoutMs || 8000
   const maxBytes = input.maxBytes || 250000
@@ -164,7 +192,7 @@ export async function verifyAibeatLink(input: VerifyInput): Promise<Verification
         const location = response.headers.get('location')
         if (!location) return { ok: false, status: 'failed', reason: 'Redirect response did not include a destination.' }
         const next = new URL(location, current)
-        if (isUnsafeHost(next.hostname)) return { ok: false, status: 'failed', reason: 'Redirect points to an unsafe host.' }
+        if (!parseHttpsUrl(next.toString()) || !sameOrSubdomain(next.hostname, websiteUrl.hostname) || isUnsafeHost(next.hostname)) return { ok: false, status: 'failed', reason: 'Redirect points to an unsafe host.' }
         current = next.toString()
         continue
       }
@@ -173,7 +201,7 @@ export async function verifyAibeatLink(input: VerifyInput): Promise<Verification
       const type = response.headers.get('content-type') || ''
       if (!type.includes('text/html')) return { ok: false, status: 'failed', reason: 'The verification page must return HTML content.' }
       const html = await readLimitedText(response, maxBytes)
-      return inspectAibeatLink(html, input.verificationMethod)
+      return inspectAibeatLink(html, input.verificationMethod, undefined, listing?.slug)
     } catch (err) {
       return { ok: false, status: 'failed', reason: err instanceof Error && err.name === 'AbortError' ? 'Verification timed out. Please try again.' : err instanceof Error ? err.message : 'Verification failed.' }
     } finally {
