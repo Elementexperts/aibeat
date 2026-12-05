@@ -838,6 +838,7 @@
   },
   {
     "slug": "warmloop",
+    "logoUrl": "/tool-logos/warmloop.png",
     "name": "Warmloop",
     "tagline": "LinkedIn automation and AI SDR platform that manages outbound outreach, replies, and meeting booking.",
     "description": "Warmloop is a cloud-based LinkedIn automation platform equipped with an AI SDR that manages prospecting, outreach, and meeting scheduling. It automates multi-step sequences across LinkedIn and email, monitors intent signals like profile visits and post engagements, and uses a custom knowledge base to generate responses. The service also features dedicated residential IPs, automated warm-up safety limits, calendar syncing with Google Calendar and Outlook, and CRM integrations.",
@@ -863,6 +864,7 @@
   },
   {
     "slug": "chimpseo",
+    "logoUrl": "/tool-logos/chimpseo.png",
     "name": "ChimpSEO",
     "tagline": "AI article writer and programmatic SEO engine for scaling search rankings.",
     "description": "ChimpSEO is an SEO automation platform that connects with Google Search Console and CMS platforms like WordPress and Webflow. It identifies ranking opportunities for positions 4 to 20, conducts SERP research, generates long-form articles with structured FAQs and schema markup, and builds programmatic SEO landing pages from dynamic variable templates.",
@@ -888,6 +890,7 @@
   },
   {
     "slug": "ai-health-export",
+    "logoUrl": "/tool-logos/ai-health-export.png",
     "name": "AI Health Export",
     "tagline": "Export Apple Health metrics to CSV and analyze health trends with AI chat",
     "description": "AI Health Export is an application that converts Apple Health data into AI-ready CSV files and provides conversational analysis. It supports up to 172 metrics, including activity, sleep, cardiovascular data, and connected medical records. Users can chat directly within the app using integrated AI or export structured data files to tools such as ChatGPT, Claude, and spreadsheets.",
@@ -913,6 +916,7 @@
   },
   {
     "slug": "quicksinq",
+    "logoUrl": "/tool-logos/quicksinq.png",
     "name": "QuickSinq",
     "tagline": "Sync PayPal sales and expenses directly to Wave Accounting.",
     "description": "QuickSinq connects PayPal Business accounts to Wave Accounting to import supported sales and expenses. It automatically separates processing fees into distinct expense entries and queues transactions for user review before booking them into Wave.",

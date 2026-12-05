@@ -5,6 +5,86 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "imagebranch",
+  "name": "ImageBranch",
+  "websiteUrl": "https://imagebranch.com/",
+  "category": "Image",
+  "tagline": "Generate matching image sets and branch selected edits into saved versions",
+  "description": "ImageBranch is an AI image editor and template generator for icons, stickers, emotes and other visual sets. Users mark an area, describe an edit and retain earlier versions to compare or branch from. Templates organize coordinated assets into sheets for export. Free starting credits are limited; generated details and visual consistency should be reviewed before use.",
+  "pricing": "Limited free starting credits; paid subscriptions and credit packs available, with generation costs shown before use",
+  "pricingType": "freemium",
+  "pros": [
+    "Version history and branching edits",
+    "Templates for coordinated visual sets",
+    "Credit costs shown before generation"
+  ],
+  "cons": [
+    "Free generation allowance is limited",
+    "Generated assets may need corrections"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Im",
+  "logoUrl": "/tool-logos/imagebranch.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://imagebranch.com/",
+  "alternatives": []
+},
+{
+  "slug": "take-dictation",
+  "name": "Take Dictation",
+  "websiteUrl": "https://takedictation.com/",
+  "category": "Audio",
+  "tagline": "Dictate at the cursor on Mac with on-device transcription and rule-based cleanup",
+  "description": "Take Dictation turns English speech into text at the cursor on Apple silicon Macs running macOS 26 or later. Its cleanup uses fixed rules rather than generative rewriting. The provider states that dictation audio and transcripts stay on the device. A 14-day trial is available, followed by a one-time household licence; organization licensing is quoted separately.",
+  "pricing": "14-day trial; one-time household licence advertised at $29 through December 31, 2026, then $39; organization pricing on request",
+  "pricingType": "paid",
+  "pros": [
+    "On-device dictation according to the provider",
+    "One-time household licence",
+    "Cursor insertion with configurable talk key"
+  ],
+  "cons": [
+    "Apple silicon and macOS 26 or later required",
+    "English dictation only",
+    "Cleanup is rule-based, not generative rewriting"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ta",
+  "logoUrl": "/tool-logos/take-dictation.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://takedictation.com/",
+  "alternatives": []
+},
+{
+  "slug": "overdrive-lab",
+  "name": "Overdrive Lab",
+  "websiteUrl": "https://overdrivelab.com/",
+  "category": "Marketing",
+  "tagline": "Research, draft and review brand content with software agents — founding beta waitlist",
+  "description": "Overdrive Lab combines brand research, content drafting, review and scheduled publishing through software agents. Saved brand context and feedback can inform later drafts, while the user approves content before publication. Access is through a selective Founding Beta waitlist, not immediate public signup. Public pricing has not been announced; accepted applicants receive usage-cost details before joining. Automatic performance-based optimization is not part of the advertised beta.",
+  "pricing": "Selective Founding Beta waitlist; public pricing not announced; any usage costs disclosed to accepted applicants before joining",
+  "pricingType": "paid",
+  "pros": [
+    "Brand context and review in one workflow",
+    "Human approval before connected publishing",
+    "Saved feedback for later drafts"
+  ],
+  "cons": [
+    "Access requires beta acceptance",
+    "Pricing is not public",
+    "Generated content still needs factual review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ov",
+  "logoUrl": "/tool-logos/overdrive-lab.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://overdrivelab.com/",
+  "alternatives": []
+},
+{
   "slug": "lansy-desk",
   "name": "Lansy Desk",
   "websiteUrl": "https://lansy.ai/desk",
