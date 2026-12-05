@@ -5,7 +5,7 @@ The homepage shows verified organic click rankings, not editorial AIBeat Scores 
 ## Review safely
 
 - Vercel Preview deployments and the local dev server render synthetic examples with an explicit “Preview only” label. Different periods have different top tools. No GA4 credentials or changes to site tracking are needed for review.
-- Production uses no fixtures. Without a valid, recent snapshot it shows a neutral empty state. Periods lacking full coverage or qualifying clicks show a separate low-data state. The dashboard should not claim lifetime coverage if only newer data is available.
+- Production uses no fixtures. Without a valid, recent snapshot it shows labeled editorial picks instead of rankings or inactive controls. Periods lacking full coverage or qualifying clicks show a separate low-data state. The dashboard should not claim lifetime coverage if only newer data is available.
 - Rankings use existing `tool_outbound_click` events from detail pages (event parameter `tool_slug`). Each organic click counts once as recorded; this is not a measure of unique users or completed visits. At least three clicks are required per tool; ties break alphabetically by slug. Website and service listings are excluded.
 
 ## Connect after approval

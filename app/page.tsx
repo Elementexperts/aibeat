@@ -3,7 +3,7 @@ import { HomeToolSearch } from '@/components/ui/HomeToolSearch'
 import { NewsImage } from '@/components/ui/NewsImage'
 import type { Metadata } from 'next'
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Compass, Megaphone, Newspaper, Rocket, ShieldCheck, Sparkles, Zap } from 'lucide-react'
-import { TOOLS, getFeaturedTools, getPopularTools } from '@/lib/data'
+import { TOOLS, getFeaturedTools, getPopularTools, type Tool } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
 import { NewsletterBox } from '@/components/ui/NewsletterBox'
 import { PremiumToolCard } from '@/components/ui/PremiumToolCard'
@@ -66,10 +66,22 @@ function categorySummary() {
   }))
 }
 
+const HOMEPAGE_LOGOS: Partial<Record<string, string>> = {
+  chatgpt: '/tool-logos/home-openai.png',
+  'openai-api': '/tool-logos/home-openai.png',
+  cursor: '/tool-logos/home-cursor.png',
+  notion: '/tool-logos/home-notion.png',
+}
+
+function withHomepageLogo(tool: Tool): Tool {
+  const logoUrl = HOMEPAGE_LOGOS[tool.slug]
+  return logoUrl ? { ...tool, logoUrl } : tool
+}
+
 export default async function HomePage() {
   const articles = await getArticles()
-  const popularTools = getPopularTools(5)
-  const trendingCatalog = new Map(TOOLS.filter(eligibleTrendingTool).map((tool) => [tool.slug, tool]))
+  const popularTools = getPopularTools(5).map(withHomepageLogo)
+  const trendingCatalog = new Map(TOOLS.filter(eligibleTrendingTool).map((tool) => [tool.slug, withHomepageLogo(tool)]))
   const { snapshot, sample } = await getHomeTrending(new Set(trendingCatalog.keys()))
   const boards: Partial<Record<TrendingPeriod, ReactNode>> = {}
   for (const { id } of TRENDING_PERIODS) {
@@ -338,7 +350,27 @@ export default async function HomePage() {
         </section>
       )}
 
-      <TrendingTools boards={boards} sample={sample} through={snapshot?.through} coverageStart={snapshot?.coverageStart} />
+      {snapshot ? (
+        <TrendingTools boards={boards} sample={sample} through={snapshot.through} coverageStart={snapshot.coverageStart} />
+      ) : (
+        <section aria-labelledby="homepage-editorial-picks" className="border-y border-white/10 bg-white/[0.025] py-20">
+          <div className="site-shell">
+            <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">AIBeat Editorial Picks</p>
+                <h2 id="homepage-editorial-picks" className="mt-3 display-section text-white">Tools worth comparing</h2>
+                <p className="mt-3 text-sm text-[var(--aibeat-text-secondary)]">Curated comparisons while click-based rankings are unavailable.</p>
+              </div>
+              <Link href="/directory" className="shrink-0 self-start rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:border-cyan-300/40 sm:self-auto">Browse the tool directory</Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {getPopularTools().filter((tool) => eligibleTrendingTool(tool) && !popularTools.some(({ slug }) => slug === tool.slug)).slice(0, 4).map(withHomepageLogo).map((tool) => (
+                <PremiumToolCard key={tool.slug} tool={tool} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="site-shell grid gap-6 py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="premium-card p-6 md:p-8">
