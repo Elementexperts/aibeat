@@ -7,12 +7,6 @@ let stripeClient: Stripe | null = null
 export type CheckoutTier = 'simple' | 'featured' | 'spotlightPro'
 export type PaidSubmissionPlanKey = typeof PAID_SUBMISSION_PLAN_IDS[number]
 
-export const PRICE_IDS = {
-  simple: process.env.STRIPE_PRICE_SIMPLE_PLACEMENT,
-  featured: process.env.STRIPE_PRICE_FEATURED_PLACEMENT,
-  spotlightPro: process.env.STRIPE_PRICE_SPOTLIGHT_PRO,
-}
-
 export const CHECKOUT_TIERS = ['simple', 'featured', 'spotlightPro'] as const
 
 export const PLAN_TO_TIER: Record<PaidSubmissionPlanKey, CheckoutTier> = {
@@ -32,7 +26,7 @@ type StripeListingPackageConfig = {
   name: string
   priceLabel: string
   envVar: string
-  fallbackEnvVar?: string
+  previousEnvVar: string
 }
 
 export const STRIPE_LISTING_PACKAGES: Record<PaidSubmissionPlanKey, StripeListingPackageConfig> = {
@@ -40,19 +34,22 @@ export const STRIPE_LISTING_PACKAGES: Record<PaidSubmissionPlanKey, StripeListin
     key: 'simple',
     name: 'Simple Placement',
     priceLabel: getPlanById('simple').priceLabel,
-    envVar: 'STRIPE_PRICE_SIMPLE_PLACEMENT',
+    envVar: 'STRIPE_PRICE_SIMPLE_PLACEMENT_V2',
+    previousEnvVar: 'STRIPE_PRICE_SIMPLE_PLACEMENT',
   },
   featured: {
     key: 'featured',
     name: 'Featured Placement',
     priceLabel: getPlanById('featured').priceLabel,
-    envVar: 'STRIPE_PRICE_FEATURED_PLACEMENT',
+    envVar: 'STRIPE_PRICE_FEATURED_PLACEMENT_V2',
+    previousEnvVar: 'STRIPE_PRICE_FEATURED_PLACEMENT',
   },
   spotlight_pro: {
     key: 'spotlight_pro',
     name: 'Spotlight Pro',
     priceLabel: getPlanById('spotlight_pro').priceLabel,
-    envVar: 'STRIPE_PRICE_SPOTLIGHT_PRO',
+    envVar: 'STRIPE_PRICE_SPOTLIGHT_PRO_V2',
+    previousEnvVar: 'STRIPE_PRICE_SPOTLIGHT_PRO',
   },
 }
 
@@ -108,17 +105,14 @@ export function getStripePriceId(planKey: string) {
 }
 
 export function getStripePriceIdForTier(tier: string) {
-  const priceIds = getStripePriceIds()
   if (!isCheckoutTier(tier)) return ''
-  return priceIds[tier] || ''
+  const { envVar, previousEnvVar } = STRIPE_LISTING_PACKAGES[TIER_TO_PLAN[tier]]
+  return process.env[envVar] || process.env[previousEnvVar] || ''
 }
 
-export function getStripePriceIds() {
-  return {
-    simple: process.env.STRIPE_PRICE_SIMPLE_PLACEMENT,
-    featured: process.env.STRIPE_PRICE_FEATURED_PLACEMENT,
-    spotlightPro: process.env.STRIPE_PRICE_SPOTLIGHT_PRO,
-  } satisfies Record<CheckoutTier, string | undefined>
+export function getAcceptedStripePriceIdsForTier(tier: CheckoutTier) {
+  const { previousEnvVar } = STRIPE_LISTING_PACKAGES[TIER_TO_PLAN[tier]]
+  return new Set([getStripePriceIdForTier(tier), process.env[previousEnvVar]].filter(Boolean))
 }
 
 export function validateStripeCheckoutConfig(tier: CheckoutTier) {

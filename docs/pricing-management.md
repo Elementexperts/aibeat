@@ -50,7 +50,7 @@ request submitted
 
 Do not accept client-supplied amounts or arbitrary Stripe Price IDs. The browser sends only an allowed plan key, and the server resolves the Price ID from environment variables.
 
-Before deploying a price change, verify that each configured production Price ID resolves to the advertised one-time USD base price. The checkout route rejects mismatches. Review any still-open sessions and pending payments at the old prices before remapping: payment verification uses the configured Price ID. Do not change webhook validation or existing purchases to force a price rollout.
+For this rollout, add `STRIPE_PRICE_SIMPLE_PLACEMENT_V2`, `STRIPE_PRICE_FEATURED_PLACEMENT_V2`, and `STRIPE_PRICE_SPOTLIGHT_PRO_V2` before publishing. The original variables remain in place for existing sessions: the webhook accepts both exact Price IDs for the same tier, while new checkouts prefer the new IDs and reject mismatching prices. Production can set `STRIPE_VERIFY_SPOTLIGHT_PRICE_BUILD=1` to gate the first `npm run build` on a read-only check that all three Prices are live, active, one-time USD and match the advertised base amounts. No session or payment is created by this verification.
 
 ## Free Listing Verification
 
