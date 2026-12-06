@@ -20,6 +20,7 @@ export interface Article {
 }
 
 export interface Tool {
+  directoryPublishedAt?: string
   listingType?: 'software' | 'service' | 'website'
   slug: string
   name: string
