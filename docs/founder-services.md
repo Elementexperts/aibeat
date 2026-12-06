@@ -34,9 +34,9 @@ Edit package names, prices, availability text, inclusions, exclusions, CTAs, and
 The current package menu includes:
 
 - Free Listing: Free.
-- Simple Placement: $1.99 one time.
-- Featured Placement: $9.95 one time.
-- Spotlight Pro: $29 one time.
+- Simple Placement: $4.99 one time.
+- Featured Placement: $19.95 one time.
+- Spotlight Pro: $49.99 one time.
 - Launch Campaign: Custom.
 - Newsletter Sponsorship: Custom.
 - Sponsored Article: $199 one time.

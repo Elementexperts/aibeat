@@ -90,8 +90,8 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     id: 'simple',
     name: 'Simple Placement',
     shortDescription: 'For straightforward placement where a verified badge is unavailable, difficult to verify, or cannot be added by a free-submission user.',
-    priceLabel: '$1.99 one time',
-    priceAmount: 1.99,
+    priceLabel: '$4.99 one time',
+    priceAmount: 4.99,
     billingType: 'one_time',
     features: [
       'Standard directory listing',
@@ -105,7 +105,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
       'No ranking, traffic, leads or positive editorial coverage guarantee',
     ],
     turnaround: 'Reviewed before publication',
-    ctaLabel: 'Choose Simple - $1.99',
+    ctaLabel: 'Choose Simple - $4.99',
     ctaHref: '/submit?plan=simple',
     category: 'listing',
     active: true,
@@ -117,8 +117,8 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     id: 'featured',
     name: 'Featured Placement',
     shortDescription: 'For a stronger middle-tier placement with additional visibility or handling.',
-    priceLabel: '$9.95 one time',
-    priceAmount: 9.95,
+    priceLabel: '$19.95 one time',
+    priceAmount: 19.95,
     billingType: 'one_time',
     recommended: true,
     badge: 'Most popular',
@@ -136,7 +136,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     ],
     turnaround: '2-4 business days',
     placementDuration: '7 days',
-    ctaLabel: 'Choose Featured - $9.95',
+    ctaLabel: 'Choose Featured - $19.95',
     ctaHref: '/submit?plan=featured',
     category: 'listing',
     active: true,
@@ -148,8 +148,8 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     id: 'spotlight_pro',
     name: 'Spotlight Pro',
     shortDescription: 'For complex submissions, enhanced Spotlight placement, or more involved workflows.',
-    priceLabel: '$29.00 one time',
-    priceAmount: 29,
+    priceLabel: '$49.99 one time',
+    priceAmount: 49.99,
     billingType: 'one_time',
     features: [
       'Everything in Featured Placement',
@@ -166,7 +166,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     ],
     turnaround: '1-3 business days',
     placementDuration: '14 days',
-    ctaLabel: 'Get Spotlight Pro - $29.00',
+    ctaLabel: 'Get Spotlight Pro - $49.99',
     ctaHref: '/submit?plan=spotlight_pro',
     category: 'listing',
     active: true,
@@ -398,6 +398,10 @@ export function getRecommendedPlan() {
 
 export function getPlanById(id: string | null | undefined) {
   return getActivePlans().find((plan) => plan.id === id) || getActivePlans()[0]
+}
+
+export function getSubmissionPlan(id: string | null | undefined) {
+  return getSubmissionPlans().find((plan) => plan.id === id) ?? getPlanById('free')
 }
 
 export function getSubmissionPlans() {

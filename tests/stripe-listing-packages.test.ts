@@ -13,12 +13,14 @@ import {
   getStripePriceIdForTier,
   isCheckoutTier,
   isPaidSubmissionPlanKey,
+  matchesCheckoutListingPrice,
   validateStripeCheckoutConfig,
 } from '../lib/stripe'
 import {
   markStripeEventProcessed,
   processCheckoutSessionEvent,
   resetStripeWebhookStateForTests,
+  validateCheckoutSessionPrice,
 } from '../lib/stripe-webhook'
 import { POST as stripeWebhookPOST } from '../app/api/stripe/webhook/route'
 
@@ -29,6 +31,9 @@ const ENV_KEYS = [
   'STRIPE_PRICE_SIMPLE_PLACEMENT',
   'STRIPE_PRICE_FEATURED_PLACEMENT',
   'STRIPE_PRICE_SPOTLIGHT_PRO',
+  'STRIPE_PRICE_SIMPLE_PLACEMENT_V2',
+  'STRIPE_PRICE_FEATURED_PLACEMENT_V2',
+  'STRIPE_PRICE_SPOTLIGHT_PRO_V2',
   'STRIPE_WEBHOOK_SECRET',
 ]
 
@@ -106,6 +111,36 @@ test('paid listing plan key allowlist accepts existing data ids and checkout tie
   assert.equal(getCheckoutTierForPlan('spotlight_pro'), 'spotlightPro')
   assert.equal(getPlanKeyForCheckoutTier('spotlightPro'), 'spotlight_pro')
   assert.equal(getCheckoutPlan('not-real'), null)
+})
+
+test('Stripe price gate matches only an active one-time USD price at the advertised amount', () => {
+  const price = { active: true, currency: 'usd', type: 'one_time', billing_scheme: 'per_unit', unit_amount: 499 } as const
+  assert.equal(matchesCheckoutListingPrice('simple', price), true)
+  assert.equal(matchesCheckoutListingPrice('featured', { ...price, unit_amount: 1995 }), true)
+  assert.equal(matchesCheckoutListingPrice('spotlight_pro', { ...price, unit_amount: 4999 }), true)
+  for (const mismatch of [{ unit_amount: 199 }, { currency: 'eur' }, { active: false }, { type: 'recurring' }, { billing_scheme: 'tiered' }] as const) {
+    assert.equal(matchesCheckoutListingPrice('simple', { ...price, ...mismatch }), false)
+  }
+})
+
+test('new prices win for checkout while existing sessions retain their own tier prices', async () => {
+  await withStripeEnv({
+    STRIPE_PRICE_SIMPLE_PLACEMENT: 'price_simple_199',
+    STRIPE_PRICE_SIMPLE_PLACEMENT_V2: 'price_simple_499',
+    STRIPE_PRICE_FEATURED_PLACEMENT_V2: 'price_featured_1995',
+    STRIPE_PRICE_SPOTLIGHT_PRO_V2: 'price_spotlight_4999',
+  }, () => {
+    assert.equal(getStripePriceIdForTier('simple'), 'price_simple_499')
+    assert.equal(getStripePriceIdForTier('featured'), 'price_featured_1995')
+    assert.equal(getStripePriceIdForTier('spotlightPro'), 'price_spotlight_4999')
+    assert.equal(validateCheckoutSessionPrice(checkoutSession()), true)
+    const session = checkoutSession()
+    const line = session.line_items!.data[0]
+    line.price = { ...line.price!, id: 'price_simple_499' }
+    assert.equal(validateCheckoutSessionPrice(session), true)
+    line.price.id = 'price_featured_1995'
+    assert.equal(validateCheckoutSessionPrice(session), false)
+  })
 })
 
 test('simple maps only to STRIPE_PRICE_SIMPLE_PLACEMENT', async () => {

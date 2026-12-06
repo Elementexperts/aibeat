@@ -83,7 +83,7 @@ export function FounderHero({
 
 export function ServiceCard({ item, compact = false }: { item: FounderServicePlan; compact?: boolean }) {
   const isPaidSubmissionPlan = PAID_SUBMISSION_PLAN_IDS.includes(item.id as typeof PAID_SUBMISSION_PLAN_IDS[number])
-  const ctaHref = isPaidSubmissionPlan ? `/submit?plan=${encodeURIComponent(item.id)}` : item.ctaHref
+  const ctaHref = isPaidSubmissionPlan ? `/submit?plan=${encodeURIComponent(item.id)}#submission-form` : item.ctaHref
 
   return (
     <article className="premium-card flex h-full flex-col p-5 md:p-6">

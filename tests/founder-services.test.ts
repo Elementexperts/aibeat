@@ -12,6 +12,7 @@ import {
   getPlansByCategory,
   getPaidSubmissionPlans,
   getRecommendedPlan,
+  getSubmissionPlan,
   getSubmissionPlans,
   isEditorPickPurchasable,
 } from '../data/founder-services'
@@ -25,9 +26,9 @@ function html(body: string, status = 200, headers: Record<string, string> = { 'c
 test('founder service plans expose active pricing from central configuration', () => {
   assert.equal(getActivePlans().length, 9)
   assert.equal(formatPlanPrice(getPlanById('free')), 'Free')
-  assert.equal(formatPlanPrice(getPlanById('simple')), '$1.99 one time')
-  assert.equal(formatPlanPrice(getPlanById('featured')), '$9.95 one time')
-  assert.equal(formatPlanPrice(getPlanById('spotlight_pro')), '$29.00 one time')
+  assert.equal(formatPlanPrice(getPlanById('simple')), '$4.99 one time')
+  assert.equal(formatPlanPrice(getPlanById('featured')), '$19.95 one time')
+  assert.equal(formatPlanPrice(getPlanById('spotlight_pro')), '$49.99 one time')
   assert.equal(formatPlanPrice(getPlanById('launch-campaign')), 'Custom')
   assert.equal(formatPlanPrice(getPlanById('newsletter-sponsorship')), 'Custom')
   assert.equal(formatPlanPrice(getPlanById('sponsored-article')), '$199 one time')
@@ -83,8 +84,8 @@ test('paid pricing cards route to a preselected submission instead of direct che
   const serviceCards = readFileSync('components/founders/ServiceBlocks.tsx', 'utf8')
   const submissionCards = readFileSync('components/founders/SubmissionPricingCards.tsx', 'utf8')
 
-  assert.match(serviceCards, /`\/submit\?plan=\$\{encodeURIComponent\(item\.id\)\}`/)
-  assert.match(submissionCards, /`\/submit\?plan=\$\{encodeURIComponent\(plan\.id\)\}`/)
+  assert.match(serviceCards, /`\/submit\?plan=\$\{encodeURIComponent\(item\.id\)\}#submission-form`/)
+  assert.match(submissionCards, /`\/submit\?plan=\$\{encodeURIComponent\(plan\.id\)\}#submission-form`/)
   assert.equal(serviceCards.includes('<CheckoutButton'), false)
   assert.equal(submissionCards.includes('<CheckoutButton'), false)
 })
@@ -109,12 +110,16 @@ test('free listing can explicitly be submitted without automatic badge verificat
   assert.match(submitRoute, /Manual review requested - submitted without badge verification/)
 })
 
-test('pricing links preselect and lock the chosen submission package', () => {
-  const form = readFileSync('components/founders/SubmitToolForm.tsx', 'utf8')
+test('submission links preselect the paid plan while invalid and campaign plans fall back to free', () => {
+  for (const { id } of getSubmissionPlans()) assert.equal(getSubmissionPlan(id).id, id)
+  for (const id of [null, '', 'unknown', 'sponsored-article', 'growth-campaign']) {
+    assert.equal(getSubmissionPlan(id).id, 'free')
+  }
 
-  assert.match(form, /planLocked/)
-  assert.match(form, /Selected plan \(locked\)/)
-  assert.match(form, /disabled=\{planLocked\}/)
+  const form = readFileSync('components/founders/SubmitToolForm.tsx', 'utf8')
+  assert.match(form, /getSubmissionPlan\(searchParams\.get\('plan'\)\)/)
+  assert.match(form, /label="Selected package"/)
+  assert.doesNotMatch(form, /planLocked/)
 })
 
 test('approved AIBeat destinations normalize www and common paths', () => {
@@ -206,9 +211,9 @@ test('founder pricing contains the requested initial public lineup', () => {
 
   assert.deepEqual(lineup, [
     ['Free Listing', 'Free'],
-    ['Simple Placement', '$1.99 one time'],
-    ['Featured Placement', '$9.95 one time'],
-    ['Spotlight Pro', '$29.00 one time'],
+    ['Simple Placement', '$4.99 one time'],
+    ['Featured Placement', '$19.95 one time'],
+    ['Spotlight Pro', '$49.99 one time'],
     ['Launch Campaign', 'Custom'],
     ['Newsletter Sponsorship', 'Custom'],
     ['Sponsored Article', '$199 one time'],

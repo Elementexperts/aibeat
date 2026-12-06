@@ -1,5 +1,5 @@
 import type Stripe from 'stripe'
-import { getStripePriceIdForTier, isCheckoutTier, type CheckoutTier } from './stripe'
+import { getAcceptedStripePriceIdsForTier, isCheckoutTier, type CheckoutTier } from './stripe'
 
 const processedStripeEventIds = new Set<string>()
 const fulfilledCheckoutSessionIds = new Set<string>()
@@ -46,8 +46,8 @@ export function validateCheckoutSessionPrice(session: Stripe.Checkout.Session) {
   const tier = extractTier(session)
   if (!tier) return false
 
-  const expectedPriceId = getStripePriceIdForTier(tier)
-  if (!expectedPriceId) return false
+  const acceptedPriceIds = getAcceptedStripePriceIdsForTier(tier)
+  if (!acceptedPriceIds.size) return false
 
   const priceIds = session.line_items?.data
     .map((item) => {
@@ -58,7 +58,7 @@ export function validateCheckoutSessionPrice(session: Stripe.Checkout.Session) {
 
   if (!priceIds?.length) return true
 
-  return priceIds.length === 1 && priceIds[0] === expectedPriceId
+  return priceIds.length === 1 && acceptedPriceIds.has(priceIds[0])
 }
 
 export function processCheckoutSessionEvent(eventType: string, session: Stripe.Checkout.Session): StripeWebhookProcessingResult {

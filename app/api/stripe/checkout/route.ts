@@ -7,6 +7,7 @@ import {
   getSiteUrl,
   getStripe,
   isCheckoutTier,
+  matchesCheckoutListingPrice,
   validateStripeCheckoutConfig,
 } from '@/lib/stripe'
 
@@ -37,7 +38,7 @@ export async function POST(req: NextRequest) {
   const planId = getPlanKeyForCheckoutTier(tier)
   const checkoutPlan = planId ? getCheckoutPlan(planId) : null
 
-  if (!checkoutPlan) {
+  if (!planId || !checkoutPlan) {
     return NextResponse.json({ error: 'Unknown paid listing package' }, { status: 400 })
   }
 
@@ -49,6 +50,11 @@ export async function POST(req: NextRequest) {
 
   try {
     const stripe = getStripe()
+    const price = await stripe.prices.retrieve(config.priceId)
+    if (!matchesCheckoutListingPrice(planId, price)) {
+      console.error('Stripe listing price does not match the advertised package:', tier)
+      return NextResponse.json({ error: 'Checkout is temporarily unavailable for this package. Please contact AIBeat.' }, { status: 503 })
+    }
     const siteUrl = getSiteUrl()
     const sessionParams = buildCheckoutSessionParams({
       planKey: tier,
