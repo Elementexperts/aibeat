@@ -1,0 +1,143 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { buildAcknowledgment, processAcknowledgments, type ReceiptLedger, type ReceiptRow } from '../lib/acknowledgment-drafts'
+import { createReceiptSources, detectCheckoutHistory } from '../lib/acknowledgment-sources'
+
+const rows: ReceiptRow[] = [
+  { id: '00000000-0000-0000-0000-000000000001', kind: 'tool_submission', email: 'free@example.com', status: 'NEW', plan: 'free', selected_plan: 'Free Listing (Free)', tool_name: 'Example & AI' },
+  { id: '00000000-0000-0000-0000-000000000002', kind: 'tool_submission', email: 'paid@example.com', status: 'IN_REVIEW', plan: 'featured', selected_plan: 'Featured Placement ($19.95 one time)', tool_name: 'Paid Tool' },
+  { id: '00000000-0000-0000-0000-000000000003', kind: 'newsletter', email: 'brief@example.com', status: 'COMPLETED', plan: null, selected_plan: null, tool_name: null },
+]
+const permitted = { blocked: async () => new Set<string>(), assertAllowed: async () => {} }
+const noPromotion = /SPOTWELCOME20|SPOTPRO20|plan=featured|plan=spotlight_pro/
+
+test('the free reply acknowledges the named product and offers priority paths without a guarantee', () => {
+  const msg = buildAcknowledgment(rows[0], rows[0].email!, 'fixture', true)
+  assert.match(msg.subject, /Example & AI/)
+  assert.match(msg.html, /Example &amp; AI/)
+  assert.match(msg.plainText, /SPOTWELCOME20/)
+  assert.match(msg.plainText, /SPOTPRO20/)
+  assert.match(msg.html, /submit\?plan=featured#submission-form/)
+  assert.match(msg.html, /submit\?plan=spotlight_pro#submission-form/)
+  assert.match(msg.plainText, /depend on availability/)
+  assert.match(msg.plainText, /neither package skips editorial review or guarantees a publication date/)
+  assert.doesNotMatch(msg.plainText, /buy\.stripe\.com|SPOTPARTNER15/)
+})
+
+test('paid, selected and ambiguous rows cannot be given a promo, even if caller tries', () => {
+  for (const row of [rows[1], { ...rows[0], selected_plan: null }, { ...rows[0], selected_plan: rows[1].selected_plan }]) {
+    const msg = buildAcknowledgment(row, row.email!, 'fixture', true)
+    assert.doesNotMatch(msg.plainText + msg.html, noPromotion)
+    assert.match(msg.plainText, /if you’ve already paid, you don’t need to pay again/)
+  }
+  const neutral = buildAcknowledgment(rows[0], rows[0].email!, 'fixture', false)
+  assert.doesNotMatch(neutral.plainText, noPromotion)
+})
+
+test('newsletter draft confirms receipt, not activation, and never includes a promo', () => {
+  const msg = buildAcknowledgment(rows[2], rows[2].email!, 'fixture', true)
+  assert.match(msg.plainText, /We’ve received your request/)
+  assert.match(msg.html, /https:\/\/www.aibeat.dev\/newsletter/)
+  assert.doesNotMatch(msg.plainText, /already active|you’re subscribed|SPOTWELCOME20|SPOTPRO20/)
+})
+
+test('paid-history match protects a later free form and repeat signup creates no second draft', async () => {
+  const messages: Array<ReturnType<typeof buildAcknowledgment>> = []
+  const ledger: ReceiptLedger = {}
+  const options: Parameters<typeof processAcknowledgments>[0] = {
+    rows: [...rows, { ...rows[2], id: '00000000-0000-0000-0000-000000000004' }],
+    ledger, secret: 'fixture secret', suppression: permitted,
+    evidence: { complete: true, avoidOffer: new Set(['free@example.com']) },
+    limit: 12, dryRun: false, save: async () => {},
+    create: async (msg, lookupOnly, reserve) => {
+      assert.equal(lookupOnly, false)
+      await reserve()
+      assert.equal(ledger[msg.key], 'reserved')
+      messages.push(msg)
+      return { created: true, draftId: 'test-only' }
+    },
+  }
+  const first = await processAcknowledgments(options)
+  assert.equal(first.toolOffers, 0)
+  assert.equal(first.toolAcknowledgments, 2)
+  assert.equal(first.newsletter, 1)
+  assert.equal(first.drafts, 3)
+  assert.ok(messages.every(m => !noPromotion.test(m.plainText)))
+  assert.doesNotMatch(JSON.stringify(ledger), /example\.com|test-only/)
+  assert.equal((await processAcknowledgments(options)).drafts, 0)
+})
+
+test('uncertain result retries lookup only; suppressed rows and dry-runs never write', async () => {
+  const ledger: ReceiptLedger = {}
+  let wrote = 0
+  const states: boolean[] = []
+  const options: Parameters<typeof processAcknowledgments>[0] = {
+    rows, ledger, secret: 'fixture secret',
+    suppression: { ...permitted, blocked: async () => new Set(['paid@example.com','brief@example.com']) },
+    evidence: { complete: false, avoidOffer: new Set() },
+    dryRun: true, limit: 2, save: async () => { wrote++ },
+    create: async (msg, lookupOnly, reserve) => {
+      assert.doesNotMatch(msg.plainText, noPromotion)
+      states.push(lookupOnly)
+      if (!lookupOnly) await reserve()
+      throw new Error('Unknown Gmail result')
+    },
+  }
+  const preview = await processAcknowledgments(options)
+  assert.equal(preview.toolOffers, 0)
+  assert.equal(preview.suppressed, 2)
+  assert.equal(wrote, 0)
+  assert.equal((await processAcknowledgments({ ...options, dryRun: false })).uncertain, 1)
+  assert.equal((await processAcknowledgments({ ...options, dryRun: false })).uncertain, 1)
+  assert.deepEqual(states, [false, true])
+  assert.equal(wrote, 1)
+})
+
+test('read-only live Stripe reconciliation protects guest and saved-reference checkouts; incomplete evidence fails closed', async () => {
+  const recipients = new Set(['free@example.com', 'paid@example.com'])
+  const references = new Map([[rows[0].id, 'free@example.com']])
+  const key = 'rk_live_test_fixture'
+  let calls = 0
+  const fetchImpl: typeof fetch = async (input, init) => {
+    const url = new URL(String(input))
+    assert.equal(url.pathname, '/v1/checkout/sessions')
+    assert.equal(init?.method, undefined)
+    calls++
+    if (!url.searchParams.has('starting_after')) return Response.json({ data: [
+      { id: 'cs_first', livemode: true, mode: 'payment', customer_details: { email: 'paid@example.com' }, payment_status: 'paid' },
+    ], has_more: true })
+    return Response.json({ data: [
+      { id: 'cs_last', livemode: true, mode: 'payment', client_reference_id: rows[0].id, payment_status: 'paid' },
+    ], has_more: false })
+  }
+  const result = await detectCheckoutHistory(recipients, references, key, fetchImpl)
+  assert.equal(result.complete, true)
+  assert.deepEqual(result.avoidOffer, recipients)
+  assert.equal(calls, 2)
+  assert.equal((await detectCheckoutHistory(recipients, references, undefined, fetchImpl)).complete, false)
+  assert.equal((await detectCheckoutHistory(recipients, references, key, async () => new Response(null, { status: 403 }))).complete, false)
+  assert.equal((await detectCheckoutHistory(recipients, references, key, async () => Response.json({ data: [
+    { id: 'cs_unknown', mode: 'payment', livemode: true, payment_status: 'paid' },
+  ], has_more: false }))).complete, false)
+})
+
+test('historical read is limited to the candidate email and protects old selected packages', async () => {
+  const channels = createReceiptSources({ SUBMISSIONS_SUPABASE_URL: 'https://fixture.supabase.co', SUBMISSIONS_SUPABASE_KEY: 'fixture' }, async input => {
+    const query = new URL(String(input)).searchParams
+    assert.equal(query.get('kind'), 'eq.tool_submission')
+    assert.equal(query.get('email'), 'in.("free@example.com")')
+    assert.doesNotMatch(query.get('select') || '', /description|phone|notes/)
+    return Response.json([{ ...rows[1], email: 'free@example.com', status: 'COMPLETED' }])
+  })
+  assert.ok((await channels.avoidOffersForHistory(new Set(['free@example.com']))).has('free@example.com'))
+})
+
+test('workflow has a draft-only path with manual dry-run default and no send command', () => {
+  const workflow = readFileSync('.github/workflows/form-acknowledgment-drafts.yml', 'utf8')
+  const worker = readFileSync('scripts/create-form-acknowledgment-drafts.ts', 'utf8')
+  assert.match(workflow, /dry_run:[\s\S]*default: true/)
+  assert.match(workflow, /create-form-acknowledgment-drafts\.ts/)
+  assert.match(worker, /createGmailDraft\(/)
+  assert.doesNotMatch(workflow + worker, /drafts\/send|messages\/send|sendGmailDraft/)
+})
