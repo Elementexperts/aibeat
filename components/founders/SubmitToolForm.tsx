@@ -399,9 +399,9 @@ export function SubmitToolForm() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         {step > 0 && <button type="button" onClick={() => setStep((value) => value - 1)} className="rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Back</button>}
         {step < STEPS.length - 1 ? (
-          <button type="button" disabled={!currentStepValid()} onClick={() => setStep((value) => value + 1)} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">Continue</button>
+          <button key="continue" type="button" disabled={!currentStepValid()} onClick={(event) => { event.preventDefault(); setStep((value) => value + 1) }} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">Continue</button>
         ) : (
-          <button type="submit" disabled={loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{loading ? 'Submitting...' : selectedPlan.billingType === 'free' && submitWithoutVerification ? 'Submit Without Badge Verification' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Submit & continue to Stripe'}</button>
+          <button key="submit-request" type="submit" disabled={loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{loading ? 'Submitting...' : selectedPlan.billingType === 'free' && submitWithoutVerification ? 'Submit Without Badge Verification' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Submit & continue to Stripe'}</button>
         )}
       </div>
     </form>
