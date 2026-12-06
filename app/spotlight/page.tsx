@@ -19,7 +19,7 @@ const FAQS = [
   ['Where will my product appear?', 'Free and Simple are standard directory listing paths. Featured adds relevant category-page placement. Spotlight Pro may include homepage or relevant category Spotlight placement.'],
   ['Is paid placement labeled?', 'Yes. Featured, Spotlight, Sponsored, and affiliate formats are labeled where placement could affect reader interpretation.'],
   ['Will paid placement affect AIBeat Score?', 'No. The paid listing packages do not silently change product ratings or buy review scores.'],
-  ['Where do I enter a promo code?', 'Submit your paid listing request, then choose Pay securely with Stripe. Enter your code in Stripe Checkout to see the discount before paying.'],
+  ['Where do I enter a promo code?', 'After you submit your paid listing request, Stripe Checkout opens automatically. Enter your code there to see the discount before paying.'],
   ['What happens after purchase?', 'Stripe Checkout starts the selected package, then AIBeat reviews the submission for relevance, safety, accuracy, disclosure, and publication fit.'],
 ]
 
