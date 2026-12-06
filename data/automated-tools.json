@@ -939,5 +939,31 @@
     "logo": "#2563eb",
     "logoInitials": "Q",
     "alternatives": []
+  },
+  {
+    "slug": "body-shape-visualizer",
+    "name": "Body Shape Visualizer",
+    "tagline": "Visualize 3D body proportions and compare current versus goal frames directly in your browser.",
+    "description": "Body Shape Visualizer is an interactive browser-based tool that renders 3D male and female body models from height, weight, age, and circumference measurements. It automatically calculates biometric estimates including body fat percentage, BMI, and waist-to-hip ratios, allowing users to inspect silhouettes from 360 degrees and evaluate current versus goal physical frames without uploading photos.",
+    "category": "Productivity",
+    "pricing": "Free",
+    "pricingType": "free",
+    "pros": [
+      "Runs entirely client-side without requiring photo uploads",
+      "Provides interactive 360-degree 3D model adjustments and goal comparisons",
+      "Calculates real-time biometric ratios such as WHR, WHtR, and predicted body fat"
+    ],
+    "cons": [
+      "Uses mathematical anthropometric formulas rather than personalized 3D scans",
+      "Outputs are intended for educational and styling reference rather than medical diagnosis"
+    ],
+    "websiteUrl": "https://bodyshape-visualizer.com/",
+    "affiliateUrl": "https://bodyshape-visualizer.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "BS",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-06T12:53:34.699Z"
   }
 ]
