@@ -78,7 +78,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Create daily individual Gmail drafts
+      - name: Create daily branded Spotlight drafts in Gmail
         id: drafts
         if: github.event_name == 'schedule' || inputs.dry_run != true
         continue-on-error: true
@@ -136,6 +136,7 @@ jobs:
             echo "- Schedule: daily at 04:00 UTC"
             echo "- Production sending: disabled"
             echo "- CSV: daily eligible leads and backlog prepared as individual unsent drafts; failures remain pending"
+            echo "- Template: approved Spotlight campaign, with a short lead-specific opening and one shared offer"
             echo "- Reports: uploaded as workflow artifacts"
           } >> "$GITHUB_STEP_SUMMARY"
 
