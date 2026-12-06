@@ -222,6 +222,17 @@ test('client-provided price or amount fields cannot override server mappings in 
   })
 })
 
+test('all paid Spotlight tiers allow optional Stripe promotion codes without auto-applying discounts', () => {
+  const siteUrl = 'https://www.aibeat.dev'
+  for (const planKey of ['simple', 'featured', 'spotlight_pro']) {
+    const params = buildCheckoutSessionParams({ planKey, priceId: 'price_test', siteUrl })
+    assert.equal(params?.allow_promotion_codes, true)
+    assert.equal(params?.discounts, undefined)
+    assert.deepEqual(params?.line_items, [{ price: 'price_test', quantity: 1 }])
+  }
+  assert.equal(buildCheckoutSessionParams({ planKey: 'free', priceId: 'price_test', siteUrl }), null)
+})
+
 test('checkout session params use payment mode, literal session placeholder, metadata, and safe site URLs', () => {
   const simple = buildCheckoutSessionParams({
     planKey: 'simple',

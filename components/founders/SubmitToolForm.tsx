@@ -260,6 +260,9 @@ export function SubmitToolForm() {
               {selectedPlan.features.slice(0, 4).map((feature) => <li key={feature} className="text-sm text-slate-300">- {feature}</li>)}
             </ul>
             <p className="mt-4 text-xs leading-6 text-slate-500">{selectedPlan.disclosure}</p>
+            {selectedPlan.billingType === 'one_time' && (
+              <p className="mt-3 text-sm text-cyan-100">Have a promo code? Enter it in Stripe Checkout after submitting.</p>
+            )}
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-5">
