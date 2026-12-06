@@ -7,14 +7,12 @@ import { TOOLS, getFeaturedTools, getPopularTools, type Tool } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
 import { NewsletterBox } from '@/components/ui/NewsletterBox'
 import { PremiumToolCard } from '@/components/ui/PremiumToolCard'
-import { ToolLogo } from '@/components/ui/ToolLogo'
 import { MarketingHomepageTeaser } from '@/components/marketing/MarketingHomepageTeaser'
 import { BusinessHomepageTeaser } from '@/components/business/BusinessHomepageTeaser'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
-import { TrendingTools } from '@/components/ui/TrendingTools'
-import { getHomeTrending } from '@/lib/trending-home'
-import { eligibleTrendingTool, TRENDING_PERIODS, type TrendingPeriod } from '@/lib/trending'
-import type { ReactNode } from 'react'
+import { LatestTools } from '@/components/ui/LatestTools'
+import { latestToolBoards } from '@/lib/latest-tools'
+import TOOL_PUBLICATION_DATES from '@/data/tool-publication-dates.json'
 
 export const revalidate = 3600
 
@@ -81,39 +79,14 @@ function withHomepageLogo(tool: Tool): Tool {
 export default async function HomePage() {
   const articles = await getArticles()
   const popularTools = getPopularTools(5).map(withHomepageLogo)
-  const trendingCatalog = new Map(TOOLS.filter(eligibleTrendingTool).map((tool) => [tool.slug, withHomepageLogo(tool)]))
-  const { snapshot, sample } = await getHomeTrending(new Set(trendingCatalog.keys()))
-  const boards: Partial<Record<TrendingPeriod, ReactNode>> = {}
-  for (const { id } of TRENDING_PERIODS) {
-    const ranked = (snapshot?.rankings[id] ?? []).flatMap((slug) => {
-      const tool = trendingCatalog.get(slug)
-      return tool ? [tool] : []
-    })
-    if (!ranked.length) continue
-    const [top, ...rest] = ranked
-    const rowSpan = ["lg:col-span-2", "lg:row-span-1", "lg:row-span-2", "lg:row-span-3", "lg:row-span-4", "lg:row-span-5"][rest.length]
-    boards[id] = (
-      <ol className="grid gap-4 lg:grid-cols-2" aria-label="Ranked tools">
-        <li className={`min-w-0 ${rowSpan}`}>
-          <span className="sr-only">Rank 1</span>
-          <PremiumToolCard tool={top} variant="featured" />
-        </li>
-        {rest.map((tool, index) => (
-          <li key={tool.slug} className="min-w-0">
-            <Link href={`/tools/${tool.slug}`} className="premium-card flex items-center gap-4 p-4">
-              <span className="text-sm font-mono text-[var(--aibeat-text-secondary)]">{String(index + 2).padStart(2, '0')}</span>
-              <ToolLogo tool={tool} className="h-10 w-10 rounded-xl text-xs" imageClassName="p-2" />
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-semibold text-white">{tool.name}</div>
-                <div className="truncate text-xs text-[var(--aibeat-text-secondary)]">{tool.tagline}</div>
-              </div>
-              <span className="hidden rounded-full bg-white/[0.06] px-3 py-1 text-xs text-slate-300 sm:block">{tool.category}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-    )
-  }
+  const latestBoards = latestToolBoards(TOOLS, TOOL_PUBLICATION_DATES, Date.now())
+  const forBrowser = ({ count, items }: typeof latestBoards.day) => ({
+    count,
+    items: items.map(({ tool, date }) => {
+      const { slug, name, tagline, category, logo, logoInitials, logoUrl } = withHomepageLogo(tool)
+      return { date, tool: { slug, name, tagline, category, logo, logoInitials, logoUrl } }
+    }),
+  })
   const latestLaunches = getFeaturedTools().slice(0, 4)
   const categories = categorySummary()
   const heroArticle = articles[0]
@@ -285,6 +258,42 @@ export default async function HomePage() {
         </section>
       )}
 
+      <LatestTools boards={{
+        day: forBrowser(latestBoards.day),
+        week: forBrowser(latestBoards.week),
+        month: forBrowser(latestBoards.month),
+        all: forBrowser(latestBoards.all),
+      }} />
+
+      <section id="submit-and-spotlight" aria-labelledby="submit-and-spotlight-heading" className="site-shell py-16">
+        <div className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.025] p-6 md:p-10">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">For Founders</p>
+              <h2 id="submit-and-spotlight-heading" className="mt-3 display-section text-white">Launching an AI product?</h2>
+              <p className="mt-4 text-slate-400">Reach people actively searching for new AI tools, products, and solutions.</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <Link href="/submit" className="gradient-button inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold">List for Free</Link>
+                <Link href="/spotlight" className="inline-flex items-center justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Explore Spotlight</Link>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                ['Free listing', 'Standard directory consideration with basic product context.', '/submit'],
+                ['Featured placement', 'Priority review and short category-page placement when approved.', '/spotlight'],
+                ['Spotlight Pro', 'Premium listed visibility with deeper product context and disclosure.', '/spotlight'],
+                ['Custom campaigns', 'Launch, newsletter, article, or partner opportunities scoped separately.', '/for-founders'],
+              ].map(([title, body, href]) => (
+                <Link key={title} href={href} className="premium-card p-5">
+                  <h3 className="text-lg font-semibold text-white">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-400">{body}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="site-shell py-20">
         <div className="mb-10">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Category Discovery</p>
@@ -350,28 +359,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      {snapshot ? (
-        <TrendingTools boards={boards} sample={sample} through={snapshot.through} coverageStart={snapshot.coverageStart} />
-      ) : (
-        <section aria-labelledby="homepage-editorial-picks" className="border-y border-white/10 bg-white/[0.025] py-20">
-          <div className="site-shell">
-            <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">AIBeat Editorial Picks</p>
-                <h2 id="homepage-editorial-picks" className="mt-3 display-section text-white">Tools worth comparing</h2>
-                <p className="mt-3 text-sm text-[var(--aibeat-text-secondary)]">Curated comparisons while click-based rankings are unavailable.</p>
-              </div>
-              <Link href="/directory" className="shrink-0 self-start rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:border-cyan-300/40 sm:self-auto">Browse the tool directory</Link>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {getPopularTools().filter((tool) => eligibleTrendingTool(tool) && !popularTools.some(({ slug }) => slug === tool.slug)).slice(0, 4).map(withHomepageLogo).map((tool) => (
-                <PremiumToolCard key={tool.slug} tool={tool} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       <section className="site-shell grid gap-6 py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="premium-card p-6 md:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">AIBeat Daily</p>
@@ -389,35 +376,6 @@ export default async function HomePage() {
               <p className="mt-4 text-sm leading-6 text-slate-300">Curated into AIBeat Daily when there is useful, relevant context to share.</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="site-shell pb-24">
-        <div className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.025] p-6 md:p-10">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">For Founders</p>
-              <h2 className="mt-3 display-section text-white">Launching an AI product?</h2>
-              <p className="mt-4 text-slate-400">Reach people actively searching for new AI tools, products, and solutions.</p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <Link href="/submit" className="gradient-button inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold">List for Free</Link>
-                <Link href="/spotlight" className="inline-flex items-center justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Explore Paid Visibility</Link>
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                ['Free listing', 'Standard directory consideration with basic product context.', '/submit'],
-                ['Featured placement', 'Priority review and short category-page placement when approved.', '/spotlight'],
-                ['Spotlight Pro', 'Premium listed visibility with deeper product context and disclosure.', '/spotlight'],
-                ['Custom campaigns', 'Launch, newsletter, article, or partner opportunities scoped separately.', '/for-founders'],
-              ].map(([title, body, href]) => (
-                <Link key={title} href={href} className="premium-card p-5">
-                  <h3 className="text-lg font-semibold text-white">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-400">{body}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 

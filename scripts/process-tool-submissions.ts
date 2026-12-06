@@ -18,6 +18,7 @@ async function main() {
   const groups = groupSubmissions(rows)
   const byKey = new Map(states.map(s => [s.product_key, s]))
   const catalog = (JSON.parse(readFileSync('data/automated-tools.json', 'utf8')) as unknown[]).map(validateTool)
+  const existingCatalogSlugs = new Set(catalog.map(({ slug }) => slug))
   let failures = 0
   if (phase === 'prepare') {
     const limit = Number(process.env.SUBMISSIONS_MAX_REVIEWS || 5)
@@ -72,7 +73,11 @@ async function main() {
         failures++
       }
     }
-    if (!dryRun) writeFileSync('data/automated-tools.json', JSON.stringify(catalog, null, 2) + '\n')
+    if (!dryRun) {
+      const directoryPublishedAt = new Date().toISOString()
+      const datedCatalog = catalog.map(tool => existingCatalogSlugs.has(tool.slug) ? tool : { ...tool, directoryPublishedAt })
+      writeFileSync('data/automated-tools.json', JSON.stringify(datedCatalog, null, 2) + '\n')
+    }
     log(`${reviewed} reviewed; ${failures} retryable failures; ${dryRun ? 'dry run: no changes' : 'prepared listings saved'}`)
   } else {
     const drafts = new SubmissionDrafts(getGmailDraftConfig({ ...process.env, GMAIL_DRAFT_TO: 'hello@aibeat.dev' }))
