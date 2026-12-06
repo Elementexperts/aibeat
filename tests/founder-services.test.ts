@@ -18,6 +18,7 @@ import {
 } from '../data/founder-services'
 import { inspectAibeatLink, normalizeAibeatDestination, verifyAibeatLink } from '../lib/aibeat-link-verification'
 import { founderEventForPlan, FOUNDER_ANALYTICS_EVENTS } from '../lib/analytics'
+import { getSpotlightCheckoutUrl } from '../lib/spotlight-checkout-client'
 
 function html(body: string, status = 200, headers: Record<string, string> = { 'content-type': 'text/html' }) {
   return new Response(body, { status, headers })
@@ -90,15 +91,33 @@ test('paid pricing cards route to a preselected submission instead of direct che
   assert.equal(submissionCards.includes('<CheckoutButton'), false)
 })
 
-test('paid checkout is offered only after submit returns a captured submission id', () => {
+test('the paid confirmation opens Stripe only after saving a submission', () => {
   const form = readFileSync('components/founders/SubmitToolForm.tsx', 'utf8')
   const submitRoute = readFileSync('app/api/submit/route.ts', 'utf8')
   const checkoutRoute = readFileSync('app/api/stripe/checkout/route.ts', 'utf8')
 
-  assert.match(form, /paidPlan && submissionId/)
-  assert.match(form, /submissionId=\{submissionId\}/)
+  assert.match(form, /setSubmitted\(saved\)\s+if \(saved.paid\) await openCheckout\(saved\)/)
+  assert.match(form, /if \(!saved.submissionId\)/)
+  assert.match(form, /Retry Stripe Checkout/)
   assert.match(submitRoute, /success: true, submissionId/)
   assert.match(checkoutRoute, /buildCheckoutSessionParams/)
+})
+
+test('the Stripe handoff uses the saved submission and correct tier without resaving the tool', async () => {
+  const product = { submissionId: 'sub-fixture', email: 'fixture@example.com', productName: 'Example', website: 'https://example.com', company: 'Example' }
+  const calls: unknown[] = []
+  const fetchImpl: typeof fetch = async (path, init) => {
+    calls.push({ path, body: JSON.parse(String(init?.body)) })
+    return Response.json({ url: 'https://checkout.stripe.com/c/pay/fixture' })
+  }
+  for (const [planId, tier] of [['simple', 'simple'], ['featured', 'featured'], ['spotlight_pro', 'spotlightPro']]) {
+    assert.equal(await getSpotlightCheckoutUrl({ ...product, planId }, fetchImpl), 'https://checkout.stripe.com/c/pay/fixture')
+    assert.deepEqual(calls.at(-1), { path: '/api/stripe/checkout', body: { tier, ...product } })
+  }
+  await assert.rejects(getSpotlightCheckoutUrl({ ...product, planId: 'free' }, fetchImpl), /saved paid submission/)
+  await assert.rejects(getSpotlightCheckoutUrl({ ...product, planId: 'simple', submissionId: '' }, fetchImpl), /saved paid submission/)
+  assert.equal(calls.length, 3)
+  await assert.rejects(getSpotlightCheckoutUrl({ ...product, planId: 'simple' }, async () => Response.json({ error: 'Checkout is temporarily unavailable.' }, { status: 503 })), /temporarily unavailable/)
 })
 
 test('free listing can explicitly be submitted without automatic badge verification', () => {

@@ -1,13 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { CheckCircle2, Copy, ShieldCheck } from 'lucide-react'
+import { CheckCircle2, Copy, Loader2, ShieldCheck } from 'lucide-react'
 import { AIBEAT_CANONICAL_URL, formatPlanPrice, getSubmissionPlan, getSubmissionPlans } from '@/data/founder-services'
 import type { VerificationMethod, VerificationResult } from '@/lib/aibeat-link-verification'
 import { FOUNDER_ANALYTICS_EVENTS } from '@/lib/analytics'
-import { CheckoutButton } from './CheckoutButton'
+import { getSpotlightCheckoutUrl } from '@/lib/spotlight-checkout-client'
 
 const CATEGORIES = ['AI Agents', 'Developer Tools', 'Marketing', 'Sales', 'Education', 'Research', 'Design', 'Video', 'Image', 'Audio', 'Productivity', 'Customer Support', 'Enterprise', 'Open Source', 'Other']
 const PRICING_MODELS = ['Free', 'Freemium', 'Paid', 'Free trial', 'Open source', 'Custom pricing']
@@ -51,6 +51,18 @@ const EMPTY_FORM = {
   verificationMethod: 'badge' as VerificationMethod,
 }
 
+type SavedSubmission = {
+  paid: boolean
+  planId: string
+  form: typeof EMPTY_FORM
+  submissionId: string
+}
+
+type CheckoutState =
+  | { status: 'opening' }
+  | { status: 'ready'; url: string }
+  | { status: 'error'; message: string }
+
 const STEPS = ['Product', 'Contact', 'Review']
 
 declare global {
@@ -72,7 +84,10 @@ export function SubmitToolForm() {
   const selectedPlan = getSubmissionPlan(searchParams.get('plan'))
   const [step, setStep] = useState(0)
   const [form, setForm] = useState(EMPTY_FORM)
-  const [submitted, setSubmitted] = useState<{ plan: typeof selectedPlan; form: typeof EMPTY_FORM; submissionId: string } | null>(null)
+  const [submitted, setSubmitted] = useState<SavedSubmission | null>(null)
+  const [checkout, setCheckout] = useState<CheckoutState>({ status: 'opening' })
+  const saveInFlight = useRef(false)
+  const checkoutInFlight = useRef(false)
   const [loading, setLoading] = useState(false)
   const [verifying, setVerifying] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -141,8 +156,37 @@ export function SubmitToolForm() {
     return true
   }
 
+  async function openCheckout(saved: SavedSubmission) {
+    if (!saved.paid || checkoutInFlight.current) return
+    if (!saved.submissionId) {
+      setCheckout({ status: 'error', message: 'No payment was made. Contact AIBeat if you need help opening checkout.' })
+      return
+    }
+
+    checkoutInFlight.current = true
+    setCheckout({ status: 'opening' })
+    try {
+      const url = await getSpotlightCheckoutUrl({
+        planId: saved.planId,
+        submissionId: saved.submissionId,
+        email: saved.form.email,
+        productName: saved.form.name,
+        website: saved.form.url,
+        company: saved.form.company,
+      })
+      setCheckout({ status: 'ready', url })
+      window.location.assign(url)
+    } catch (err) {
+      setCheckout({ status: 'error', message: err instanceof Error ? err.message : 'Could not open Stripe Checkout.' })
+    } finally {
+      checkoutInFlight.current = false
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (step !== STEPS.length - 1 || saveInFlight.current) return
+    saveInFlight.current = true
     setError(null)
     setLoading(true)
 
@@ -157,19 +201,56 @@ export function SubmitToolForm() {
         setError(data?.error || 'Could not submit right now. Please try again.')
         return
       }
-      window.gtag?.('event', FOUNDER_ANALYTICS_EVENTS.founderFormComplete, { event_category: 'founder_services', plan_id: selectedPlan.id })
-      setSubmitted({ plan: selectedPlan, form, submissionId: typeof data?.submissionId === 'string' ? data.submissionId : '' })
+      const saved = {
+        paid: selectedPlan.billingType === 'one_time',
+        planId: selectedPlan.id,
+        form,
+        submissionId: typeof data?.submissionId === 'string' ? data.submissionId : '',
+      }
+      try {
+        window.gtag?.('event', FOUNDER_ANALYTICS_EVENTS.founderFormComplete, { event_category: 'founder_services', plan_id: saved.planId })
+      } catch {
+        // Analytics must not interrupt a saved submission or payment handoff.
+      }
+      setSubmitted(saved)
+      if (saved.paid) await openCheckout(saved)
     } catch {
       setError('Could not submit right now. Please try again.')
     } finally {
+      saveInFlight.current = false
       setLoading(false)
     }
   }
 
-  if (submitted) {
-    const { plan, form: submittedForm, submissionId } = submitted
-    const paidPlan = plan.billingType === 'one_time' || plan.billingType === 'monthly'
+  if (submitted?.paid) {
+    return (
+      <div className="premium-card p-8 text-center">
+        {checkout.status === 'opening' ? (
+          <div role="status">
+            <Loader2 className="mx-auto h-8 w-8 animate-spin text-cyan-100" aria-hidden="true" />
+            <h2 className="mt-5 text-3xl font-black text-white">Opening Stripe Checkout…</h2>
+            <p className="mt-3 text-sm text-slate-300">Your submission is saved.</p>
+          </div>
+        ) : checkout.status === 'error' ? (
+          <>
+            <h2 className="text-2xl font-black text-white">Your submission is saved</h2>
+            <p role="alert" className="mt-3 text-sm text-slate-300">{checkout.message}</p>
+            {submitted.submissionId && (
+              <button type="button" onClick={() => void openCheckout(submitted)} className="gradient-button mt-6 rounded-full px-5 py-3 text-sm font-semibold">
+                Retry Stripe Checkout
+              </button>
+            )}
+          </>
+        ) : (
+          <p role="status" className="text-sm text-slate-300">
+            Redirecting to Stripe. If it doesn’t open, <a href={checkout.url} className="text-cyan-100 underline">continue to checkout</a>.
+          </p>
+        )}
+      </div>
+    )
+  }
 
+  if (submitted) {
     return (
       <div className="premium-card p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-green-300" />
@@ -178,19 +259,7 @@ export function SubmitToolForm() {
           AIBeat reviews every request before listing, featuring, publishing, or confirming payment steps.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          {paidPlan && submissionId ? (
-            <CheckoutButton
-              planId={plan.id}
-              label="Pay securely with Stripe"
-              email={submittedForm.email}
-              productName={submittedForm.name}
-              website={submittedForm.url}
-              company={submittedForm.company}
-              submissionId={submissionId}
-            />
-          ) : (
-            <Link href="/for-founders" className="inline-flex justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">Compare plans</Link>
-          )}
+          <Link href="/for-founders" className="inline-flex justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">Compare plans</Link>
           <button type="button" onClick={() => { setSubmitted(null); setForm(EMPTY_FORM); setStep(0); setError(null); setSubmitWithoutVerification(false) }} className="inline-flex justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Submit another</button>
         </div>
       </div>
@@ -261,7 +330,7 @@ export function SubmitToolForm() {
             </ul>
             <p className="mt-4 text-xs leading-6 text-slate-500">{selectedPlan.disclosure}</p>
             {selectedPlan.billingType === 'one_time' && (
-              <p className="mt-3 text-sm text-cyan-100">Have a promo code? Enter it in Stripe Checkout after submitting.</p>
+              <p className="mt-3 text-sm text-cyan-100">Have a promo code? Enter it in Stripe before you pay.</p>
             )}
           </div>
 
@@ -332,7 +401,7 @@ export function SubmitToolForm() {
         {step < STEPS.length - 1 ? (
           <button type="button" disabled={!currentStepValid()} onClick={() => setStep((value) => value + 1)} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">Continue</button>
         ) : (
-          <button type="submit" disabled={loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{loading ? 'Submitting...' : selectedPlan.billingType === 'free' && submitWithoutVerification ? 'Submit Without Badge Verification' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Request This Plan'}</button>
+          <button type="submit" disabled={loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{loading ? 'Submitting...' : selectedPlan.billingType === 'free' && submitWithoutVerification ? 'Submit Without Badge Verification' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Submit & continue to Stripe'}</button>
         )}
       </div>
     </form>
