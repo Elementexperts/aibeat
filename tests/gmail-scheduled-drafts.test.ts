@@ -81,11 +81,12 @@ test('outreach draft uses approved spreadsheet facts, qualified metrics, and no 
   const imported = parseDailyManualLeads('website,email,source,tool_name,category,personalized_opening\nexample.ai,hello@example.ai,Product Hunt,Example AI,Productivity,Saw your workflow launch on Product Hunt.', new Date('2026-09-07T16:00:00Z'))
   const draft = buildOutreachDraft(imported.leads[0], new Date('2026-09-07T16:00:00Z'))
   assert.equal(draft.to, 'hello@example.ai')
-  assert.match(draft.plainText, /around 100,000–150,000 impressions/)
-  assert.match(draft.plainText, /around 1,000 email subscribers/)
-  assert.match(draft.plainText, /around 10–15 tools each week/)
+  assert.match(draft.plainText, /In November.*1,000 subscribers/)
+  assert.match(draft.plainText, /3,300 active users \(GA4\)/)
+  assert.match(draft.plainText, /120\+ tool submissions, and published 111 tools/)
+  assert.doesNotMatch(draft.plainText, /100,000|150,000/)
   assert.match(draft.plainText, /14 days/)
-  assert.match(draft.plainText, /not guaranteed/)
+  assert.match(draft.plainText, /aren’t guaranteed/)
   assert.match(draft.key, /^aibeat-outreach-spotlight-v1-/)
   assert.doesNotMatch(buildGenericMimeMessage(draft, { fromName: 'AIBeat', fromEmail: 'hello@aibeat.dev' }), /drafts\/send/)
 })
@@ -151,19 +152,38 @@ test('rerunning this week updates the existing draft, including a legacy slug-su
   }
 })
 
-test('outreach tailors benefits from reviewed CSV facts and links to submission in both formats', () => {
-  const imported = parseDailyManualLeads('website,email,source,tool_name,category,personalized_opening,product_benefit\nexample.ai,hello@example.ai,Manual,Example & AI,Productivity,Your document workflow caught my eye.,Turn meeting notes into action items.')
-  const draft = buildOutreachDraft(imported.leads[0])
-  assert.match(draft.plainText, /Your document workflow caught my eye/)
-  assert.match(draft.plainText, /Turn meeting notes into action items/)
-  assert.match(draft.plainText, /readers exploring Productivity tools/)
-  assert.match(draft.plainText, /Submit Example & AI here/)
-  assert.match(draft.plainText, /https:\/\/www.aibeat.dev\/submit/)
-  assert.match(draft.html, /href="https:\/\/www.aibeat.dev\/submit">Submit Example &amp; AI to AIBeat<\/a>/)
-  const other = buildOutreachDraft({ ...imported.leads[0], tool_name: 'Dev Tool', category: 'Developer', product_benefit: undefined })
-  assert.match(other.plainText, /readers exploring Developer tools/)
-  assert.doesNotMatch(other.plainText, /Turn meeting notes into action items/)
-  const minimal = buildOutreachDraft(parseDailyManualLeads('website,email,source\nminimal.ai,hello@minimal.ai,Manual').leads[0])
-  assert.match(minimal.plainText, /readers looking for useful AI products/)
-  assert.doesNotMatch(minimal.plainText, /undefined|null/)
+test('daily draft keeps the approved branded offer static and only personalizes the short intro', () => {
+  const imported = parseDailyManualLeads('website,email,source,tool_name,category,personalized_opening,product_benefit\nexample.ai,hello@example.ai,Manual,Example & AI,Productivity,Your document workflow caught my eye. This old sentence should not appear.,An old benefit note')
+  const draft = buildOutreachDraft({ ...imported.leads[0], first_name: 'Ada' })
+  assert.match(draft.plainText, /Hi Ada,\s+Your document workflow caught my eye\./)
+  assert.doesNotMatch(draft.plainText, /old benefit note|old sentence/)
+  const other = buildOutreachDraft({
+    ...imported.leads[0], first_name: 'Jo & Team', tool_name: 'Launch & Learn', source: 'BetaList daily discovery',
+    personalized_opening: 'Scraped source prose should not be pasted into the message.', discovery_run_id: 'fixture-run',
+  })
+  assert.match(other.plainText, /I came across Launch & Learn on BetaList\./)
+  assert.match(other.html, /Hi Jo &amp; Team,.*Launch &amp; Learn on BetaList/)
+  assert.doesNotMatch(other.plainText, /Scraped source prose/)
+  assert.equal(other.subject, draft.subject)
+  assert.equal(other.key, draft.key)
+  assert.equal(other.plainText.slice(other.plainText.indexOf('In November')), draft.plainText.slice(draft.plainText.indexOf('In November')))
+  for (const body of [draft.plainText, draft.html]) {
+    for (const token of ['Simple Placement', 'Featured Placement', 'Spotlight Pro', 'SPOTWELCOME20', 'SPOTPRO20',
+      '$3.99', '$15.96', '$39.99', 'https://www.aibeat.dev/submit#submission-form',
+      'https://www.linkedin.com/company/aibeatnews/', '15%', 'opt out', 'Delibora', 'Clemta']) {
+      assert.ok(body.includes(token), `Missing ${token}`)
+    }
+    assert.doesNotMatch(body, /SPOTPARTNER15|{{GREETING}}|{{LEAD_OPENING}}/)
+  }
+})
+
+test('minimal or unsafe daily lead fields still produce a short, clean introduction', () => {
+  const minimal = parseDailyManualLeads('website,email,source\nminimal.ai,hello@minimal.ai,Manual').leads[0]
+  assert.match(buildOutreachDraft(minimal).plainText, /I came across Minimal and wanted to share our Spotlight options/)
+  const untrusted = buildOutreachDraft({
+    ...minimal, source: 'Product Hunt daily discovery', tool_name: 'https://other.example',
+    first_name: '<img onerror=alert(1)>', personalized_opening: '<a href="https://other.example">Open me</a>',
+  })
+  assert.match(untrusted.plainText, /Hi,\s+I wanted to share our Spotlight options with your team\./)
+  assert.doesNotMatch(untrusted.html, /onerror|other\.example/)
 })
