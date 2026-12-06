@@ -190,6 +190,7 @@ export function buildCheckoutSessionParams({
 
   return {
     mode: 'payment',
+    allow_promotion_codes: true,
     line_items: [{ price: priceId, quantity: 1 }],
     customer_email: email || undefined,
     client_reference_id: correlationId,
