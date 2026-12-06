@@ -1,0 +1,74 @@
+name: AIBeat Form Acknowledgment Drafts
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/form-acknowledgment-drafts.yml'
+      - 'lib/acknowledgment-*.ts'
+      - 'scripts/create-form-acknowledgment-drafts.ts'
+      - 'tests/acknowledgment-drafts.test.ts'
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Count eligible acknowledgment drafts without writing to Gmail or the ledger
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aibeat-form-acknowledgment-drafts
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx --test tests/acknowledgment-drafts.test.ts
+      - run: npm run typecheck
+
+  drafts:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Configure private-data-free draft checkpoints
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Prepare unsent tool and newsletter replies
+        env:
+          ACKNOWLEDGMENTS_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'true' || 'false' }}
+          SUBMISSIONS_SUPABASE_URL: ${{ vars.SUBMISSIONS_SUPABASE_URL }}
+          SUBMISSIONS_SUPABASE_KEY: ${{ secrets.SUBMISSIONS_SUPABASE_KEY }}
+          EMAIL_SUPPRESSION_SUPABASE_URL: ${{ vars.EMAIL_SUPPRESSION_SUPABASE_URL }}
+          EMAIL_SUPPRESSION_SERVICE_ROLE_KEY: ${{ secrets.EMAIL_SUPPRESSION_SERVICE_ROLE_KEY }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          GMAIL_FROM_NAME: AIBeat
+          GMAIL_FROM_EMAIL: hello@aibeat.dev
+          STRIPE_ACK_READ_KEY: ${{ secrets.STRIPE_ACK_READ_KEY }}
+        run: node --import tsx scripts/create-form-acknowledgment-drafts.ts
