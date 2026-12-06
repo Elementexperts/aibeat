@@ -5,6 +5,141 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "makememe",
+  "name": "MakeMeme",
+  "websiteUrl": "https://makememe.video/",
+  "category": "AI Video",
+  "tagline": "Create personalized AI meme videos from photos and ready-made trends",
+  "description": "MakeMeme turns uploaded photos into AI-generated videos based on selectable trend templates. Users choose a scene rather than writing a prompt, then download an MP4. Generation uses paid credits, with costs displayed before creation. The provider states that failed generations return credits and uploaded photos are deleted after seven days; these policies have not been independently audited. Users should have permission for submitted photos and check output details before sharing.",
+  "pricing": "Paid credit packs and optional subscriptions; per-video costs depend on the selected trend",
+  "pricingType": "paid",
+  "pros": [
+    "Ready-made trend templates",
+    "MP4 video downloads",
+    "Generation costs displayed before use"
+  ],
+  "cons": [
+    "Paid generation required",
+    "Faces and motion can vary",
+    "Photo processing relies on the provider"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ma",
+  "logoUrl": "/tool-logos/makememe.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://makememe.video/",
+  "alternatives": []
+},
+{
+  "slug": "ai-toolee",
+  "name": "AI Toolee",
+  "websiteUrl": "https://aitoolee.com/",
+  "listingType": "website",
+  "category": "AI News & Resources",
+  "tagline": "Explore AI tools and agents through categorized profiles and alternatives",
+  "description": "AI Toolee is an AI-resource directory organized around professional tasks and industries. Profiles describe product capabilities, intended users, features and pricing, with alternatives for comparison. The site offers English and Chinese navigation and editorially maintained listings. It is a discovery website, not an AI agent that executes work. Readers should confirm current capabilities and prices with each provider.",
+  "pricing": "Free to browse; listed products have their own pricing and terms",
+  "pricingType": "free",
+  "pros": [
+    "Professional and industry categories",
+    "Structured tool profiles and alternatives",
+    "English and Chinese navigation"
+  ],
+  "cons": [
+    "Third-party pricing can change",
+    "Directory descriptions are not hands-on AIBeat testing"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AI",
+  "logoUrl": "/tool-logos/ai-toolee.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aitoolee.com/",
+  "alternatives": []
+},
+{
+  "slug": "aitoolmix",
+  "name": "AIToolMix",
+  "websiteUrl": "https://aitoolmix.com/",
+  "listingType": "website",
+  "category": "AI News & Resources",
+  "tagline": "Browse AI tool categories, comparisons, guides and prompt resources",
+  "description": "AIToolMix is an AI-tool discovery website with categorized listings, comparison articles, guides, deals and a prompt library. Visitors can explore free-tool collections or use a tool-finder quiz to narrow options. It is a resource directory rather than a standalone AI generation service. Product availability, pricing and promotional terms should be confirmed on the original provider websites.",
+  "pricing": "Free access to directory and editorial resources; listed tools and offers have separate provider terms",
+  "pricingType": "free",
+  "pros": [
+    "Categories and side-by-side comparison articles",
+    "Prompt library and practical guides",
+    "Free-tool collections and finder quiz"
+  ],
+  "cons": [
+    "Offers and product pricing may change",
+    "Editorial recommendations are not performance guarantees"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AI",
+  "logoUrl": "/tool-logos/aitoolmix.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aitoolmix.com/",
+  "alternatives": []
+},
+{
+  "slug": "airapsong",
+  "name": "AirapSong",
+  "websiteUrl": "https://airapsong.com/",
+  "category": "Audio",
+  "tagline": "Explore song creation, cover images and photo-based rap performance videos",
+  "description": "AirapSong combines song and image creation interfaces with a photo-based Hotel Lobby rap-video generator. Users can describe musical ideas or supply lyrics and choose style, vocal direction and tempo. The homepage also offers a local synthesized instrumental demo, which is distinct from AI vocal generation. Hotel Lobby creates five-second portrait-guided clips at selectable resolutions; original song recordings and exact lip sync are not included. Generated media needs review and appropriate photo and music permissions.",
+  "pricing": "One-time credit packs from $9.99 for 400 credits valid 30 days; larger packs have different validity periods; separate Hotel Lobby video packs available",
+  "pricingType": "paid",
+  "pros": [
+    "Music, image and short-video workflows",
+    "Custom lyrics and style controls",
+    "One-time packs without automatic renewal"
+  ],
+  "cons": [
+    "Credit validity and costs vary by pack and output",
+    "Local instrumental demos do not demonstrate AI vocals",
+    "Generated faces and choreography may vary"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ai",
+  "logoUrl": "/tool-logos/airapsong.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://airapsong.com/",
+  "alternatives": []
+},
+{
+  "slug": "christmas-dance-ai",
+  "name": "Christmas Dance AI",
+  "websiteUrl": "https://christmasdanceai.com/",
+  "category": "AI Video",
+  "tagline": "Turn permitted adult or pet photos into solo or duo holiday dance videos",
+  "description": "Christmas Dance AI creates holiday dance clips from one or two photos, with solo costume and party styles plus duo routines. It offers vertical MP4 downloads; duration, resolution and credit cost depend on the chosen mode. The service requires permission for uploaded photos and restricts pictured people to adults. Pack credits and subscription credits have different expiry rules. This listing is for christmasdanceai.com, separate from similarly named holiday-video services.",
+  "pricing": "Paid credit packs from $4.99; optional $14.90 monthly or $149 yearly plans. Pack credits do not expire; monthly subscription credits do not roll over",
+  "pricingType": "paid",
+  "pros": [
+    "Solo and duo holiday styles",
+    "Vertical MP4 downloads",
+    "One-time packs or optional subscription"
+  ],
+  "cons": [
+    "No free renders",
+    "Resolution and cost differ by mode",
+    "Uploaded people must be consenting adults"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Ch",
+  "logoUrl": "/tool-logos/christmas-dance-ai.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://christmasdanceai.com/",
+  "alternatives": []
+},
+{
   "slug": "imagebranch",
   "name": "ImageBranch",
   "websiteUrl": "https://imagebranch.com/",
