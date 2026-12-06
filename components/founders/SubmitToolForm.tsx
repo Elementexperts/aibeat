@@ -1,10 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { CheckCircle2, Copy, ShieldCheck } from 'lucide-react'
-import { AIBEAT_CANONICAL_URL, formatPlanPrice, getPlanById, getSubmissionPlans } from '@/data/founder-services'
+import { AIBEAT_CANONICAL_URL, formatPlanPrice, getSubmissionPlan, getSubmissionPlans } from '@/data/founder-services'
 import type { VerificationMethod, VerificationResult } from '@/lib/aibeat-link-verification'
 import { FOUNDER_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { CheckoutButton } from './CheckoutButton'
@@ -41,7 +41,6 @@ const EMPTY_FORM = {
   role: '',
   country: '',
   preferredChannel: '',
-  selectedPlan: 'free',
   launchInterest: '',
   newsletterInterest: '',
   articleInterest: '',
@@ -70,13 +69,10 @@ function textSnippet() {
 
 export function SubmitToolForm() {
   const searchParams = useSearchParams()
-  const requestedPlanId = searchParams.get('plan')
-  const planLocked = getSubmissionPlans().some((plan) => plan.id === requestedPlanId)
-  const initialPlan = getPlanById(requestedPlanId)
+  const selectedPlan = getSubmissionPlan(searchParams.get('plan'))
   const [step, setStep] = useState(0)
-  const [form, setForm] = useState({ ...EMPTY_FORM, selectedPlan: initialPlan.id })
-  const [submitted, setSubmitted] = useState(false)
-  const [submissionId, setSubmissionId] = useState('')
+  const [form, setForm] = useState(EMPTY_FORM)
+  const [submitted, setSubmitted] = useState<{ plan: typeof selectedPlan; form: typeof EMPTY_FORM; submissionId: string } | null>(null)
   const [loading, setLoading] = useState(false)
   const [verifying, setVerifying] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -84,16 +80,27 @@ export function SubmitToolForm() {
   const [submitWithoutVerification, setSubmitWithoutVerification] = useState(false)
   const [started, setStarted] = useState(false)
 
-  const selectedPlan = useMemo(() => getPlanById(form.selectedPlan), [form.selectedPlan])
   const freeRequiresVerification = selectedPlan.verificationRequired === true
+
+  useEffect(() => {
+    setVerification({ ok: false, status: freeRequiresVerification ? 'pending' : 'not_required' })
+    setSubmitWithoutVerification(false)
+    setError(null)
+  }, [selectedPlan.id, freeRequiresVerification])
+
+  function selectPlan(value: string) {
+    const url = new URL(window.location.href)
+    url.searchParams.set('plan', getSubmissionPlan(value).id)
+    window.history.replaceState(null, '', url)
+  }
 
   function set(field: keyof typeof EMPTY_FORM, value: string) {
     if (!started) {
-      window.gtag?.('event', FOUNDER_ANALYTICS_EVENTS.founderFormStart, { event_category: 'founder_services', plan_id: form.selectedPlan })
+      window.gtag?.('event', FOUNDER_ANALYTICS_EVENTS.founderFormStart, { event_category: 'founder_services', plan_id: selectedPlan.id })
       setStarted(true)
     }
     setForm((prev) => ({ ...prev, [field]: value }))
-    if (field === 'verificationPageUrl' || field === 'verificationMethod' || field === 'url' || field === 'selectedPlan') {
+    if (field === 'verificationPageUrl' || field === 'verificationMethod' || field === 'url') {
       setVerification({ ok: false, status: selectedPlan.verificationRequired ? 'pending' : 'not_required' })
       setSubmitWithoutVerification(false)
     }
@@ -143,7 +150,7 @@ export function SubmitToolForm() {
       const res = await fetch('/api/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, submitWithoutVerification, type: form.selectedPlan, category: form.category, description: `${form.shortDescription}\n\n${form.description}` }),
+        body: JSON.stringify({ ...form, submitWithoutVerification: freeRequiresVerification && submitWithoutVerification, selectedPlan: selectedPlan.id, type: selectedPlan.id, description: `${form.shortDescription}\n\n${form.description}` }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -151,8 +158,7 @@ export function SubmitToolForm() {
         return
       }
       window.gtag?.('event', FOUNDER_ANALYTICS_EVENTS.founderFormComplete, { event_category: 'founder_services', plan_id: selectedPlan.id })
-      setSubmissionId(typeof data?.submissionId === 'string' ? data.submissionId : '')
-      setSubmitted(true)
+      setSubmitted({ plan: selectedPlan, form, submissionId: typeof data?.submissionId === 'string' ? data.submissionId : '' })
     } catch {
       setError('Could not submit right now. Please try again.')
     } finally {
@@ -161,7 +167,8 @@ export function SubmitToolForm() {
   }
 
   if (submitted) {
-    const paidPlan = selectedPlan.billingType === 'one_time' || selectedPlan.billingType === 'monthly'
+    const { plan, form: submittedForm, submissionId } = submitted
+    const paidPlan = plan.billingType === 'one_time' || plan.billingType === 'monthly'
 
     return (
       <div className="premium-card p-8 text-center">
@@ -173,18 +180,18 @@ export function SubmitToolForm() {
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           {paidPlan && submissionId ? (
             <CheckoutButton
-              planId={selectedPlan.id}
+              planId={plan.id}
               label="Pay securely with Stripe"
-              email={form.email}
-              productName={form.name}
-              website={form.url}
-              company={form.company}
+              email={submittedForm.email}
+              productName={submittedForm.name}
+              website={submittedForm.url}
+              company={submittedForm.company}
               submissionId={submissionId}
             />
           ) : (
             <Link href="/for-founders" className="inline-flex justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">Compare plans</Link>
           )}
-          <button type="button" onClick={() => { setSubmitted(false); setSubmissionId(''); setForm({ ...EMPTY_FORM, selectedPlan: initialPlan.id }); setStep(0); setError(null); setSubmitWithoutVerification(false) }} className="inline-flex justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Submit another</button>
+          <button type="button" onClick={() => { setSubmitted(null); setForm(EMPTY_FORM); setStep(0); setError(null); setSubmitWithoutVerification(false) }} className="inline-flex justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Submit another</button>
         </div>
       </div>
     )
@@ -192,16 +199,17 @@ export function SubmitToolForm() {
 
   return (
     <form onSubmit={handleSubmit} className="premium-card p-5 md:p-6">
-      {planLocked && (
-        <div className="mb-6 rounded-2xl border border-cyan-300/30 bg-cyan-300/10 p-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200">Selected package</p>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <strong className="text-lg text-white">{selectedPlan.name}</strong>
-            <span className="text-sm font-semibold text-cyan-100">{formatPlanPrice(selectedPlan)}</span>
-          </div>
-          <p className="mt-2 text-xs leading-5 text-slate-300">This package is locked from your pricing selection so you only need to complete the submission details.</p>
-        </div>
-      )}
+      <div className="mb-6 rounded-2xl border border-cyan-300/30 bg-cyan-300/10 p-4">
+        <FormSelect
+          label="Selected package"
+          value={selectedPlan.id}
+          onChange={selectPlan}
+          options={getSubmissionPlans().map((plan) => ({ label: `${plan.name} - ${formatPlanPrice(plan)}`, value: plan.id }))}
+          showPlaceholder={false}
+          disabled={loading}
+        />
+        <p className="mt-2 text-xs leading-5 text-slate-300">You can switch packages without losing your details. Paid packages are charged only if you complete Stripe Checkout after submitting.</p>
+      </div>
 
       <div className="mb-6 grid gap-2 sm:grid-cols-3">
         {STEPS.map((label, index) => (
@@ -237,10 +245,7 @@ export function SubmitToolForm() {
           <FormInput label="Contact name *" value={form.contactName} onChange={(value) => set('contactName', value)} required />
           <FormInput label="Business email *" type="email" value={form.email} onChange={(value) => set('email', value)} placeholder="Use a domain email when possible" required />
           <FormInput label="Company *" value={form.company} onChange={(value) => set('company', value)} required />
-          <div className="grid gap-5 sm:grid-cols-2">
-            <FormSelect label={planLocked ? 'Selected plan (locked)' : 'Selected plan'} value={form.selectedPlan} onChange={(value) => set('selectedPlan', value)} options={getSubmissionPlans().map((plan) => ({ label: `${plan.name} - ${formatPlanPrice(plan)}`, value: plan.id }))} disabled={planLocked} />
-            <FormSelect label="Preferred contact" value={form.preferredChannel} onChange={(value) => set('preferredChannel', value)} options={CHANNELS} />
-          </div>
+          <FormSelect label="Preferred contact" value={form.preferredChannel} onChange={(value) => set('preferredChannel', value)} options={CHANNELS} />
           <FormTextarea label="Anything else? (optional)" value={form.notes} onChange={(value) => set('notes', value)} placeholder="Mention launch goals, newsletter interest, special use cases, or anything AIBeat should know." />
         </div>
       )}
@@ -349,12 +354,12 @@ function FormTextarea({ label, value, onChange, placeholder, required = false }:
   )
 }
 
-function FormSelect({ label, value, onChange, options, required = false, disabled = false }: { label: string; value: string; onChange: (value: string) => void; options: Array<string | { label: string; value: string }>; required?: boolean; disabled?: boolean }) {
+function FormSelect({ label, value, onChange, options, required = false, disabled = false, showPlaceholder = true }: { label: string; value: string; onChange: (value: string) => void; options: Array<string | { label: string; value: string }>; required?: boolean; disabled?: boolean; showPlaceholder?: boolean }) {
   return (
     <label className="block">
       <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</span>
       <select required={required} disabled={disabled} value={value} onChange={(e) => onChange(e.target.value)} className="mt-2 w-full rounded-2xl border border-white/10 bg-[#0d0f14] px-4 py-3 text-sm text-white outline-none focus:border-cyan-300/50 disabled:cursor-not-allowed disabled:opacity-70">
-        <option value="">Select an option</option>
+        {showPlaceholder && <option value="">Select an option</option>}
         {options.map((option) => {
           const value = typeof option === 'string' ? option : option.value
           const label = typeof option === 'string' ? option : option.label

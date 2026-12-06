@@ -13,6 +13,7 @@ import {
   getStripePriceIdForTier,
   isCheckoutTier,
   isPaidSubmissionPlanKey,
+  matchesCheckoutListingPrice,
   validateStripeCheckoutConfig,
 } from '../lib/stripe'
 import {
@@ -106,6 +107,16 @@ test('paid listing plan key allowlist accepts existing data ids and checkout tie
   assert.equal(getCheckoutTierForPlan('spotlight_pro'), 'spotlightPro')
   assert.equal(getPlanKeyForCheckoutTier('spotlightPro'), 'spotlight_pro')
   assert.equal(getCheckoutPlan('not-real'), null)
+})
+
+test('Stripe price gate matches only an active one-time USD price at the advertised amount', () => {
+  const price = { active: true, currency: 'usd', type: 'one_time', billing_scheme: 'per_unit', unit_amount: 499 } as const
+  assert.equal(matchesCheckoutListingPrice('simple', price), true)
+  assert.equal(matchesCheckoutListingPrice('featured', { ...price, unit_amount: 1995 }), true)
+  assert.equal(matchesCheckoutListingPrice('spotlight_pro', { ...price, unit_amount: 4999 }), true)
+  for (const mismatch of [{ unit_amount: 199 }, { currency: 'eur' }, { active: false }, { type: 'recurring' }, { billing_scheme: 'tiered' }] as const) {
+    assert.equal(matchesCheckoutListingPrice('simple', { ...price, ...mismatch }), false)
+  }
 })
 
 test('simple maps only to STRIPE_PRICE_SIMPLE_PLACEMENT', async () => {

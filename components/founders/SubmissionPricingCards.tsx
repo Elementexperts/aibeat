@@ -46,7 +46,7 @@ export function SubmissionPricingCards() {
             <p className="mt-3 text-xs leading-6 text-slate-500">{plan.disclosure}</p>
 
             <Link
-              href={`/submit?plan=${encodeURIComponent(plan.id)}`}
+              href={`/submit?plan=${encodeURIComponent(plan.id)}#submission-form`}
               data-plan-id={plan.id}
               className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-black text-black transition hover:bg-cyan-100"
             >

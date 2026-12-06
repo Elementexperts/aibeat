@@ -8,14 +8,14 @@ data/founder-services.ts
 
 Do not duplicate prices across page components.
 
-## Current Initial Pricing
+## Current Pricing
 
 | Plan | Price |
 |---|---:|
 | Free Listing | Free |
-| Simple Placement | $1.99 one time |
-| Featured Placement | $9.95 one time |
-| Spotlight Pro | $29 one time |
+| Simple Placement | $4.99 one time |
+| Featured Placement | $19.95 one time |
+| Spotlight Pro | $49.99 one time |
 | Launch Campaign | Custom |
 | Newsletter Sponsorship | Custom |
 | Sponsored Article | $199 one time |
@@ -49,6 +49,8 @@ request submitted
 ```
 
 Do not accept client-supplied amounts or arbitrary Stripe Price IDs. The browser sends only an allowed plan key, and the server resolves the Price ID from environment variables.
+
+Before deploying a price change, verify that each configured production Price ID resolves to the advertised one-time USD base price. The checkout route rejects mismatches. Review any still-open sessions and pending payments at the old prices before remapping: payment verification uses the configured Price ID. Do not change webhook validation or existing purchases to force a price rollout.
 
 ## Free Listing Verification
 

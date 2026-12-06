@@ -61,9 +61,11 @@ export default function SubmitPage() {
             </div>
           </div>
 
-          <Suspense fallback={<div className="premium-card p-8 text-sm text-slate-400">Loading submission form...</div>}>
-            <SubmitToolForm />
-          </Suspense>
+          <div id="submission-form" className="scroll-mt-28">
+            <Suspense fallback={<div className="premium-card p-8 text-sm text-slate-400">Loading submission form...</div>}>
+              <SubmitToolForm />
+            </Suspense>
+          </div>
         </div>
       </section>
 

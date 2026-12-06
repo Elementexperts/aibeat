@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Eye, Layers, Sparkles, Target } from 'lucide-react'
 import { ComparisonTable, DisclosureSection, FounderHero, InquiryCTA, NotIncludedList, ServiceGrid } from '@/components/founders/ServiceBlocks'
-import { getPlanById } from '@/lib/founder-services'
+import { formatPlanPrice, getPaidSubmissionPlans, getPlanById } from '@/lib/founder-services'
 import { FOUNDER_ANALYTICS_EVENTS } from '@/lib/analytics'
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const spotlight = getPlanById('spotlight_pro')
 const FAQS = [
   ['Can I submit for free?', 'Yes. Free Listing remains available for directory review and possible inclusion.'],
-  ['How much does paid visibility cost?', 'Simple Placement is $1.99, Featured Placement is $9.95, and Spotlight Pro is $29.00. Each is a one-time package.'],
+  ['How much does paid visibility cost?', `${getPaidSubmissionPlans().map((plan) => `${plan.name}: ${formatPlanPrice(plan)}`).join('; ')}.`],
   ['How long does placement last?', 'Featured Placement lists a seven-day relevant category placement. Spotlight Pro lists 14 days of homepage or relevant category Spotlight placement when approved.'],
   ['Where will my product appear?', 'Free and Simple are standard directory listing paths. Featured adds relevant category-page placement. Spotlight Pro may include homepage or relevant category Spotlight placement.'],
   ['Is paid placement labeled?', 'Yes. Featured, Spotlight, Sponsored, and affiliate formats are labeled where placement could affect reader interpretation.'],

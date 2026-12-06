@@ -39,19 +39,19 @@ export const STRIPE_LISTING_PACKAGES: Record<PaidSubmissionPlanKey, StripeListin
   simple: {
     key: 'simple',
     name: 'Simple Placement',
-    priceLabel: '$1.99 one time',
+    priceLabel: getPlanById('simple').priceLabel,
     envVar: 'STRIPE_PRICE_SIMPLE_PLACEMENT',
   },
   featured: {
     key: 'featured',
     name: 'Featured Placement',
-    priceLabel: '$9.95 one time',
+    priceLabel: getPlanById('featured').priceLabel,
     envVar: 'STRIPE_PRICE_FEATURED_PLACEMENT',
   },
   spotlight_pro: {
     key: 'spotlight_pro',
     name: 'Spotlight Pro',
-    priceLabel: '$29 one time',
+    priceLabel: getPlanById('spotlight_pro').priceLabel,
     envVar: 'STRIPE_PRICE_SPOTLIGHT_PRO',
   },
 }
@@ -136,6 +136,16 @@ export function validateStripeCheckoutConfig(tier: CheckoutTier) {
   }
 
   return { ok: true as const, priceId }
+}
+
+export function matchesCheckoutListingPrice(
+  planKey: PaidSubmissionPlanKey,
+  price: Pick<Stripe.Price, 'active' | 'currency' | 'type' | 'unit_amount' | 'billing_scheme'>,
+) {
+  const amount = getPlanById(planKey).priceAmount
+  return typeof amount === 'number' && price.active && price.currency === 'usd' &&
+    price.type === 'one_time' && price.billing_scheme === 'per_unit' &&
+    price.unit_amount === Math.round(amount * 100)
 }
 
 export function checkoutSessionRedirect(session: Stripe.Checkout.Session) {
