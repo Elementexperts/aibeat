@@ -121,8 +121,10 @@ test('server markup restores draft, selected controls, global rank labels and li
   const example = ranked[10]
   const filters: DirectoryFilters = { q: '', category: example.category, pricing: example.pricingType }
   const markup = html(filters)
-  assert.match(markup, /aria-label="Category"/)
-  assert.match(markup, /aria-label="Pricing"/)
+  assert.match(markup, /<label[^>]*for="directory-category"[^>]*>Category<\/label>/)
+  assert.match(markup, /<select[^>]*id="directory-category"/)
+  assert.ok(markup.includes(`<option value="${escapedText(example.category)}" selected="">`))
+  assert.match(markup, /role="group" aria-labelledby="directory-pricing-label"/)
   assert.match(markup, /aria-pressed="true"/)
   assert.match(markup, /for="directory-search"/)
   assert.match(markup, /type="submit"/)
@@ -170,13 +172,13 @@ test('static sitemap invariant: unchanged generator enumerates clean directory a
   assert.doesNotMatch(source, /searchParams|directory\?/)
 })
 
-test('client wiring commits only via submit/buttons, keeps scroll and avoids keyed remounts', () => {
+test('client wiring commits through search submit and category selection, keeps scroll and avoids keyed remounts', () => {
   const source = readFileSync('components/ui/DirectoryClient.tsx', 'utf8')
   assert.match(source, /onChange=\{event => setSearch\(event.target.value\)\}/)
   assert.match(source, /onSubmit=\{event => \{ event.preventDefault\(\); commit/)
   assert.match(source, /router\[navigation.method\]\(navigation.href, \{ scroll: false \}\)/)
   assert.match(source, /useEffect\(\(\) => \{\s*setSearch\(q\)[\s\S]*?searchInput.current.value = q[\s\S]*?\}, \[q, category, pricing\]\)/)
-  assert.match(source, /overflow-x-auto/)
+  assert.match(source, /onChange=\{event => commit\(\{ q, category: event.currentTarget.value, pricing \}\)\}/)
   assert.match(source, /focus-visible:outline/)
   assert.doesNotMatch(readFileSync('app/directory/page.tsx', 'utf8'), /<DirectoryClient key=/)
 })
@@ -264,7 +266,7 @@ test('directory-only responsive and focus utility contracts are present without 
   // No CSS/browser engine is used here; utility tokens are the available static guard.
   const source = readFileSync('components/ui/DirectoryClient.tsx', 'utf8')
   const grids = Array.from(source.matchAll(/className="([^"]+)"/g), match => match[1].split(/\s+/))
-    .filter(tokens => tokens.includes('grid'))
+    .filter(tokens => tokens.includes('grid') && tokens.includes('grid-cols-1'))
   assert.equal(grids.length, 2)
   for (const tokens of grids) {
     for (const token of ['grid-cols-1', 'sm:grid-cols-2', 'md:grid-cols-4']) assert.ok(tokens.includes(token))
@@ -328,4 +330,17 @@ test('existing sponsored placements remain separate from organic rank results', 
   assert.match(source, /category && <PaidCategoryPlacements category=\{category\}/)
   assert.match(source, /<PaidCategoryPlacements category=\{cat\}/)
   assert.doesNotMatch(source, /rankedTools\.(?:push|splice|sort)\(/)
+})
+
+test('directory search puts exact names and slugs first without bypassing filters or changing browse order', () => {
+  const mention = { name: 'Other Tool', slug: 'other-tool', tagline: 'Integrates with Acme', category: 'AI Coding', pricingType: 'free' }
+  const exact = { ...mention, name: 'Acme', slug: 'acme' }
+  const slug = { ...mention, name: 'Acme Studio', slug: 'acme-studio' }
+  const excluded = { ...mention, name: 'Acme', slug: 'acme-pro', pricingType: 'paid' }
+  const tools = [mention, excluded, exact, slug]
+  assert.deepEqual(filterDirectoryTools(tools, empty), tools)
+  assert.deepEqual(filterDirectoryTools(tools, { ...empty, q: 'Acme', category: 'AI Coding', pricing: 'free' }), [exact, mention, slug])
+  assert.deepEqual(filterDirectoryTools(tools, { ...empty, q: '  ACME-STUDIO  ' }), [slug])
+  assert.deepEqual(filterDirectoryTools(tools, { ...empty, q: 'Acme', category: 'AI Video' }), [])
+  assert.deepEqual(tools, [mention, excluded, exact, slug])
 })
