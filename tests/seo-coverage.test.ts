@@ -169,3 +169,19 @@ test('editorial text colors have readable contrast on each surface in both theme
     }
   }
 })
+
+
+test('the AIBeat purchase policy is reachable and keeps the main refund cases distinct', () => {
+  const terms = readFileSync('app/terms/page.tsx', 'utf8')
+  const footer = readFileSync('components/layout/Footer.tsx', 'utf8')
+  const submission = readFileSync('components/founders/SubmitToolForm.tsx', 'utf8')
+  const sitemap = readFileSync('app/sitemap.ts', 'utf8')
+  assert.match(terms, /canonical: '\/terms'/)
+  assert.match(terms, /14 calendar days after it first goes live/)
+  assert.match(terms, /not limited to the 14-day window/)
+  assert.match(terms, /Stripe acts as the merchant of record/)
+  assert.match(terms, /id="payments"/)
+  assert.match(footer, /href: '\/terms'/)
+  assert.match(submission, /href="\/terms#payments"/)
+  assert.match(sitemap, /'\/terms'/)
+})

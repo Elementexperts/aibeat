@@ -42,6 +42,7 @@ const FOOTER_GROUPS = [
       { label: 'About', href: '/about' },
       { label: 'Partners', href: '/partners' },
       { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms & Refunds', href: '/terms' },
     ],
   },
 ]

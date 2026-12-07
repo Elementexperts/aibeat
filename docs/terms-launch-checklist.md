@@ -1,0 +1,11 @@
+# Terms and refund policy review
+
+This is a proposed policy, not a claim of legal clearance. Do not publish until the owner approves the commercial promise and confirms the current operator's legal name, appropriate business contact address, and effective date. Do not use an unformed LLC or a personal address by default. Obtain jurisdiction-specific legal review, especially if offering to consumers across borders. Statutory cancellation and withdrawal rights may have different deadlines and disclosures; the commercial satisfaction window does not replace them.
+
+- Proposed standard-package guarantee: full amount actually paid if requested within 14 calendar days after first publication, or if cancelled before publication. Confirm editorial decline/non-delivery and verified duplicate completed payments are handled as written. Custom campaigns have separate written scopes.
+- Confirm the seller shown by each production checkout, including Stripe Managed Payments vs point-of-sale processing. Verify the paid-promotion products are eligible for their configured setup and that the receipt, invoice, tax and checkout wording agree. Align the satisfaction promise with the transaction support process.
+- Make the policy visible before payment (website form and new acknowledgment offers included in this PR). Review the two hosted Payment Links in Stripe and add the policy URL to the applicable checkout support/legal or terms presentation. Do not imply a hosted checkout checkbox was enabled in this PR. Update other live sales paths before relying on the policy.
+- Route support through hello@aibeat.dev. Refund workflow: match order, payment status and checkout email; exclude pending holds; check for prior refund or open dispute; use the appropriate Stripe flow or merchant-of-record support; confirm outcome to buyer and update remaining paid placement. Share invoices only with the verified buyer. Do not request card credentials.
+- No real payments, refunds, sends, Stripe settings, or activation steps are part of this change.
+
+References: [Stripe Managed Payments](https://docs.stripe.com/payments/managed-payments), [Refunds](https://docs.stripe.com/refunds), [Receipts and paid invoices](https://docs.stripe.com/receipts), [EU Consumer Rights Directive](https://eur-lex.europa.eu/eli/dir/2011/83/oj).

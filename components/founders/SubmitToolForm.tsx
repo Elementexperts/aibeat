@@ -394,6 +394,14 @@ export function SubmitToolForm() {
           )}
         </div>
       )}
+      {step === STEPS.length - 1 && selectedPlan.billingType === 'one_time' && (
+        <p className="mt-5 text-sm leading-6 text-slate-300">
+          Before continuing to Stripe, read the{' '}
+          <Link href="/terms#payments" target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-200 underline underline-offset-4">
+            Terms of Use, Payments &amp; Refunds (opens in a new tab)
+          </Link>.
+        </p>
+      )}
       {error && <div role="alert" className="mt-5 rounded-2xl border border-red-300/30 bg-red-300/10 px-4 py-3 text-sm text-red-100">{error}</div>}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
