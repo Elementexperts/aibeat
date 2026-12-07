@@ -13,6 +13,8 @@ const sevenDays = 7 * 86400 * 1000
 
 async function main() {
   const dryRun = process.env.ACKNOWLEDGMENTS_DRY_RUN !== 'false'
+  const directCheckout = process.env.ACK_DIRECT_STRIPE_LINKS === 'true'
+  console.log('AIBeat acknowledgment direct Checkout links:', directCheckout ? 'enabled' : 'disabled')
   // Never backfill the pre-release form backlog.
   const since = new Date(Math.max(rollout, Date.now() - sevenDays))
   const channels = createReceiptSources(process.env)
@@ -56,6 +58,7 @@ async function main() {
   }
   const counts = await processAcknowledgments({
     rows, ledger, secret: conf.clientSecret, suppression, evidence, limit: 12, dryRun, save: checkpoint,
+    directCheckout,
     create: (message, lookupOnly, reserve) => createGmailDraft({ message, config: conf, suppression, lookupOnly, beforeCreate: reserve }),
   })
   console.log('AIBeat acknowledgment draft totals:', JSON.stringify({ dryRun, ...counts }))

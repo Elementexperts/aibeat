@@ -70,5 +70,7 @@ jobs:
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_FROM_NAME: AIBeat
           GMAIL_FROM_EMAIL: hello@aibeat.dev
+          # Enabled for production acknowledgment drafts after the sandbox match. Set the variable to false to roll back.
+          ACK_DIRECT_STRIPE_LINKS: ${{ vars.ACK_DIRECT_STRIPE_LINKS || 'true' }}
           STRIPE_ACK_READ_KEY: ${{ secrets.STRIPE_ACK_READ_KEY }}
         run: node --import tsx scripts/create-form-acknowledgment-drafts.ts
