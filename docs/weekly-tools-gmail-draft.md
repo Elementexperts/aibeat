@@ -8,7 +8,7 @@ Scheduled runs select the first eight unique featured tools from the current dir
 
 Rerunning during the same ISO week replaces that week's existing unsent draft with the current selection and content. This also replaces manual edits in that generated draft. Previous weeks and other newsletter/outreach drafts are left alone. Legacy weekly keys with tool-slug suffixes are recognized. Draft discovery follows all result pages, so Monday outreach drafts cannot hide the weekly draft beyond the first 50 results. The job never sends the newsletter.
 
-Tool logo paths become absolute site URLs for Gmail. The existing Pictory partner promotion is preserved.
+Tool logo paths become absolute site URLs for Gmail. The Delibora slot remains through December 8 (Tashkent). The December 11 issue uses a separate Clemta draft key from December 9 through December 13, with its official icon and an untracked AIBeat listing link. This leaves the current Delibora draft intact. Pictory returns afterward. No referral code is included.
 
 Validation includes prepended featured selection, exclusion of nonfeatured entries, duplicate override rejection, absolute image URLs, existing-draft updates, legacy keys, and pagination. Before any eventual newsletter send, apply the Supabase unsubscribe exclusions described in `docs/email-delivery.md`.
 
