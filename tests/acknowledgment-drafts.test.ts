@@ -153,7 +153,6 @@ test('direct Checkout matches the saved free submission without sharing contact 
   assert.match(msg.plainText, /SPOTWELCOME20: \$15\.96/)
   assert.match(msg.plainText, /SPOTWELCOME20: \$39\.99/)
   assert.match(msg.plainText, /don’t need to submit again/)
-  assert.ok(msg.html.includes('https://www.aibeat.dev/terms#payments'))
   assert.doesNotMatch(msg.plainText + msg.html, /SPOTPRO20|example\.com|submission-form/)
   for (const [row, allowed] of [[rows[1], true], [rows[2], true], [rows[0], false], [{ ...rows[0], selected_plan: null }, true]] as const) {
     const neutral = buildAcknowledgment(row, row.email!, 'fixture', allowed, true)

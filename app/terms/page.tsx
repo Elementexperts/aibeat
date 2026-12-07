@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Terms of Use, Payments & Refunds',
   description: 'AIBeat’s site terms, Spotlight payment and invoice information, and 14-day satisfaction and duplicate-payment refund policy.',
   alternates: { canonical: '/terms' },
+  robots: { index: false, follow: false },
 }
 
 const sections = [
@@ -37,7 +38,7 @@ export default function TermsPage() {
           <span aria-current="page">Terms &amp; Refunds</span>
         </nav>
         <header className="max-w-3xl">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink-3">AIBeat policies</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink-3">AIBeat policies · Draft for review</p>
           <h1 className="font-serif text-3xl font-bold text-ink sm:text-5xl">Terms of Use, Payments &amp; Refunds</h1>
           <p className="mt-4 text-base leading-7 text-ink-2">What to expect when you use AIBeat, submit a tool, or buy a paid placement.</p>
         </header>
