@@ -163,6 +163,6 @@ test('direct Checkout matches the saved free submission without sharing contact 
 test('the direct checkout flag is passed from Actions without enabling sends', () => {
   const workflow = readFileSync('.github/workflows/form-acknowledgment-drafts.yml', 'utf8')
   const worker = readFileSync('scripts/create-form-acknowledgment-drafts.ts', 'utf8')
-  assert.match(workflow, /ACK_DIRECT_STRIPE_LINKS: \$\{\{ vars\.ACK_DIRECT_STRIPE_LINKS \}\}/)
-  assert.match(worker, /directCheckout: process\.env\.ACK_DIRECT_STRIPE_LINKS === 'true'/)
+  assert.match(workflow, /ACK_DIRECT_STRIPE_LINKS: \$\{\{ vars\.ACK_DIRECT_STRIPE_LINKS \|\| 'true' \}\}/)
+  assert.match(worker, /const directCheckout = process\.env\.ACK_DIRECT_STRIPE_LINKS === 'true'/)
 })

@@ -1,9 +1,11 @@
 # Spotlight direct checkout in acknowledgment drafts
 
 Draft-only, forward-only rollout. The form workflow can add two one-time
-Stripe Payment Links to eligible free-tool replies when the repository
-variable `ACK_DIRECT_STRIPE_LINKS` is exactly `true`. Leave it unset until
-the payment-to-submission handoff is verified. This does not regenerate
+Stripe Payment Links to eligible free-tool replies. The main-branch Actions
+workflow enables them by default after the founder approved rollout and the
+Spotlight Pro sandbox Checkout Session returned the exact submission reference.
+Set the Actions variable `ACK_DIRECT_STRIPE_LINKS=false` to disable them.
+Local runs still default to off. This does not regenerate
 existing Gmail drafts. Newsletter, paid, selected, uncertain and opted-out
 recipients do not receive the offer. Standard publication review still applies.
 
@@ -15,7 +17,7 @@ recipients do not receive the offer. Standard publication review still applies.
 - Cold outreach still collects the product once before taking payment.
   Already-submitted founders are asked to reply instead of submitting again.
 
-## Before enabling
+## Rollout and fulfillment checks
 
 1. In Stripe, confirm both links map to the current, one-time USD price IDs
    and allow SPOTWELCOME20. Keep the redirect/confirmation from promising an
@@ -31,9 +33,9 @@ recipients do not receive the offer. Standard publication review still applies.
    required by that reconciliation path. Until a dedicated payment-link
    reconciliation path is released, require an approved manual Stripe-to-
    submission check and manual fulfillment. If that handoff is not in place,
-   leave the flag off.
+   set the variable to false.
 4. Preview the first eligible Gmail draft, confirm both URLs and the non-offer
-   cases, then send only after normal review. Unset the variable to revert new
+   cases, then send only after normal review. Set the variable to false to revert new
    drafts to the prior links. Review any existing drafts separately.
 
 No production checkout, automatic sending, or new Stripe permissions are needed
