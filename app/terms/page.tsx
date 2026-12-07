@@ -19,6 +19,7 @@ const sections = [
 ] as const
 
 const businessName = 'AIBeat Technologies'
+const operatorName = 'Nomoz Fayzullaev'
 const supportEmail = 'hello@aibeat.dev'
 const supportPhone = '+1 (940) 604-6480'
 const supportPhoneHref = 'tel:+19406046480'
@@ -67,7 +68,7 @@ export default function TermsPage() {
           <article className="article-body min-w-0">
             <section id="using-aibeat" className={sectionStyle}>
               <h2>Using AIBeat</h2>
-              <p>These terms cover the AIBeat website at <Link href="/">aibeat.dev</Link>, its directory and editorial content, and the paid promotional services described here. {businessName} is the business name used for the site. In these terms, “AIBeat” means the operator of aibeat.dev. The seller identified at checkout is responsible for the sale as described under Payments below.</p>
+              <p>These terms cover the AIBeat website at <Link href="/">aibeat.dev</Link>, its directory and editorial content, and the paid promotional services described here. {operatorName} operates aibeat.dev under the business name {businessName}. In these terms, “AIBeat” refers to this service and its operator. The seller identified at checkout is responsible for the sale as described under Payments below.</p>
               <p>Use AIBeat lawfully. Do not impersonate anyone, submit misleading material, spam the platform, infringe anyone’s rights, or interfere with the website or its security. You must be able to enter a binding agreement to purchase an AIBeat service. If you purchase for an organization, you confirm you can act for it.</p>
             </section>
             <section id="submissions" className={sectionStyle}>
