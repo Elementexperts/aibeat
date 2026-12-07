@@ -12,7 +12,7 @@ function tool(index: number): Tool {
   return { slug: `tool-${index}`, name: `Tool ${index}`, tagline: `Useful workflow ${index}`, description: '', category: 'AI Tools', logo: '#000', logoInitials: 'T', logoUrl: `https://example.com/${index}.png`, rating: 4, pricing: 'Free', pricingType: 'free', affiliateUrl: `https://tool${index}.example`, websiteUrl: `https://tool${index}.example`, featured: true, pros: [], cons: [], alternatives: [] }
 }
 
-test('Delibora replaces the partner slot through December 8 UTC+5 and Pictory returns afterward', () => {
+test('Delibora replaces the partner slot through December 8 UTC+5 before Clemta takes the next issue', () => {
   const tools = Array.from({ length: 8 }, (_, i) => tool(i + 1))
   for (const date of ['2026-11-28T19:00:00Z', '2026-12-04T16:00:00Z', '2026-12-08T18:59:59.999Z']) {
     const n = buildWeeklyToolsNewsletter({ tools, now: new Date(date) })
@@ -24,12 +24,35 @@ test('Delibora replaces the partner slot through December 8 UTC+5 and Pictory re
     assert.equal(n.selectedTools.length, 8)
     assert.match(n.plainText, /Unsubscribe/)
   }
-  for (const date of ['2026-11-28T18:59:59.999Z', '2026-12-08T19:00:00Z']) {
+  for (const date of ['2026-11-28T18:59:59.999Z', '2026-12-13T19:00:00Z']) {
     const n = buildWeeklyToolsNewsletter({ tools, now: new Date(date) })
     assert.ok(n.html.includes(PICTORY_PARTNER_HTML))
     assert.match(n.subject, /Pictory discount/)
     assert.doesNotMatch(n.html + n.plainText, /Delibora/)
   }
+})
+
+test('Clemta has one separately keyed sponsored issue with untracked links', () => {
+  const tools = Array.from({ length: 8 }, (_, i) => tool(i + 1))
+  const prior = buildWeeklyToolsNewsletter({ tools, now: new Date('2026-12-08T18:59:59.999Z') })
+  assert.equal(prior.key, 'aibeat-weekly-tools-2026-W50')
+  for (const date of ['2026-12-08T19:00:00Z', '2026-12-11T16:00:00Z', '2026-12-13T18:59:59.999Z']) {
+    const n = buildWeeklyToolsNewsletter({ tools, now: new Date(date) })
+    assert.equal(n.key, 'aibeat-weekly-tools-clemta-2026-12-11')
+    assert.notEqual(n.key, prior.key)
+    assert.match(n.subject, /and Clemta$/)
+    assert.match(n.html, /images\/partners\/clemta\/icon-blue.png/)
+    for (const body of [n.html, n.plainText]) {
+      assert.ok(body.includes('https://www.aibeat.dev/tools/clemta'))
+      assert.match(body, /Sponsored partner spotlight/)
+      assert.match(body, /Partner disclosure/)
+      assert.doesNotMatch(body, /Pictory|Delibora|utm_|[?&]fpr=|Cpiabd20/)
+    }
+    assert.equal(n.selectedTools.length, 8)
+  }
+  const next = buildWeeklyToolsNewsletter({ tools, now: new Date('2026-12-18T16:00:00Z') })
+  assert.match(next.subject, /Pictory discount/)
+  assert.notEqual(next.key, prior.key)
 })
 
 test('weekly tools draft contains exactly eight current tools and preserves Pictory promotion verbatim', () => {
