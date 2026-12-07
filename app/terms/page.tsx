@@ -18,7 +18,10 @@ const sections = [
   ['contact', 'Contact and changes'],
 ] as const
 
+const businessName = 'AIBeat Technologies'
 const supportEmail = 'hello@aibeat.dev'
+const supportPhone = '+1 (940) 604-6480'
+const supportPhoneHref = 'tel:+19406046480'
 const refundEmail = 'mailto:hello@aibeat.dev?subject=AIBeat%20refund%20request'
 const invoiceEmail = 'mailto:hello@aibeat.dev?subject=AIBeat%20invoice%20request'
 const sectionStyle = 'scroll-mt-28 border-t border-border py-6'
@@ -64,7 +67,7 @@ export default function TermsPage() {
           <article className="article-body min-w-0">
             <section id="using-aibeat" className={sectionStyle}>
               <h2>Using AIBeat</h2>
-              <p>These terms cover the AIBeat website at <Link href="/">aibeat.dev</Link>, its directory and editorial content, and the paid promotional services described here. In these terms, “AIBeat” means the operator of aibeat.dev. The seller identified at checkout is responsible for the sale as described under Payments below.</p>
+              <p>These terms cover the AIBeat website at <Link href="/">aibeat.dev</Link>, its directory and editorial content, and the paid promotional services described here. {businessName} is the business name used for the site. In these terms, “AIBeat” means the operator of aibeat.dev. The seller identified at checkout is responsible for the sale as described under Payments below.</p>
               <p>Use AIBeat lawfully. Do not impersonate anyone, submit misleading material, spam the platform, infringe anyone’s rights, or interfere with the website or its security. You must be able to enter a binding agreement to purchase an AIBeat service. If you purchase for an organization, you confirm you can act for it.</p>
             </section>
             <section id="submissions" className={sectionStyle}>
@@ -80,7 +83,7 @@ export default function TermsPage() {
             <section id="payments" className={sectionStyle}>
               <h2>Payments, receipts and invoices</h2>
               <p>Standard Spotlight packages are one-time purchases. Stripe Checkout shows the currency, any eligible discount, and taxes included or added, as applicable, before you pay. If a promo code does not apply, check the total before completing the purchase. AIBeat does not collect your full card number or security code.</p>
-              <p>For purchases using Stripe Managed Payments, Stripe acts as the merchant of record and handles transaction-level billing, tax and refund support. Follow the billing or support details shown on your checkout, order confirmation or receipt. For other Stripe checkouts, Stripe processes the payment for the seller identified at checkout. AIBeat remains your point of contact for placement and delivery.</p>
+              <p>For purchases using Stripe Managed Payments, Stripe acts as the merchant of record and handles transaction-level billing, tax and refund support. Follow the billing or support details shown on your checkout, order confirmation or receipt. For other Stripe checkouts, Stripe processes the payment for the seller identified at checkout. AIBeat remains your point of contact for placement and delivery. The seller details on your receipt apply to that transaction. A Stripe address shown there is not AIBeat’s business or mailing address.</p>
               <p>Save your checkout confirmation and payment reference. For a missing receipt or an available invoice, <a href={invoiceEmail}>email AIBeat</a> from the address used at checkout and include the order or receipt number. We can help locate or resend the available document to the verified buyer. Where Stripe is the issuer, an invoice or billing correction must come from Stripe. If you need a company name, billing address, or tax ID on the invoice, enter it at checkout if available or ask before paying.</p>
             </section>
             <section id="refunds" className={sectionStyle}>
@@ -106,7 +109,8 @@ export default function TermsPage() {
             </section>
             <section id="contact" className={sectionStyle}>
               <h2>Contact and changes</h2>
-              <p>For questions about these terms, purchases or delivery, contact <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. We may update these terms for future use and orders. Changes do not reduce the rights attached to a past purchase.</p>
+              <p>For questions about these terms, purchases or delivery, contact {businessName} at <a href={`mailto:${supportEmail}`}>{supportEmail}</a> or <a href={supportPhoneHref}>{supportPhone}</a>.</p>
+              <p>We may update these terms for future use and orders. Changes do not reduce the rights attached to a past purchase.</p>
             </section>
           </article>
         </div>
