@@ -141,3 +141,28 @@ test('workflow has a draft-only path with manual dry-run default and no send com
   assert.match(worker, /createGmailDraft\(/)
   assert.doesNotMatch(workflow + worker, /drafts\/send|messages\/send|sendGmailDraft/)
 })
+
+test('direct Checkout matches the saved free submission without sharing contact details', () => {
+  const msg = buildAcknowledgment(rows[0], rows[0].email!, 'fixture', true, true)
+  const links = Array.from(msg.plainText.matchAll(/https:\/\/buy\.stripe\.com\/[^\s]+/g)).map(match => new URL(match[0]))
+  assert.deepEqual(links.map(link => link.pathname), ['/7sYbJ07Vu6Gt9iwe0K0x201', '/9B6eVc6Rq7Kx0M09Ku0x202'])
+  for (const link of links) {
+    assert.deepEqual(Array.from(link.searchParams.entries()), [['client_reference_id', rows[0].id]])
+    assert.ok(msg.html.includes('href="' + link.toString() + '"'))
+  }
+  assert.match(msg.plainText, /SPOTWELCOME20: \$15\.96/)
+  assert.match(msg.plainText, /SPOTWELCOME20: \$39\.99/)
+  assert.match(msg.plainText, /don’t need to submit again/)
+  assert.doesNotMatch(msg.plainText + msg.html, /SPOTPRO20|example\.com|submission-form/)
+  for (const [row, allowed] of [[rows[1], true], [rows[2], true], [rows[0], false], [{ ...rows[0], selected_plan: null }, true]] as const) {
+    const neutral = buildAcknowledgment(row, row.email!, 'fixture', allowed, true)
+    assert.doesNotMatch(neutral.html + neutral.plainText, /buy\.stripe\.com|SPOTWELCOME20/)
+  }
+})
+
+test('the direct checkout flag is passed from Actions without enabling sends', () => {
+  const workflow = readFileSync('.github/workflows/form-acknowledgment-drafts.yml', 'utf8')
+  const worker = readFileSync('scripts/create-form-acknowledgment-drafts.ts', 'utf8')
+  assert.match(workflow, /ACK_DIRECT_STRIPE_LINKS: \$\{\{ vars\.ACK_DIRECT_STRIPE_LINKS \}\}/)
+  assert.match(worker, /directCheckout: process\.env\.ACK_DIRECT_STRIPE_LINKS === 'true'/)
+})

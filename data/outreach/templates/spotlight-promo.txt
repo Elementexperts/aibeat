@@ -19,6 +19,8 @@ Show a real workflow with up to three screenshots or one demo video. Approved pl
 Submit your tool: https://www.aibeat.dev/submit#submission-form
 Choose a paid package on the form. After submitting, you’ll go straight to Stripe Checkout to apply your code before paying. Free Listing is also available.
 
+Already submitted? Reply with your product name. If you’re eligible for an upgrade, we can share a checkout link tied to your existing request so you don’t need to submit again.
+
 AIBeat partners: reply for the 15% partner offer.
 
 Want a sponsored newsletter spot or a dedicated article?

@@ -56,6 +56,7 @@ async function main() {
   }
   const counts = await processAcknowledgments({
     rows, ledger, secret: conf.clientSecret, suppression, evidence, limit: 12, dryRun, save: checkpoint,
+    directCheckout: process.env.ACK_DIRECT_STRIPE_LINKS === 'true',
     create: (message, lookupOnly, reserve) => createGmailDraft({ message, config: conf, suppression, lookupOnly, beforeCreate: reserve }),
   })
   console.log('AIBeat acknowledgment draft totals:', JSON.stringify({ dryRun, ...counts }))

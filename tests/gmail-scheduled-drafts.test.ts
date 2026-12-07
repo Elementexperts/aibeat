@@ -196,7 +196,8 @@ test('daily draft keeps the approved branded offer static and only personalizes 
       'https://www.linkedin.com/company/aibeatnews/', '15%', 'opt out', 'Delibora', 'Clemta']) {
       assert.ok(body.includes(token), `Missing ${token}`)
     }
-    assert.doesNotMatch(body, /SPOTPARTNER15|{{GREETING}}|{{LEAD_OPENING}}/)
+    assert.match(body, /Already submitted\?/)
+    assert.doesNotMatch(body, /SPOTPARTNER15|{{GREETING}}|{{LEAD_OPENING}}|buy\.stripe\.com/)
   }
 })
 
