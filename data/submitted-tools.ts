@@ -5,6 +5,131 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "zeroclip",
+  "name": "ZeroClip",
+  "websiteUrl": "https://zeroclip.app/",
+  "category": "AI Video",
+  "tagline": "Turn long videos into vertical clips with captions",
+  "description": "ZeroClip finds highlights in uploaded or supported linked videos and reformats them for vertical viewing. It offers speaker tracking, caption styles, and MP4 and SRT exports. Only upload or repurpose footage you have permission to use.",
+  "pricing": "Limited free use; paid credit packs unlock longer inputs and selected extras.",
+  "pricingType": "freemium",
+  "pros": [
+    "Vertical reframing",
+    "Speaker tracking",
+    "MP4 and SRT export"
+  ],
+  "cons": [
+    "Free inputs are length-limited"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "Z",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://zeroclip.app/",
+  "alternatives": [],
+  "logoUrl": "/tool-logos/zeroclip.png"
+},
+{
+  "slug": "video-meme-templates",
+  "name": "Video Meme Templates",
+  "websiteUrl": "https://videomemetemplates.com/",
+  "category": "AI Video",
+  "tagline": "Put one or two people into short video meme templates",
+  "description": "Browse dance, comedy and reaction templates, preview a solo or duo scene, and upload photos to generate a vertical MP4 with audio. Use photos of people who agree to appear in the result.",
+  "pricing": "Free to browse; generation uses one-time credit packs.",
+  "pricingType": "paid",
+  "pros": [
+    "Solo and duo templates",
+    "Preview before generating",
+    "Vertical MP4 with audio"
+  ],
+  "cons": [
+    "Generating a video requires credits"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "VM",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://videomemetemplates.com/",
+  "alternatives": [],
+  "logoUrl": "/tool-logos/video-meme-templates.png"
+},
+{
+  "slug": "yevideo",
+  "name": "Yevideo",
+  "websiteUrl": "https://yevideo.io/image-to-video",
+  "category": "AI Video",
+  "tagline": "Animate a still image with an AI video model and a motion prompt",
+  "description": "Yevideo’s image-to-video tool turns an uploaded photo into a short clip. Choose a model such as Veo or Kling and describe the motion you want. Model choice and available credits affect generation and export options.",
+  "pricing": "Trial credits; paid upgrades for continued generation and some exports.",
+  "pricingType": "freemium",
+  "pros": [
+    "Model choice",
+    "Prompt-based motion",
+    "Multiple variants from one image"
+  ],
+  "cons": [
+    "Generation and export options vary by plan"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "Y",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://yevideo.io/image-to-video",
+  "alternatives": [],
+  "logoUrl": "/tool-logos/yevideo.png"
+},
+{
+  "slug": "dev-global-jobs",
+  "name": "Dev Global Jobs",
+  "websiteUrl": "https://devglobaljobs.com/ai-agents",
+  "category": "AI Agents",
+  "tagline": "Search global job listings through an AI assistant",
+  "description": "Dev Global Jobs provides a read-only job search MCP server for compatible AI assistants. It can surface listings and help compare locations or check job details. Applying is a separate step; verify eligibility and job status with the employer.",
+  "pricing": "The read-only MCP service is free and does not require an API key.",
+  "pricingType": "free",
+  "pros": [
+    "Search from compatible AI assistants",
+    "Global job and location filters"
+  ],
+  "cons": [
+    "Requires an MCP-capable client for this integration",
+    "Applications are separate"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "DG",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://devglobaljobs.com/ai-agents",
+  "alternatives": [],
+  "logoUrl": "/tool-logos/dev-global-jobs.png"
+},
+{
+  "slug": "ai-genjutsu",
+  "name": "AI Genjutsu",
+  "websiteUrl": "https://aigenjutsu.io/",
+  "category": "AI Video",
+  "tagline": "Turn photos into short AI videos using ready-made scenes",
+  "description": "AI Genjutsu offers photo-to-video templates for people, pets and objects. Users can preview scenes for dances, transformations and meme effects, then add photos without writing a prompt. Credit costs vary by template and are shown before generation.",
+  "pricing": "Paid credit packs and subscriptions; costs vary by scene.",
+  "pricingType": "paid",
+  "pros": [
+    "Template previews",
+    "No prompt required for template videos",
+    "Credit cost shown up front"
+  ],
+  "cons": [
+    "Generation requires paid credits"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "AG",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aigenjutsu.io/",
+  "alternatives": [],
+  "logoUrl": "/tool-logos/ai-genjutsu.png"
+},
+{
   "slug": "makememe",
   "name": "MakeMeme",
   "websiteUrl": "https://makememe.video/",

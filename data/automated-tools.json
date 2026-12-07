@@ -659,6 +659,7 @@
   },
   {
     "slug": "bluevetaupright",
+    "logoUrl": "/tool-logos/bluevetaupright.png",
     "name": "BlueVetaUpright",
     "tagline": "Product photo rotation detection API to fix sideways or upside-down images",
     "description": "BlueVetaUpright is an image orientation detection API built for product photography workflows. It analyzes image pixels to determine if a photo is sideways, upside down, or tilted, providing 4-axis rotation values along with fine-tilt degree measurements and calibrated confidence scores. The API accepts raw image bytes or public URLs in common image formats such as JPEG, PNG, WebP, and HEIC, returning JSON rotation data or an optionally rotated image.",
@@ -736,6 +737,7 @@
   },
   {
     "slug": "restyleo",
+    "logoUrl": "/tool-logos/restyleo.png",
     "name": "Restyleo",
     "tagline": "Restyle or edit photos across 24 visual styles or with custom text prompts.",
     "description": "Restyleo is an image-to-image AI tool that transforms photos into 24 distinct visual styles or executes specific edits via natural language prompts. It supports batch processing of up to 10 photos in a single run, preserves core subjects and composition, and offers output resolutions ranging from 1K to 4K.",
@@ -761,6 +763,7 @@
   },
   {
     "slug": "scribeto",
+    "logoUrl": "/tool-logos/scribeto.png",
     "name": "ScribeTo",
     "tagline": "Transcribe video and audio to editable text from files, links, or live recordings",
     "description": "ScribeTo converts audio and video into editable transcripts with automated speaker labels and timestamped segments. Users can upload media files, paste public links from platforms like YouTube and TikTok, or record live audio in the browser. The platform provides an in-place editor to modify text and speaker names, adjust subtitle timing, generate AI summaries or action items, and export transcripts into formats including TXT, Markdown, SRT, VTT, and JSON.",
@@ -942,6 +945,7 @@
   },
   {
     "slug": "body-shape-visualizer",
+    "logoUrl": "/tool-logos/body-shape-visualizer.png",
     "name": "Body Shape Visualizer",
     "tagline": "Visualize 3D body proportions and compare current versus goal frames directly in your browser.",
     "description": "Body Shape Visualizer is an interactive browser-based tool that renders 3D male and female body models from height, weight, age, and circumference measurements. It automatically calculates biometric estimates including body fat percentage, BMI, and waist-to-hip ratios, allowing users to inspect silhouettes from 360 degrees and evaluate current versus goal physical frames without uploading photos.",
