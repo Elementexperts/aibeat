@@ -112,6 +112,15 @@ const FEATURED_BADGES = [
     tone: 'light',
   },
   {
+    href: 'https://thelaunchdirectory.com/launch/aibeat',
+    label: 'Listed on The Launch Directory',
+    src: 'https://thelaunchdirectory.com/badge/aibeat.svg?kind=listed&shape=standard&mode=light&size=m&v=2',
+    width: 250,
+    height: 54,
+    tone: 'light',
+    nofollow: true,
+  },
+  {
     href: 'https://sellwithboost.com',
     label: 'Listed on Sell With boost',
     src: 'https://sellwithboost.com/badge/listing-dark.svg',
@@ -181,7 +190,7 @@ export function Footer() {
                   key={`${badge.href}-${index}`}
                   href={badge.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={badge.nofollow ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
                   className={`inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-white/10 px-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/40 ${
                     badge.tone === 'dark' ? 'bg-[#0d0f14]' : 'bg-white'
                   }`}
@@ -196,6 +205,7 @@ export function Footer() {
                     width={badge.width}
                     height={badge.height}
                     loading="lazy"
+                    decoding="async"
                     className="h-6 w-auto max-w-[132px] object-contain"
                   />
                 </a>
