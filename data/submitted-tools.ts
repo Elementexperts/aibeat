@@ -5,6 +5,106 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "mp4tosrt",
+  "name": "MP4toSRT",
+  "websiteUrl": "https://mp4tosrt.com/",
+  "category": "AI Video",
+  "tagline": "Generate SRT subtitles from video in your browser",
+  "description": "MP4toSRT generates timed subtitles for local video or audio and includes browser tools for editing, shifting and converting subtitle files. The provider says media stays on your device; the browser may need to download a speech model before transcribing. Check names and timing before publishing captions.",
+  "pricing": "Free browser tools; no account required.",
+  "pricingType": "free",
+  "pros": [
+    "Local browser processing",
+    "Timed SRT output",
+    "Subtitle editing and conversion"
+  ],
+  "cons": [
+    "The speech model may need an initial download"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "MP",
+  "logoUrl": "/tool-logos/mp4tosrt.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://mp4tosrt.com/",
+  "alternatives": []
+},
+{
+  "slug": "juice-1",
+  "name": "Juice-1 AI Design Generator",
+  "websiteUrl": "https://juiceai.ai/",
+  "category": "Design",
+  "tagline": "Turn a brief into HTML for websites, apps and decks",
+  "description": "Juice-1 generates self-contained HTML from a written brief for landing pages, mobile interfaces, web apps and slide decks. Choose a visual style to guide the result. The platform also offers image models and an MCP integration for compatible coding assistants. Review generated layouts and accessibility before using them in production.",
+  "pricing": "Paid plans include credits shared by HTML generation and visual models.",
+  "pricingType": "paid",
+  "pros": [
+    "HTML output",
+    "Multiple visual styles",
+    "MCP integration"
+  ],
+  "cons": [
+    "Generation draws from plan credits"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "J1",
+  "logoUrl": "/tool-logos/juice-1.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://juiceai.ai/",
+  "alternatives": []
+},
+{
+  "slug": "erpclimb",
+  "name": "ERPClimb",
+  "websiteUrl": "https://erpclimb.com/",
+  "category": "Education",
+  "tagline": "Learn SAP and practice interviews with an AI coach",
+  "description": "ERPClimb combines guided SAP lessons, practice questions and scored mock interviews for consultants and developers working with ECC or S/4HANA. Its Copilot helps interpret issues and suggests next steps. Check any proposed change against your own SAP environment and documentation before applying it.",
+  "pricing": "Free tier with usage limits; paid Pro plan expands access.",
+  "pricingType": "freemium",
+  "pros": [
+    "Guided SAP learning paths",
+    "Scored mock interviews",
+    "SAP troubleshooting Copilot"
+  ],
+  "cons": [
+    "Free Copilot and interview usage is limited"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "EC",
+  "logoUrl": "/tool-logos/erpclimb.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://erpclimb.com/",
+  "alternatives": []
+},
+{
+  "slug": "the-drive-ai",
+  "name": "The Drive AI",
+  "websiteUrl": "https://thedrive.ai/",
+  "category": "Productivity",
+  "tagline": "Sort, rename and find files using plain-language instructions",
+  "description": "The Drive AI organizes documents by content rather than filename alone. Ask it to sort existing files or set rules for incoming files, and search across the resulting workspace. Connected-drive support depends on the plan.",
+  "pricing": "Free plan with task limits; paid plans expand capacity and integrations.",
+  "pricingType": "freemium",
+  "pros": [
+    "Content-based file search",
+    "Plain-language organization rules",
+    "Automatic file naming"
+  ],
+  "cons": [
+    "Some connected drives require higher plans"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "TD",
+  "logoUrl": "/tool-logos/the-drive-ai.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://thedrive.ai/",
+  "alternatives": []
+},
+{
   "slug": "zeroclip",
   "name": "ZeroClip",
   "websiteUrl": "https://zeroclip.app/",
@@ -1873,22 +1973,23 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "homework-helper",
-  "name": "Homework Helper by Math AI",
-  "tagline": "Work through study questions with text, images and PDFs",
-  "description": "Homework Helper by Math AI accepts typed questions or uploaded JPG, PNG, WebP and PDF files and produces step-by-step explanations. Its subject tools cover areas such as mathematics, physics, chemistry and biology. Use it to explore a method, compare an approach or identify a point that needs further study. The pricing page lists three free credits per day and paid plans for more usage. Answers can be incorrect, so verify reasoning and follow your course’s rules for AI assistance.",
+  "name": "Math AI",
+  "tagline": "Work through math problems from text, images or PDFs",
+  "description": "Math AI provides step-by-step explanations for typed equations and problems submitted as photos or PDFs. It covers topics such as algebra and calculus, and its Homework Helper also supports other school subjects. Check the reasoning independently and follow your course’s rules for AI assistance.",
   "category": "Education",
   "logo": "#6366f1",
-  "logoInitials": "HH",
+  "logoInitials": "MA",
   "logoUrl": "/tool-logos/homework-helper.png",
   "rating": null,
-  "pricing": "Free plan with 3 credits/day; paid plans for additional usage",
+  "pricing": "Free plan with limited daily credits; paid plans for additional usage.",
   "pricingType": "freemium",
-  "websiteUrl": "https://math-gpt.ai/ai-homework-helper",
-  "affiliateUrl": "https://math-gpt.ai/ai-homework-helper",
+  "websiteUrl": "https://mathai.io/",
+  "affiliateUrl": "https://mathai.io/",
   "featured": false,
   "pros": [
     "Text, image and PDF question input",
-    "Step-by-step explanations across study subjects"
+    "Step-by-step math explanations",
+    "Homework Helper for other subjects"
   ],
   "cons": [
     "Free daily usage is limited",
