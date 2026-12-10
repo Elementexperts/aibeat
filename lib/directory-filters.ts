@@ -1,4 +1,4 @@
-import { matchesToolSearch } from './tool-search'
+import { searchTools } from './tool-search'
 
 export type DirectoryFilters = { q: string; category: string; pricing: '' | 'free' | 'freemium' | 'paid' }
 export type DirectorySearchParams = Record<string, string | string[] | undefined>
@@ -45,8 +45,9 @@ export function directoryNavigation(currentHref: string, filters: DirectoryFilte
 }
 
 export function filterDirectoryTools<T extends { name: string; slug?: string; tagline: string; description?: string; category: string; pricingType: string }>(tools: readonly T[], filters: DirectoryFilters): T[] {
-  return tools.filter(tool =>
-    matchesToolSearch(tool, filters.q) &&
+  const eligible = tools.filter(tool =>
     (!filters.category || tool.category === filters.category) &&
     (!filters.pricing || tool.pricingType === filters.pricing))
+  // Match the homepage's exact-first search without changing browsing ranks.
+  return filters.q ? searchTools(eligible, filters.q) : eligible
 }
