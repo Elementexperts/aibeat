@@ -969,5 +969,84 @@
     "logoInitials": "BS",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-06T12:53:34.699Z"
+  },
+  {
+    "slug": "remix-the-trend",
+    "name": "Remix the Trend",
+    "tagline": "Turn photos into short AI video clips modeled after viral TikTok, Reels, and Shorts trends.",
+    "description": "Remix the Trend converts uploaded photos into short AI videos based on viral social media trends from TikTok, Instagram Reels, and YouTube Shorts. Users can select a pre-made template, upload one or two images, and generate ready-to-share clips without writing prompts or performing video editing.",
+    "category": "AI Video",
+    "pricing": "Free 5-second watermarked preview with Google sign-in (10 credits); one-time credit packs start at $9.99 for one full video; monthly subscriptions from $19.99.",
+    "pricingType": "freemium",
+    "pros": [
+      "No video editing or prompt writing required to generate trending clips",
+      "Offers a free 5-second sample clip upon Google sign-in",
+      "One-time credit packs available with no subscription requirement"
+    ],
+    "cons": [
+      "Free preview clips include a Remix the Trend watermark",
+      "Subscription credits reset at the end of each billing period and do not roll over"
+    ],
+    "websiteUrl": "https://remixthetrend.com/",
+    "affiliateUrl": "https://remixthetrend.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "RT",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-10T19:10:08.170Z"
+  },
+  {
+    "slug": "tokclip",
+    "name": "TokClip",
+    "tagline": "Turn photos into viral TikTok and Reels videos using ready-made AI templates.",
+    "description": "TokClip transforms uploaded photos into short AI video clips based on trending TikTok and Instagram Reels formats. Users can select from curated dance, meme, and music templates without needing custom prompts or video editing software. A 5-second watermarked 480p sample is available for free, while full 15-second watermark-free clips can be generated through one-time credit packs or monthly subscription plans.",
+    "category": "AI Video",
+    "pricing": "Free 5-second 480p trial sample; one-time video credit packs start from $6.99 (or standard $9.99), and monthly plans start at $14.99/month.",
+    "pricingType": "freemium",
+    "pros": [
+      "Pre-configured templates require no video editing or prompt engineering skills",
+      "Offers one-time credit packs with credits that do not expire, avoiding mandatory subscriptions",
+      "Failed generations automatically refund credits back to the account"
+    ],
+    "cons": [
+      "Free preview is restricted to a single 5-second 480p clip with a watermark",
+      "Subscription plan credits reset monthly and do not roll over"
+    ],
+    "websiteUrl": "https://tokclip.com/",
+    "affiliateUrl": "https://tokclip.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "T",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-10T19:10:08.170Z"
+  },
+  {
+    "slug": "notetak",
+    "name": "Notetak",
+    "tagline": "AI voice notes app for recording, transcription, summaries, and calendar events",
+    "description": "Notetak is an AI voice notes app available on the web and Android. Users can record audio or upload files up to 20 MB to generate transcripts, summaries, key points, and action items in over 20 languages. Its Calendarify feature extracts spoken dates and tasks into calendar events, while Actionify suggests follow-up deliverables.",
+    "category": "Productivity",
+    "pricing": "One-time 10-credit free trial (30 days); paid plans start at $4.99/month for 100 credits.",
+    "pricingType": "paid",
+    "pros": [
+      "Supports over 20 languages including multiple Indian regional languages",
+      "Extracts spoken dates and tasks directly into calendar events",
+      "Accepts common audio formats and WhatsApp voice note uploads"
+    ],
+    "cons": [
+      "Individual recordings are capped at 20 minutes",
+      "Native iOS app is not yet available (requires Safari web app)",
+      "Transcription is not real-time and only processes after recording ends"
+    ],
+    "websiteUrl": "https://notetak.com/",
+    "affiliateUrl": "https://notetak.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "N",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-10T19:10:08.170Z"
   }
 ]
