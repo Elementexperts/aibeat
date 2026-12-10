@@ -5,6 +5,107 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "decorateyourtree",
+  "name": "DecorateYourTree",
+  "websiteUrl": "https://decorateyourtree.app/",
+  "category": "Design",
+  "tagline": "Create a shared virtual wish tree with an optional AI song preview",
+  "description": "DecorateYourTree lets friends hang virtual ornaments and leave notes that stay sealed until the chosen reveal. Share a room link or code, or export a vertical Story card. The editor also advertises an optional AI holiday-song preview. The tree and notes are the main workflow; use care when sharing a room link.",
+  "pricing": "The tree builder is free; the site advertises a free daily song preview.",
+  "pricingType": "free",
+  "pros": [
+    "Shared virtual tree",
+    "Scheduled note reveal",
+    "Optional AI song preview"
+  ],
+  "cons": [
+    "Anyone you share the room link or code with may be able to open it"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "DT",
+  "logoUrl": "/tool-logos/decorateyourtree.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://decorateyourtree.app/",
+  "alternatives": []
+},
+{
+  "slug": "giftablesong",
+  "name": "GiftableSong AI Christmas Song Generator",
+  "websiteUrl": "https://giftablesong.com/ai-christmas-song-generator",
+  "category": "Audio",
+  "tagline": "Turn holiday memories into a personalized song gift",
+  "description": "GiftableSong turns names and memories into editable lyrics and generates two short recordings to compare after sign-in. Choose the version you want before paying for the full song. Some packages include an unlisted gift page, which anyone with the link can open.",
+  "pricing": "Free previews after sign-in; unlocking a full song is a one-time purchase. Check current package inclusions at checkout.",
+  "pricingType": "freemium",
+  "pros": [
+    "Editable lyrics",
+    "Two audio previews",
+    "Optional shareable gift page"
+  ],
+  "cons": [
+    "Full recordings require payment",
+    "MP3 access depends on the package"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "GS",
+  "logoUrl": "/tool-logos/giftablesong.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://giftablesong.com/ai-christmas-song-generator",
+  "alternatives": []
+},
+{
+  "slug": "localena",
+  "name": "Localena",
+  "websiteUrl": "https://localena.com/",
+  "category": "Marketing",
+  "tagline": "Request reviews and draft AI replies for local businesses",
+  "description": "Localena helps businesses request customer reviews, draft responses in their brand voice, and manage their Google Business Profile. It also tracks local Maps rankings. Email is part of the entry plan; SMS and WhatsApp are available on higher plans.",
+  "pricing": "Plans advertised from $49/month with a free first month.",
+  "pricingType": "paid",
+  "pros": [
+    "AI-assisted review replies",
+    "Google Business Profile management",
+    "Local Maps rank tracking"
+  ],
+  "cons": [
+    "Messaging channels vary by plan"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/localena.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://localena.com/",
+  "alternatives": []
+},
+{
+  "slug": "trustmyip-gptbot-verifier",
+  "name": "TrustMyIP GPTBot Verifier",
+  "websiteUrl": "https://trustmyip.com/gptbot-verifier",
+  "category": "SEO",
+  "tagline": "Check an IP against OpenAI’s published crawler ranges",
+  "description": "TrustMyIP compares a supplied IPv4 or IPv6 address with published OpenAI crawler ranges and reports the crawler group it matches. It helps interpret access logs and distinguish training, search, and user-triggered traffic. An IP match does not show whether a specific page is reachable, indexed, or permitted by robots.txt.",
+  "pricing": "Free public lookup.",
+  "pricingType": "free",
+  "pros": [
+    "Public IP-range matching",
+    "IPv4 and IPv6 input",
+    "Distinguishes crawler groups"
+  ],
+  "cons": [
+    "Does not test access to a page or confirm indexing"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "TI",
+  "logoUrl": "/tool-logos/trustmyip-gptbot-verifier.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://trustmyip.com/gptbot-verifier",
+  "alternatives": []
+},
+{
   "slug": "mp4tosrt",
   "name": "MP4toSRT",
   "websiteUrl": "https://mp4tosrt.com/",

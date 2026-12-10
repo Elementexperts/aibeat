@@ -5,7 +5,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 197)
+  assert.equal(SUBMITTED_TOOLS.length, 201)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -82,4 +82,15 @@ test('December 9 review adds four standard tools and updates Math AI without a d
   }
   assert.deepEqual(TOOLS.filter(t => ['mathai.io', 'math-gpt.ai'].includes(new URL(t.websiteUrl).hostname)).map(t => t.slug), ['homework-helper'])
   assert.equal(TOOLS.find(t => t.slug === 'homework-helper')?.websiteUrl, 'https://mathai.io/')
+})
+
+test('December 10 submissions are standard listings with official icon paths', () => {
+  for (const slug of ['decorateyourtree', 'giftablesong', 'localena', 'trustmyip-gptbot-verifier']) {
+    const tool = TOOLS.find(t => t.slug === slug)
+    assert.ok(tool)
+    assert.equal(tool.featured, false)
+    assert.equal(tool.rating, null)
+    assert.equal(tool.logoUrl, '/tool-logos/' + slug + '.png')
+  }
+  assert.match(TOOLS.find(t => t.slug === 'trustmyip-gptbot-verifier')?.description || '', /does not show whether a specific page is reachable/)
 })
