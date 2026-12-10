@@ -5,6 +5,32 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "ai-x-tool",
+  "name": "AI X Tool",
+  "websiteUrl": "https://aixtool.xyz/",
+  "listingType": "website",
+  "category": "AI News & Resources",
+  "tagline": "Browse a Chinese-first catalog of AI tools, models and providers",
+  "description": "AI X Tool is a Chinese-first resource directory for finding AI products, model providers, API platforms and learning material. Listings organize tools by use case and show details such as pricing and regional availability where available. The site helps visitors compare resources; it does not run the tools it lists. Verify the details with the original provider before choosing.",
+  "pricing": "Free to browse; listed tools have their own pricing.",
+  "pricingType": "free",
+  "pros": [
+    "Chinese-first resource discovery",
+    "Model and API platform indexes",
+    "Learning paths and collections"
+  ],
+  "cons": [
+    "Pricing and availability may change at the original provider"
+  ],
+  "logo": "#2563eb",
+  "logoInitials": "AX",
+  "logoUrl": "/tool-logos/ai-x-tool.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aixtool.xyz/",
+  "alternatives": []
+},
+{
   "slug": "decorateyourtree",
   "name": "DecorateYourTree",
   "websiteUrl": "https://decorateyourtree.app/",
