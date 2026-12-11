@@ -10,6 +10,8 @@ import { BUSINESS_PRIVATE_PREFIXES, BUSINESS_AUTHENTICATED_PATHS } from '../lib/
 import { generateMetadata as directoryMetadata } from '../app/directory/page'
 import { readableLogoColors } from '../lib/logo-contrast'
 import { TOOLS } from '../lib/data'
+import { catalogSitemapEntries } from '../lib/catalog-sitemap'
+import { canonicalUrl } from '../lib/site-seo'
 
 function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)])
@@ -167,5 +169,21 @@ test('editorial text colors have readable contrast on each surface in both theme
     for (const accent of ['red', 'green', 'blue']) {
       assert.ok(contrastRatio(lookup(accent), lookup(accent + '-tint')) >= 4.5)
     }
+  }
+})
+
+test('catalog sitemap entries list every public tool once, including both BPM products', () => {
+  const urls = catalogSitemapEntries(TOOLS).map(({ url }) => url)
+  const toolPrefix = canonicalUrl('/tools') + '/'
+  assert.equal(new Set(urls).size, urls.length)
+  assert.deepEqual(urls.filter(url => url.startsWith(toolPrefix)).sort(),
+    TOOLS.map(tool => canonicalUrl(`/tools/${tool.slug}`)).sort())
+
+  for (const [slug, url] of [
+    ['bpm-finder', 'https://bpmfinder.io/'],
+    ['bpm-finder-online', 'https://bpmfinderonline.com/'],
+  ]) {
+    assert.equal(TOOLS.find(tool => tool.slug === slug)?.websiteUrl, url)
+    assert.ok(urls.includes(canonicalUrl(`/tools/${slug}`)))
   }
 })

@@ -5,8 +5,9 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
-  "slug": "bpm-finder",
-  "name": "BPM Finder",
+  "slug": "bpm-finder-online",
+  "name": "BPM Finder Online",
+  "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "tagline": "Estimate tempo and musical key from audio in your browser",
   "description": "BPM Finder analyzes local audio for tempo, key estimates and beat grids, including half-time and double-time readings. Its website describes on-device processing without file uploads or signup for the free tool. Results are estimates: check confidence and listen before using them in a mix. Optional Plus features are advertised separately.",
   "category": "AI Audio",
@@ -32,6 +33,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "gmb-briefcase-ai-website-builder",
+  "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "name": "GMB Briefcase AI Website Builder",
   "tagline": "Build no-code local-business websites alongside GBP marketing",
   "description": "GMB Briefcase includes a no-code website builder within its local SEO and Google Business Profile platform. Its public feature directory describes SEO-ready websites for local businesses. The wider service includes profile management and marketing workflows. Confirm builder-specific hosting, publishing and AI-generation allowances with the vendor before choosing a plan.",
@@ -58,6 +60,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "doremi",
+  "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "name": "Doremi",
   "tagline": "Turn prompts or lyrics into editable song drafts",
   "description": "Doremi generates song drafts from text prompts or lyrics and offers tools for extending, remixing and editing music. Its free plan includes 10 monthly credits for approximately four songs. Paid plans add larger allowances and commercial-use licensing. Review generated audio and the applicable licence terms before publishing or using a track commercially.",
@@ -86,6 +89,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "mashup-maker",
+  "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "name": "Mashup Maker",
   "tagline": "Blend two songs with vocal separation and tempo matching",
   "description": "Mashup Maker combines two audio files using vocal separation, tempo analysis and key matching. Its free browser workflow advertises on-device processing and limited preview MP3 downloads without an account. Paid plans advertise longer exports and cloud processing. Some advanced export features are described differently across its homepage and pricing page, so confirm availability before purchase. The tool does not provide rights to the source recordings.",

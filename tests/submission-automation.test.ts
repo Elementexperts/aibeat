@@ -24,7 +24,7 @@ test('manual listing wins without duplicate slug or URL in website catalog', () 
 test('generated catalog is validated and integrated exactly once', () => {
   for (const entry of JSON.parse(readFileSync('data/automated-tools.json', 'utf8'))) {
     const t = validateTool(entry)
-    assert.equal(TOOLS.filter(x => productIdentity(x.websiteUrl) === productIdentity(t.websiteUrl)).length, 1)
+    assert.equal(TOOLS.filter(x => productIdentity(x.websiteUrl) === productIdentity(t.websiteUrl)).length, 1, `Generated listing must appear once: ${t.slug} (${t.websiteUrl})`)
   }
   assert.throws(() => validateTool({ ...tool, rating: 5 }))
   assert.throws(() => validateTool({ ...tool, featured: true }))
