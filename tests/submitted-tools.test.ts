@@ -5,7 +5,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 208)
+  assert.equal(SUBMITTED_TOOLS.length, 212)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -93,4 +93,29 @@ test('December 10 submissions are standard listings with official icon paths', (
     assert.equal(tool.logoUrl, '/tool-logos/' + slug + '.png')
   }
   assert.match(TOOLS.find(t => t.slug === 'trustmyip-gptbot-verifier')?.description || '', /does not show whether a specific page is reachable/)
+})
+
+
+test('December submissions remain standard, private-contact-free and pricing-qualified', () => {
+  const expected = [
+    ['gmb-briefcase-ai-website-builder', 'https://gmbbriefcase.com/', 'paid'],
+    ['doremi', 'https://www.doremi.ai/', 'freemium'],
+    ['bpm-finder', 'https://bpmfinderonline.com/', 'freemium'],
+    ['mashup-maker', 'https://mashup-maker.com/', 'freemium'],
+  ] as const
+  for (const [slug, url, pricingType] of expected) {
+    const matches = SUBMITTED_TOOLS.filter(tool => tool.slug === slug)
+    assert.equal(matches.length, 1)
+    const tool = matches[0]
+    assert.equal(tool.websiteUrl, url)
+    assert.equal(tool.affiliateUrl, url)
+    assert.equal(tool.pricingType, pricingType)
+    assert.equal(tool.featured, false)
+    assert.equal(tool.rating, null)
+    assert.equal('email' in tool, false)
+    assert.equal(JSON.stringify(tool).includes('@'), false)
+  }
+  assert.match(TOOLS.find(t => t.slug === 'gmb-briefcase-ai-website-builder')!.pricing, /not confirmed/)
+  assert.match(TOOLS.find(t => t.slug === 'doremi')!.pricing, /annual billing/)
+  assert.match(TOOLS.find(t => t.slug === 'mashup-maker')!.pricing, /60-second/)
 })
