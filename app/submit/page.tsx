@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, CheckCircle2, FileCheck2, ShieldCheck } from 'lucide-react'
 import { SubmitToolForm } from '@/components/founders/SubmitToolForm'
 import { SubmissionPricingCards } from '@/components/founders/SubmissionPricingCards'
+import { SubmissionTutorial } from '@/components/founders/SubmissionTutorial'
 
 export const metadata: Metadata = {
   title: 'Submit an AI Tool',
@@ -42,6 +43,7 @@ export default function SubmitPage() {
             <p className="mt-6 text-lg leading-8 text-slate-400">
               Start with free editorial consideration, or choose a paid placement package when you want a clearer review path and labeled promotional visibility.
             </p>
+            <SubmissionTutorial />
             <div className="mt-8 grid gap-3">
               {REQUIRED_CONTEXT.map((item) => (
                 <div key={item} className="flex gap-3 text-sm leading-6 text-slate-300">
