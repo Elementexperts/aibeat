@@ -972,6 +972,7 @@
   },
   {
     "slug": "remix-the-trend",
+    "logoUrl": "/tool-logos/remix-the-trend.png",
     "name": "Remix the Trend",
     "tagline": "Turn photos into short AI video clips modeled after viral TikTok, Reels, and Shorts trends.",
     "description": "Remix the Trend converts uploaded photos into short AI videos based on viral social media trends from TikTok, Instagram Reels, and YouTube Shorts. Users can select a pre-made template, upload one or two images, and generate ready-to-share clips without writing prompts or performing video editing.",
@@ -998,6 +999,7 @@
   },
   {
     "slug": "tokclip",
+    "logoUrl": "/tool-logos/tokclip.png",
     "name": "TokClip",
     "tagline": "Turn photos into viral TikTok and Reels videos using ready-made AI templates.",
     "description": "TokClip transforms uploaded photos into short AI video clips based on trending TikTok and Instagram Reels formats. Users can select from curated dance, meme, and music templates without needing custom prompts or video editing software. A 5-second watermarked 480p sample is available for free, while full 15-second watermark-free clips can be generated through one-time credit packs or monthly subscription plans.",
@@ -1024,6 +1026,7 @@
   },
   {
     "slug": "notetak",
+    "logoUrl": "/tool-logos/notetak.png",
     "name": "Notetak",
     "tagline": "AI voice notes app for recording, transcription, summaries, and calendar events",
     "description": "Notetak is an AI voice notes app available on the web and Android. Users can record audio or upload files up to 20 MB to generate transcripts, summaries, key points, and action items in over 20 languages. Its Calendarify feature extracts spoken dates and tasks into calendar events, while Actionify suggests follow-up deliverables.",

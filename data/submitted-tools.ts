@@ -5,6 +5,173 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "staticbox",
+  "name": "StaticBox",
+  "websiteUrl": "https://staticbox.co/claude-code",
+  "category": "Developer Tools",
+  "tagline": "Give coding agents a persistent cloud Chrome browser for website checks",
+  "description": "StaticBox provides a dedicated Chrome browser that coding agents can access through MCP, Playwright or an HTTP API. Tabs and sign-ins persist between runs for website checks, staging smoke tests and screenshots. A live browser can be shared for human review or handoff. Browser access should be restricted appropriately because retained sessions may contain signed-in accounts. The service offers a seven-day trial followed by a paid monthly plan.",
+  "pricing": "Seven-day trial, then $5 per month for the advertised browser plan; check current limits before use",
+  "pricingType": "paid",
+  "pros": [
+    "Persistent tabs and browser sessions",
+    "MCP, Playwright and HTTP API access",
+    "Live browser handoff and screenshots"
+  ],
+  "cons": [
+    "Cloud browser access needs careful credential handling",
+    "Continued use requires a paid plan"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "St",
+  "logoUrl": "/tool-logos/staticbox.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://staticbox.co/claude-code",
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-11T06:54:03.000Z"
+},
+{
+  "slug": "clone-the-video",
+  "name": "Clone the Video",
+  "websiteUrl": "https://clonethevideo.com/",
+  "category": "AI Video",
+  "tagline": "Create photo-based AI trend videos from ready-made templates",
+  "description": "Clone the Video generates short clips from uploaded photos and selectable trend templates. Users choose a scene and supply the required images without an editing timeline or custom prompt. Selected templates offer a limited watermarked preview after Google sign-in; full videos use paid credits or purchases. Output duration and quality depend on the template. Photos must be used with permission, and the reviewed site prohibits minors in submitted images.",
+  "pricing": "Limited free watermarked preview on eligible templates after sign-in; paid full videos and credit packs, with current prices shown per template",
+  "pricingType": "freemium",
+  "pros": [
+    "Template-driven photo-to-video workflow",
+    "Limited preview before purchasing",
+    "No editing timeline required"
+  ],
+  "cons": [
+    "Preview availability varies by template",
+    "Full outputs are paid",
+    "Generated faces and movement require review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Cl",
+  "logoUrl": "/tool-logos/clone-the-video.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://clonethevideo.com/",
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-11T06:54:03.000Z"
+},
+{
+  "slug": "hol-guard",
+  "name": "HOL Guard",
+  "websiteUrl": "https://hol.org/guard",
+  "category": "Developer Tools",
+  "tagline": "Review risky AI-agent actions with local policy checks and approval controls",
+  "description": "HOL Guard is a local runtime security layer for supported coding agents and MCP workflows. Its open-source Guard Local component evaluates actions against policies, can pause risky operations for human approval, and records decision receipts. Coverage varies by agent and event type, so users should review the compatibility matrix rather than assume every operation is intercepted. Optional Guard Cloud services add synchronization and team workflows. It complements existing permissions and isolation controls rather than guaranteeing protection against every threat.",
+  "pricing": "Free open-source Guard Local runtime; optional paid cloud and team services",
+  "pricingType": "freemium",
+  "pros": [
+    "Local policy evaluation and approval prompts",
+    "Open-source core runtime",
+    "Reviewable decision receipts"
+  ],
+  "cons": [
+    "Enforcement varies by integration and event type",
+    "Installation and policy configuration required",
+    "Security effectiveness has not been independently audited by AIBeat"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "HO",
+  "logoUrl": "/tool-logos/hol-guard.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://hol.org/guard",
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-11T06:54:03.000Z"
+},
+{
+  "slug": "ai-clothes-changer-free",
+  "name": "AI Clothes Changer Free",
+  "websiteUrl": "https://aiclotheschangerfree.com/",
+  "category": "Image",
+  "tagline": "Preview outfit changes from wardrobe presets, clothing references or text",
+  "description": "AI Clothes Changer Free provides a virtual outfit studio using a person photo and a wardrobe choice, uploaded clothing reference or text description. Browsing and local previews are free, while generating an edited image requires Google sign-in and credits. The site states that generation sends reference images to an external processing provider. Face, pose and clothing details may vary in generated results, so previews should not be treated as guaranteed fit or product accuracy.",
+  "pricing": "Free browsing and local previews; live image generation uses credits, with monthly plans and a one-time credit pack available",
+  "pricingType": "freemium",
+  "pros": [
+    "Presets, clothing references and text styling",
+    "Local photo preview before generation",
+    "Multiple credit purchase options"
+  ],
+  "cons": [
+    "Free browsing is not unlimited free generation",
+    "Sign-in required for generation",
+    "Generated garment details can differ from references"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AI",
+  "logoUrl": "/tool-logos/ai-clothes-changer-free.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://aiclotheschangerfree.com/",
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-11T06:54:03.000Z"
+},
+{
+  "slug": "slidereply",
+  "name": "SlideReply",
+  "websiteUrl": "https://slidereply.com/",
+  "category": "Marketing",
+  "tagline": "Manage Instagram comment-to-DM flows with AI reply assistance and insights",
+  "description": "SlideReply combines keyword-triggered Instagram messaging with an organized inbox, AI-assisted reply writing, comment sentiment and intent insights, and in-chat translation. The provider describes an integration through Meta APIs for professional Instagram accounts. Account eligibility, platform rules and messaging limits still apply; API use does not guarantee freedom from account restrictions. Users should review generated replies and manage consent appropriately when collecting contact details.",
+  "pricing": "Free plan advertised for one account with a monthly DM allowance; paid flat-rate plans add capabilities and limits",
+  "pricingType": "freemium",
+  "pros": [
+    "Post-specific keyword messaging workflows",
+    "AI reply writing and comment insights",
+    "Inbox organization and translation"
+  ],
+  "cons": [
+    "Instagram account eligibility and API limits apply",
+    "Advanced features depend on the selected plan",
+    "AI-generated replies need review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Sl",
+  "logoUrl": "/tool-logos/slidereply.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://slidereply.com/",
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-11T06:54:03.000Z"
+},
+{
+  "slug": "freeaigenerator-ai",
+  "name": "FreeAIGenerator.ai",
+  "websiteUrl": "https://freeaigenerator.ai/",
+  "category": "Image",
+  "tagline": "Generate or edit images and trim MP4 clips locally in the browser",
+  "description": "FreeAIGenerator.ai offers text-to-image and image-editing workflows with a limited no-account allowance, plus an MP4 trimmer that processes clips locally. The reviewed site advertises one free image per browser every 30 days and 30 trial credits valid for seven days after email verification. Additional models use credits. AI video generation is currently marked unavailable; recorded video examples and local trimming should not be mistaken for an active AI video-generation feature.",
+  "pricing": "One free image per browser every 30 days; eligible verified accounts receive 30 trial credits for seven days without automatic renewal; paid plans available",
+  "pricingType": "freemium",
+  "pros": [
+    "Limited image generation without an account",
+    "Image-to-image editing",
+    "Local MP4 trimming"
+  ],
+  "cons": [
+    "Free allowance and trial credits are limited",
+    "AI video generation is currently unavailable",
+    "Model access and credit costs vary"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Fr",
+  "logoUrl": "/tool-logos/freeaigenerator-ai.png",
+  "rating": null,
+  "featured": false,
+  "affiliateUrl": "https://freeaigenerator.ai/",
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-11T06:54:03.000Z"
+},
+{
   "slug": "ai-x-tool",
   "name": "AI X Tool",
   "websiteUrl": "https://aixtool.xyz/",
