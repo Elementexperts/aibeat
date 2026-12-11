@@ -4,15 +4,14 @@ import { NewsImage } from '@/components/ui/NewsImage'
 import type { Metadata } from 'next'
 import { HOME_LANGUAGE_ALTERNATES } from '@/lib/home-locales'
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Compass, Megaphone, Newspaper, Rocket, ShieldCheck, Sparkles, Zap } from 'lucide-react'
-import { TOOLS, getFeaturedTools, getPopularTools, type Tool } from '@/lib/data'
+import { TOOLS, type Tool } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
 import { NewsletterBox } from '@/components/ui/NewsletterBox'
-import { PremiumToolCard } from '@/components/ui/PremiumToolCard'
 import { MarketingHomepageTeaser } from '@/components/marketing/MarketingHomepageTeaser'
 import { BusinessHomepageTeaser } from '@/components/business/BusinessHomepageTeaser'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { LatestTools } from '@/components/ui/LatestTools'
-import { latestToolBoards } from '@/lib/latest-tools'
+import { latestPublishedTools } from '@/lib/latest-tools'
 import TOOL_PUBLICATION_DATES from '@/data/tool-publication-dates.json'
 
 export const revalidate = 3600
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/', languages: HOME_LANGUAGE_ALTERNATES },
 }
 
-const DISCOVERY_ITEMS = ['New today', 'Trending', 'Editor picks', 'Open source', 'Free tools', 'Product Hunt launches', 'Founder launches', 'AIBeat Daily']
+const DISCOVERY_ITEMS = ['New today', 'Editor picks', 'Open source', 'Free tools', 'Product Hunt launches', 'Founder launches', 'AIBeat Daily']
 
 const ORBIT_LINKS = [
   { label: 'Business', href: '/business', description: 'Work smarter', icon: BriefcaseBusiness, accent: 'text-violet-300', position: 'left-[8%] top-[8%]' },
@@ -79,16 +78,10 @@ function withHomepageLogo(tool: Tool): Tool {
 
 export default async function HomePage() {
   const articles = await getArticles()
-  const popularTools = getPopularTools(5).map(withHomepageLogo)
-  const latestBoards = latestToolBoards(TOOLS, TOOL_PUBLICATION_DATES, Date.now())
-  const forBrowser = ({ count, items }: typeof latestBoards.day) => ({
-    count,
-    items: items.map(({ tool, date }) => {
-      const { slug, name, tagline, category, logo, logoInitials, logoUrl } = withHomepageLogo(tool)
-      return { date, tool: { slug, name, tagline, category, logo, logoInitials, logoUrl } }
-    }),
-  })
-  const latestLaunches = getFeaturedTools().slice(0, 4)
+  const latestTools = latestPublishedTools(TOOLS, TOOL_PUBLICATION_DATES, Date.now()).map(({ tool, date }) => ({
+    tool: withHomepageLogo(tool),
+    date,
+  }))
   const categories = categorySummary()
   const heroArticle = articles[0]
   const secondaryArticles = articles.slice(1, 4)
@@ -203,26 +196,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="site-shell py-20">
-        <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Popular Now</p>
-            <h2 className="mt-3 display-section text-balance text-white">AI products people are exploring now</h2>
-            <p className="mt-4 max-w-2xl text-slate-400">A ranked snapshot of practical AI tools and platforms with strong category fit, broad usefulness, and AIBeat editorial signal.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/launches" className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:border-cyan-300/40">View All Launches</Link>
-            <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-black">How AIBeat Score works</Link>
-          </div>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-4">
-          {popularTools.slice(0, 5).map((tool, index) => (
-            <PremiumToolCard key={tool.slug} tool={tool} variant={index === 0 ? 'featured' : 'standard'} />
-          ))}
-        </div>
-      </section>
-
       {heroArticle && (
         <section className="border-y border-white/10 bg-white/[0.025] py-20">
           <div className="site-shell">
@@ -259,12 +232,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <LatestTools boards={{
-        day: forBrowser(latestBoards.day),
-        week: forBrowser(latestBoards.week),
-        month: forBrowser(latestBoards.month),
-        all: forBrowser(latestBoards.all),
-      }} />
+      <LatestTools items={latestTools} />
 
       <section id="submit-and-spotlight" aria-labelledby="submit-and-spotlight-heading" className="site-shell py-16">
         <div className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.025] p-6 md:p-10">
@@ -339,26 +307,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      {latestLaunches.length > 0 && (
-        <section className="border-y border-white/10 bg-white/[0.025] py-20">
-          <div className="site-shell">
-            <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Latest Launches</p>
-                <h2 className="mt-3 display-section text-white">Emerging AI products to watch</h2>
-                <p className="mt-4 max-w-2xl text-slate-400">A curated launch surface for new products, founder stories, and practical AI workflows.</p>
-              </div>
-              <Link href="/launches" className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:border-cyan-300/40">Discover Launches</Link>
-            </div>
-            <div className="grid gap-4 md:grid-cols-4">
-              {latestLaunches.map((tool) => (
-                <PremiumToolCard key={tool.slug} tool={tool} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="site-shell grid gap-6 py-20 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="premium-card p-6 md:p-8">
