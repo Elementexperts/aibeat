@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, CirclePlay } from 'lucide-react'
+import { CirclePlay, Download } from 'lucide-react'
 
-const video = 'https://drive.google.com/file/d/1AahwC_uSrZ1eVV5wYty5spW4FMJ2cY1_'
+const video = '/videos/tool-submission-tutorial.mp4'
 
 export function SubmissionTutorial() {
   const [isOpen, setIsOpen] = useState(false)
@@ -32,16 +32,18 @@ export function SubmissionTutorial() {
       <div id="submission-tutorial-player" hidden={!isOpen}>
         {isOpen && (
           <>
-            <iframe
-              src={video + '/preview'}
-              title="AIBeat tool submission video tutorial"
-              allow="fullscreen"
-              allowFullScreen
-              referrerPolicy="no-referrer"
-              className="mt-4 block aspect-video w-full rounded-lg border-0 bg-black"
+            <video
+              src={video}
+              controls
+              playsInline
+              preload="metadata"
+              width={1600}
+              height={900}
+              aria-label="AIBeat tool submission video tutorial"
+              className="mt-4 block h-auto aspect-video w-full rounded-lg bg-black"
             />
-            <a href={video + '/view'} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--aibeat-link-accent)] hover:underline">
-              Open in Google Drive <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            <a href={video} download className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--aibeat-link-accent)] hover:underline">
+              Download video <Download aria-hidden="true" className="h-4 w-4" />
             </a>
           </>
         )}
