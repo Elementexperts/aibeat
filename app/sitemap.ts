@@ -3,6 +3,7 @@ import { TOOLS, COMPARISONS } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
 import { modifiedDate, validDate } from '@/lib/article-seo'
 import { canonicalUrl } from '@/lib/site-seo'
+import { catalogSitemapEntries } from '@/lib/catalog-sitemap'
 import { TRANSCRIPTION_GUIDE_PATH } from '@/lib/transcription-guide'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -13,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = paths.map(path => ({ url: canonicalUrl(path) }))
   for (const article of getArticles()) pages.push({ url: canonicalUrl(`/news/${article.slug}`), lastModified: modifiedDate(article) })
   pages.push({ url: canonicalUrl('/news/best-ai-writing-tools-2026'), lastModified: '2026-05-28' })
-  for (const tool of TOOLS) pages.push({ url: canonicalUrl(`/tools/${tool.slug}`) })
+  pages.push(...catalogSitemapEntries(TOOLS))
   for (const comparison of COMPARISONS) pages.push({ url: canonicalUrl(`/compare/${comparison.slug}`), lastModified: validDate(comparison.publishedAt) })
   return Array.from(new Map(pages.map(page => [page.url, page])).values())
 }

@@ -100,7 +100,7 @@ test('December submissions remain standard, private-contact-free and pricing-qua
   const expected = [
     ['gmb-briefcase-ai-website-builder', 'https://gmbbriefcase.com/', 'paid'],
     ['doremi', 'https://www.doremi.ai/', 'freemium'],
-    ['bpm-finder', 'https://bpmfinderonline.com/', 'freemium'],
+    ['bpm-finder-online', 'https://bpmfinderonline.com/', 'freemium'],
     ['mashup-maker', 'https://mashup-maker.com/', 'freemium'],
   ] as const
   for (const [slug, url, pricingType] of expected) {
@@ -109,6 +109,7 @@ test('December submissions remain standard, private-contact-free and pricing-qua
     const tool = matches[0]
     assert.equal(tool.websiteUrl, url)
     assert.equal(tool.affiliateUrl, url)
+    assert.equal(tool.directoryPublishedAt, '2026-12-11T13:07:04.822Z')
     assert.equal(tool.pricingType, pricingType)
     assert.equal(tool.featured, false)
     assert.equal(tool.rating, null)
