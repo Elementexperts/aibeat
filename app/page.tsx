@@ -7,7 +7,6 @@ import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Compass, Megaphone, Newspa
 import { TOOLS, type Tool } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
 import { NewsletterBox } from '@/components/ui/NewsletterBox'
-import { MarketingHomepageTeaser } from '@/components/marketing/MarketingHomepageTeaser'
 import { BusinessHomepageTeaser } from '@/components/business/BusinessHomepageTeaser'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { LatestTools } from '@/components/ui/LatestTools'
@@ -29,7 +28,7 @@ const ORBIT_LINKS = [
   { label: 'News', href: '/news', description: 'Stay ahead', icon: Newspaper, accent: 'text-sky-300', position: 'right-0 top-[25%]' },
   { label: 'Launches', href: '/launches', description: 'Find what’s next', icon: Rocket, accent: 'text-amber-300', position: 'left-0 top-[43%]' },
   { label: 'Tools', href: '/directory', description: 'Discover your edge', icon: Compass, accent: 'text-cyan-300', position: 'right-0 top-[62%]' },
-  { label: 'Marketing', href: '/marketing', description: 'Grow your reach', icon: Megaphone, accent: 'text-rose-300', position: 'left-[8%] top-[81%]' },
+  { label: 'Spotlight', href: '/spotlight', description: 'Promote your tool', icon: Megaphone, accent: 'text-rose-300', position: 'left-[8%] top-[81%]' },
 ]
 
 const WHY_AIBEAT = [
@@ -328,7 +327,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <MarketingHomepageTeaser />
       <BusinessHomepageTeaser />
     </div>
   )

@@ -10,7 +10,7 @@ import { TRANSCRIPTION_GUIDE_PATH } from '@/lib/transcription-guide'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = ['', '/news', '/tools', '/compare', '/directory', '/categories', TRANSCRIPTION_GUIDE_PATH, '/ai-score',
     '/launches', '/for-founders', '/launch', '/spotlight', '/free-tools', '/free-tools/roi-calculator',
-    '/marketing', '/business', '/business/demo', '/business/pricing', '/business/ai-spend-calculator',
+    '/business', '/business/demo', '/business/pricing', '/business/ai-spend-calculator',
     '/newsletter', '/submit', '/advertise', '/partners', '/claim', '/affiliate-disclosure', '/about', '/privacy']
   const pages: MetadataRoute.Sitemap = paths.map(path => ({ url: canonicalUrl(path) }))
   for (const { path } of HOME_LANGUAGES) {
