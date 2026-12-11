@@ -1051,5 +1051,57 @@
     "logoInitials": "N",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-10T19:10:08.170Z"
+  },
+  {
+    "slug": "key-finder",
+    "name": "Key Finder",
+    "tagline": "In-browser song key, BPM, and Camelot code detector",
+    "description": "Key Finder analyzes audio tracks locally in the browser to identify musical key, Camelot codes, relative keys, tempo in BPM, and harmonic compatibility without uploading files. It includes a confidence rating, runner-up candidate keys for uncertain tracks, and chord- or melody-based key matching, with paid plans offering batch queues and multi-pass verification.",
+    "category": "AI Audio",
+    "pricing": "Free for single-track analysis. Pro starts at $1 for the first month, then $5.99/month ($59.90/year). Studio is $12.99/month ($129/year), and a 30-day Studio Pass is available for $19.",
+    "pricingType": "freemium",
+    "pros": [
+      "Processes audio files entirely client-side without uploading files to a server",
+      "Provides Camelot codes, confidence scores, and compatible mixing keys without requiring an account",
+      "Offers alternative key detection tools using chord progressions or melody notes"
+    ],
+    "cons": [
+      "Free usage is limited to single-file analysis without batch queueing",
+      "Exporting results to CSV or JSON requires a paid subscription"
+    ],
+    "websiteUrl": "https://key-finder.net/",
+    "affiliateUrl": "https://key-finder.net/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "KF",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-11T20:19:34.854Z"
+  },
+  {
+    "slug": "video-meme-maker",
+    "name": "Video Meme Maker",
+    "tagline": "Turn selfies into trending solo and duo video memes with audio",
+    "description": "Video Meme Maker transforms portrait photos into vertical short-form dance and reaction meme videos for TikTok, Instagram Reels, and YouTube Shorts. Powered by Kling reference-guided motion transfer, the tool matches choreography, framing, and rhythm from curated solo and duo templates while rendering the user's likeness directly into the clip. Renders export as watermark-free 720p vertical MP4 files with baked-in trend audio.",
+    "category": "AI Video",
+    "pricing": "One-time credit packs starting at $4.99 for 1 video (10 credits), $7.99 for Starter, $24.99 for 4 videos, and $49.99 for 9 videos; no recurring subscriptions.",
+    "pricingType": "paid",
+    "pros": [
+      "Exports 9:16 vertical HD MP4 files with original trend audio and zero watermarks",
+      "Supports both solo (1-photo) and duo (2-photo) choreography templates",
+      "Failed generations are refunded automatically to the credit balance"
+    ],
+    "cons": [
+      "No free generation credits; browsing and audio previews are free but rendering requires paid credits",
+      "Limited to pre-screened catalog templates rather than custom video uploads"
+    ],
+    "websiteUrl": "https://videomememaker.com/",
+    "affiliateUrl": "https://videomememaker.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "VM",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-11T20:19:34.854Z"
   }
 ]
