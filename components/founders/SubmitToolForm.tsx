@@ -8,8 +8,9 @@ import { AIBEAT_CANONICAL_URL, formatPlanPrice, getSubmissionPlan, getSubmission
 import type { VerificationMethod, VerificationResult } from '@/lib/aibeat-link-verification'
 import { FOUNDER_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { getSpotlightCheckoutUrl } from '@/lib/spotlight-checkout-client'
+import { applyWebsiteDraft, SUBMISSION_CATEGORIES, type WebsiteDraftResult } from '@/lib/submission-website-draft'
 
-const CATEGORIES = ['AI Agents', 'Developer Tools', 'Marketing', 'Sales', 'Education', 'Research', 'Design', 'Video', 'Image', 'Audio', 'Productivity', 'Customer Support', 'Enterprise', 'Open Source', 'Other']
+const CATEGORIES = [...SUBMISSION_CATEGORIES]
 const PRICING_MODELS = ['Free', 'Freemium', 'Paid', 'Free trial', 'Open source', 'Custom pricing']
 const PRODUCT_STATUSES = ['Pre-launch', 'Recently launched', 'Live product', 'Major update', 'Private beta']
 const CHANNELS = ['Email', 'LinkedIn', 'X/Twitter', 'Product Hunt', 'Other']
@@ -79,7 +80,7 @@ function textSnippet() {
   return `<a href="${AIBEAT_CANONICAL_URL}" target="_blank" rel="noopener noreferrer">Listed on AIBeat</a>`
 }
 
-export function SubmitToolForm() {
+export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }: { previewOnly?: boolean; autofillEnabled?: boolean }) {
   const searchParams = useSearchParams()
   const selectedPlan = getSubmissionPlan(searchParams.get('plan'))
   const [step, setStep] = useState(0)
@@ -94,6 +95,10 @@ export function SubmitToolForm() {
   const [verification, setVerification] = useState<VerificationResult>({ ok: false, status: 'pending' })
   const [submitWithoutVerification, setSubmitWithoutVerification] = useState(false)
   const [started, setStarted] = useState(false)
+  const [filling, setFilling] = useState(false)
+  const [fillMessage, setFillMessage] = useState('')
+  const [existingListing, setExistingListing] = useState<WebsiteDraftResult['existing']>()
+  const websiteRef = useRef('')
 
   const freeRequiresVerification = selectedPlan.verificationRequired === true
 
@@ -110,7 +115,12 @@ export function SubmitToolForm() {
   }
 
   function set(field: keyof typeof EMPTY_FORM, value: string) {
-    if (!started) {
+    if (field === 'url') {
+      websiteRef.current = value
+      setFillMessage('')
+      setExistingListing(undefined)
+    }
+    if (!started && !previewOnly) {
       window.gtag?.('event', FOUNDER_ANALYTICS_EVENTS.founderFormStart, { event_category: 'founder_services', plan_id: selectedPlan.id })
       setStarted(true)
     }
@@ -119,6 +129,39 @@ export function SubmitToolForm() {
       setVerification({ ok: false, status: selectedPlan.verificationRequired ? 'pending' : 'not_required' })
       setSubmitWithoutVerification(false)
     }
+  }
+
+  async function fillFromWebsite() {
+    if (!autofillEnabled || !form.url.trim() || filling) return
+    const url = form.url
+    websiteRef.current = url
+    setFilling(true)
+    setFillMessage('')
+    setExistingListing(undefined)
+    try {
+      const res = await fetch('/api/submissions/website-autofill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url }),
+        signal: AbortSignal.timeout(10000),
+      })
+      const result = await res.json() as WebsiteDraftResult & { error?: string }
+      if (websiteRef.current !== url) return
+      if (!res.ok) {
+        setFillMessage(result.error || 'Could not autofill. You can enter the details manually.')
+        return
+      }
+      if (result.existing) {
+        setExistingListing(result.existing)
+        setFillMessage('This website is already listed on AIBeat.')
+        return
+      }
+      setForm(prev => prev.url === url ? applyWebsiteDraft({ ...prev, url: result.websiteUrl }, result.draft) : prev)
+      websiteRef.current = result.websiteUrl
+      setFillMessage('Check the suggested details. Fields you already filled were kept, and nothing has been submitted.')
+    } catch {
+      if (websiteRef.current === url) setFillMessage('Could not autofill. You can enter the details manually.')
+    } finally { setFilling(false) }
   }
 
   async function copy(value: string) {
@@ -151,7 +194,7 @@ export function SubmitToolForm() {
   }
 
   function currentStepValid() {
-    if (step === 0) return form.name && form.url && form.shortDescription && form.category && form.pricingModel && form.productStatus
+    if (step === 0) return form.name && /^https?:\/\//i.test(form.url) && form.shortDescription && form.category && form.pricingModel && form.productStatus
     if (step === 1) return form.contactName && form.email && form.company
     return true
   }
@@ -185,7 +228,7 @@ export function SubmitToolForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (step !== STEPS.length - 1 || saveInFlight.current) return
+    if (previewOnly || step !== STEPS.length - 1 || saveInFlight.current) return
     saveInFlight.current = true
     setError(null)
     setLoading(true)
@@ -268,6 +311,7 @@ export function SubmitToolForm() {
 
   return (
     <form onSubmit={handleSubmit} className="premium-card p-5 md:p-6">
+      {previewOnly && <p className="mb-5 rounded-xl border border-amber-200/30 bg-amber-200/10 p-3 text-sm text-amber-100">Test preview. Nothing will be submitted or charged.</p>}
       <div className="mb-6 rounded-2xl border border-cyan-300/30 bg-cyan-300/10 p-4">
         <FormSelect
           label="Selected package"
@@ -278,6 +322,7 @@ export function SubmitToolForm() {
           disabled={loading}
         />
         <p className="mt-2 text-xs leading-5 text-slate-300">You can switch packages without losing your details. Paid packages are charged only if you complete Stripe Checkout after submitting.</p>
+        {selectedPlan.id === 'simple' && <p className="mt-2 text-sm text-cyan-100">No AIBeat badge or backlink required. Editorial review still applies, and payment does not grant Verified status.</p>}
       </div>
 
       <div className="mb-6 grid gap-2 sm:grid-cols-3">
@@ -292,8 +337,23 @@ export function SubmitToolForm() {
 
       {step === 0 && (
         <div className="grid gap-5">
+          <div>
+            <FormInput label="Website URL *" type={autofillEnabled ? 'text' : 'url'} inputMode="url" value={form.url} onChange={(value) => set('url', value)} placeholder="https://yourtool.com" required />
+            {autofillEnabled && (
+              <div className="mt-3">
+                <button type="button" onClick={fillFromWebsite} disabled={!form.url.trim() || filling} className="min-h-11 rounded-full border border-cyan-300/35 px-4 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200 disabled:opacity-50">
+                  {filling ? 'Reading website…' : 'Fill from website'}
+                </button>
+                <p className="mt-2 text-xs leading-5 text-slate-400">Use details from the public page, or complete the fields yourself.</p>
+                {fillMessage && <p role="status" className="mt-2 text-sm text-cyan-100">{fillMessage}</p>}
+                {existingListing && <div className="mt-2 flex flex-wrap gap-4 text-sm text-cyan-100">
+                  <a href={'https://www.aibeat.dev/tools/' + encodeURIComponent(existingListing.slug)} target="_blank" rel="noreferrer" className="underline">View {existingListing.name}</a>
+                  <a href="https://www.aibeat.dev/claim" target="_blank" rel="noreferrer" className="underline">How to claim this listing</a>
+                </div>}
+              </div>
+            )}
+          </div>
           <FormInput label="Tool name *" value={form.name} onChange={(value) => set('name', value)} placeholder="e.g. Toolsvio" required />
-          <FormInput label="Website URL *" type="url" value={form.url} onChange={(value) => set('url', value)} placeholder="https://yourtool.com" required />
           <FormInput label="One-line description *" value={form.shortDescription} onChange={(value) => set('shortDescription', value)} placeholder="What does the product help people do?" required />
           <div className="grid gap-5 sm:grid-cols-2">
             <FormSelect label="Primary category *" value={form.category} onChange={(value) => set('category', value)} options={CATEGORIES} required />
@@ -365,7 +425,7 @@ export function SubmitToolForm() {
               </div>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <button type="button" onClick={verifyPlacement} disabled={verifying || !form.url || !form.verificationPageUrl} className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-black disabled:opacity-50">
+                <button type="button" onClick={verifyPlacement} disabled={previewOnly || verifying || !form.url || !form.verificationPageUrl} className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-black disabled:opacity-50">
                   {verifying ? 'Checking...' : verification.status === 'failed' ? 'Check Again' : 'Verify Placement'}
                 </button>
                 <span className={`text-sm ${verification.ok ? 'text-green-200' : 'text-slate-400'}`}>
@@ -401,18 +461,18 @@ export function SubmitToolForm() {
         {step < STEPS.length - 1 ? (
           <button key="continue" type="button" disabled={!currentStepValid()} onClick={(event) => { event.preventDefault(); setStep((value) => value + 1) }} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">Continue</button>
         ) : (
-          <button key="submit-request" type="submit" disabled={loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{loading ? 'Submitting...' : selectedPlan.billingType === 'free' && submitWithoutVerification ? 'Submit Without Badge Verification' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Submit & continue to Stripe'}</button>
+          <button key="submit-request" type="submit" disabled={previewOnly || loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{previewOnly ? 'Preview only: no submission' : loading ? 'Submitting...' : selectedPlan.billingType === 'free' && submitWithoutVerification ? 'Submit Without Badge Verification' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Submit & continue to Stripe'}</button>
         )}
       </div>
     </form>
   )
 }
 
-function FormInput({ label, value, onChange, placeholder, type = 'text', required = false }: { label: string; value: string; onChange: (value: string) => void; placeholder?: string; type?: string; required?: boolean }) {
+function FormInput({ label, value, onChange, placeholder, type = 'text', required = false, inputMode }: { label: string; value: string; onChange: (value: string) => void; placeholder?: string; type?: string; required?: boolean; inputMode?: 'url' }) {
   return (
     <label className="block">
       <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</span>
-      <input required={required} type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="mt-2 w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/50" />
+      <input required={required} type={type} inputMode={inputMode} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="mt-2 w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/50" />
     </label>
   )
 }

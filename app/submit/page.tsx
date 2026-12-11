@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Submit an AI Tool',
   description: 'Submit an AI tool to AIBeat for free review, listing consideration, editorial review, updates, or promotional interest.',
   alternates: { canonical: '/submit' },
+  ...(process.env.VERCEL_ENV === 'preview' ? { robots: { index: false, follow: false } } : {}),
 }
 
 const REVIEW_CRITERIA = [
@@ -29,6 +30,7 @@ const REQUIRED_CONTEXT = [
 ]
 
 export default function SubmitPage() {
+  const previewOnly = process.env.VERCEL_ENV === 'preview'
   return (
     <div className="dark-page overflow-hidden">
       <section className="relative border-b border-white/10">
@@ -65,7 +67,7 @@ export default function SubmitPage() {
 
           <div id="submission-form" className="scroll-mt-28">
             <Suspense fallback={<div className="premium-card p-8 text-sm text-slate-400">Loading submission form...</div>}>
-              <SubmitToolForm />
+              <SubmitToolForm previewOnly={previewOnly} autofillEnabled={previewOnly || process.env.NODE_ENV === 'development'} />
             </Suspense>
           </div>
         </div>
