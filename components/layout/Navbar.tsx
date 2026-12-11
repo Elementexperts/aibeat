@@ -44,7 +44,6 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Claim Listing', href: '/claim' },
     ],
   },
-  { label: 'Marketing', href: '/marketing' },
   { label: 'AIBeat Business', href: '/business', badge: 'New' },
   { label: 'Newsletter', href: '/newsletter' },
 ]

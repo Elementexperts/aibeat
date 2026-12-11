@@ -84,3 +84,17 @@ test('the publication has a website listing and both pages link to each other', 
   assert.doesNotMatch(read('/free-tools'), /href="\/tools\/intelligenz-welt"/)
   assert.doesNotMatch(read('/tools'), /href="\/tools\/intelligenz-welt"/)
 })
+
+test('the paused Marketing page redirects to Spotlight without being listed or promoted', () => {
+  const routes = JSON.parse(readFileSync('.next/routes-manifest.json', 'utf8'))
+  const redirect = routes.redirects.find((entry: { source?: string }) => entry.source === '/marketing')
+  assert.equal(redirect?.destination, '/spotlight')
+  assert.equal(redirect?.statusCode, 307)
+  assert.equal(existsSync('.next/server/app/marketing.html'), false)
+  const home = readFileSync('.next/server/app/index.html', 'utf8')
+  assert.doesNotMatch(home, /href="\/marketing(?:["#?\/])/)
+  assert.match(home, /href="\/spotlight"/)
+  const sitemap = readFileSync('.next/server/app/sitemap.xml.body', 'utf8')
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/www\.aibeat\.dev\/marketing<\/loc>/)
+  assert.match(sitemap, /<loc>https:\/\/www\.aibeat\.dev\/spotlight<\/loc>/)
+})

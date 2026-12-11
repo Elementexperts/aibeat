@@ -7,7 +7,11 @@ const nextConfig = {
     domains: ['images.unsplash.com', 'logo.clearbit.com'],
   },
   async redirects() {
-    return [{ source: '/tools/support-pawcinema-com', destination: '/tools/pawcinema', permanent: true }]
+    return [
+      { source: '/tools/support-pawcinema-com', destination: '/tools/pawcinema', permanent: true },
+      // The separate done-for-you service is paused; keep shared links useful.
+      { source: '/marketing', destination: '/spotlight', permanent: false },
+    ]
   },
   async headers() {
     return [

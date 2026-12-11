@@ -140,7 +140,7 @@ test('editorial routes opt in to a shared full-width canvas without changing the
     'app/categories/ai-transcription-subtitles/page.tsx',
   ]
   for (const file of editorialFiles) assert.match(readFileSync(file, 'utf8'), /className="editorial-page\b/, file)
-  for (const file of ['app/page.tsx', 'app/marketing/page.tsx', 'app/business/page.tsx']) {
+  for (const file of ['app/page.tsx', 'app/business/page.tsx']) {
     assert.doesNotMatch(readFileSync(file, 'utf8'), /className="editorial-page\b/, file)
   }
   const css = readFileSync('app/globals.css', 'utf8')
