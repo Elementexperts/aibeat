@@ -44,3 +44,7 @@ Converted to 192px PNG, preserving aspect ratio. HOL's light mark uses a navy ba
 34 catalog, SEO, automation and latest-tools tests passed. TypeScript/lint and live desktop/mobile page, canonical and logo checks are captured in local review evidence before final completion. Recipient data, rendered emails and screenshots stay outside committed content.
 
 Gmail confirms Notetak, TokClip and Remix the Trend confirmations were already sent. Do not duplicate them. Prepare six new branded publication drafts after deployment verification, using the saved submission-reply renderer. Do not send emails. No prior matching drafts were found for the six new products.
+
+## Live responsive correction
+
+Initial live checks found the unbroken FreeAIGenerator.ai title expanding the 390px mobile page to 408px. A single overflow-wrap:anywhere utility on the tool-page heading resolves the overflow without changing product identity or content. Browser inspection with the exact CSS rule returned scrollWidth 390 and no overflowing listing elements. TypeScript and targeted lint passed; the full nine-page desktop/mobile pass is repeated after deploying this scoped fix.

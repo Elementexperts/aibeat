@@ -60,7 +60,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           <div className="flex items-start gap-4 mb-6">
             <ToolLogo tool={tool} className="w-16 h-16 rounded-xl text-xl" imageClassName="p-2.5" />
             <div>
-              <h1 className="font-serif text-3xl font-bold text-ink leading-tight">{tool.name}</h1>
+              <h1 className="font-serif text-3xl font-bold text-ink leading-tight [overflow-wrap:anywhere]">{tool.name}</h1>
               <p className="text-ink-3 text-sm mt-1">{tool.tagline}</p>
               <div className="flex items-center gap-3 mt-2">
                 {isWebsite
