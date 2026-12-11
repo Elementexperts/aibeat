@@ -1,3 +1,4 @@
+import { HOME_LANGUAGES } from '@/lib/home-locales'
 import Link from 'next/link'
 import { SubscribeForm } from '@/components/subscribe/SubscribeForm'
 
@@ -221,7 +222,17 @@ export function Footer() {
           `}</style>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
+        <nav aria-label="Homepage language" className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-sm font-semibold text-slate-300">Homepage language</span>
+          {HOME_LANGUAGES.map(({ language, label, path }) => (
+            <a key={language} href={path} lang={language} hrefLang={language}
+              className="inline-flex min-h-11 items-center rounded-md px-2 text-sm text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
           <span>(c) 2026 AIBeat.dev. Independent AI discovery and media.</span>
           <span>Sponsored placements and affiliate links are labeled where used.</span>
           <a href="mailto:info@aibeat.dev" className="transition hover:text-white">info@aibeat.dev</a>

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { HomeToolSearch } from '@/components/ui/HomeToolSearch'
 import { NewsImage } from '@/components/ui/NewsImage'
 import type { Metadata } from 'next'
+import { HOME_LANGUAGE_ALTERNATES } from '@/lib/home-locales'
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Compass, Megaphone, Newspaper, Rocket, ShieldCheck, Sparkles, Zap } from 'lucide-react'
 import { TOOLS, getFeaturedTools, getPopularTools, type Tool } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
@@ -19,7 +20,7 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'AIBeat - Discover AI Tools, Startups, Launches & AI News',
   description: 'Discover curated AI tools, emerging startups, product launches and important AI news. Find useful AI products by category, workflow and AIBeat Score.',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: HOME_LANGUAGE_ALTERNATES },
 }
 
 const DISCOVERY_ITEMS = ['New today', 'Trending', 'Editor picks', 'Open source', 'Free tools', 'Product Hunt launches', 'Founder launches', 'AIBeat Daily']
