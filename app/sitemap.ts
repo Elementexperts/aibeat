@@ -1,3 +1,4 @@
+import { HOME_LANGUAGES } from '@/lib/home-locales'
 import { MetadataRoute } from 'next'
 import { TOOLS, COMPARISONS } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
@@ -12,6 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/marketing', '/business', '/business/demo', '/business/pricing', '/business/ai-spend-calculator',
     '/newsletter', '/submit', '/advertise', '/partners', '/claim', '/affiliate-disclosure', '/about', '/privacy']
   const pages: MetadataRoute.Sitemap = paths.map(path => ({ url: canonicalUrl(path) }))
+  for (const { path } of HOME_LANGUAGES) {
+    if (path !== '/') pages.push({ url: canonicalUrl(path) })
+  }
   for (const article of getArticles()) pages.push({ url: canonicalUrl(`/news/${article.slug}`), lastModified: modifiedDate(article) })
   pages.push({ url: canonicalUrl('/news/best-ai-writing-tools-2026'), lastModified: '2026-05-28' })
   pages.push(...catalogSitemapEntries(TOOLS))

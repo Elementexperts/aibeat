@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  --bg: #081322;
+  --panel: #122339;
+  --line: #33506a;
+  --text: #eff7ff;
+  --muted: #bad0e5;
+  --accent: #65dff2;
+  --ink: #06171a;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f6faff;
+    --panel: #fff;
+    --line: #8ca9bb;
+    --text: #13293e;
+    --muted: #3c526a;
+    --accent: #006578;
+    --ink: #fff;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 1rem/1.65 system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.05rem; }
+.brand { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+.tag, .fine { font-size: .875rem; color: var(--muted); }
+.hero { padding-block: clamp(2rem, 7vw, 5rem) 2.25rem; }
+h1 { max-width: 24ch; margin-block: .3em; font-size: clamp(2.1rem, 6vw, 4.15rem); line-height: 1.15; }
+h2 { margin: 0 0 1rem; font-size: 1.45rem; }
+p { margin-block: .35rem; color: var(--muted); }
+
+.actions, .langs { display: flex; flex-wrap: wrap; gap: .7rem; }
+.actions { margin-block: 1.5rem .8rem; }
+.actions a, .langs a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.action span { font-size: .8em; }
+.actions a:first-child, .langs a[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+.actions a:hover, .langs a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .85rem;
+  margin-bottom: 2.75rem;
+}
+.card { padding: 1.15rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--panel); }
+.card h3 { margin: 0; font-size: 1.12rem; }
+footer { padding-block: 1.4rem 2rem; border-top: 1px solid var(--line); }
+footer h2 { font-size: 1.15rem; }
+.fine { margin-top: 1.15rem; }
