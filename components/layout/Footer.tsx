@@ -170,32 +170,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 overflow-hidden border-y border-white/10 bg-white/[0.018] py-3">
-          <div className="mb-2 flex items-center gap-3 px-1">
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">Featured in</span>
-            <span className="h-px flex-1 bg-white/10" />
+        <div aria-labelledby="footer-featured-in" className="mt-10 border-y border-white/10 py-4">
+          <div className="mb-3 flex items-center gap-3">
+            <span id="footer-featured-in" className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">Featured in</span>
+            <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
           </div>
-
-          <div
-            className="group relative overflow-hidden"
-            style={{
-              maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
-            }}
-          >
-            <div className="flex w-max animate-[aibeat-partners_42s_linear_infinite] items-center gap-2.5 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-              {[...FEATURED_BADGES, ...FEATURED_BADGES].map((badge, index) => (
+          <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5" aria-labelledby="footer-featured-in">
+            {FEATURED_BADGES.map((badge) => (
+              <li key={badge.href} className="min-w-0">
                 <a
-                  key={`${badge.href}-${index}`}
                   href={badge.href}
                   target="_blank"
                   rel={badge.nofollow ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
-                  className={`inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-white/10 px-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/40 ${
+                  className={`flex h-12 w-full items-center justify-center rounded-xl border border-white/10 px-2 transition-colors hover:border-cyan-300/40 focus-visible:border-cyan-300/60 ${
                     badge.tone === 'dark' ? 'bg-[#0d0f14]' : 'bg-white'
                   }`}
-                  aria-label={badge.label}
-                  aria-hidden={index >= FEATURED_BADGES.length ? true : undefined}
-                  tabIndex={index >= FEATURED_BADGES.length ? -1 : undefined}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -205,19 +194,12 @@ export function Footer() {
                     height={badge.height}
                     loading="lazy"
                     decoding="async"
-                    className="h-6 w-auto max-w-[132px] object-contain"
+                    className="max-h-7 w-auto max-w-full object-contain"
                   />
                 </a>
-              ))}
-            </div>
-          </div>
-
-          <style>{`
-            @keyframes aibeat-partners {
-              from { transform: translateX(0); }
-              to { transform: translateX(calc(-50% - 0.3125rem)); }
-            }
-          `}</style>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">

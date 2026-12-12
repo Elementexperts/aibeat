@@ -1,3 +1,4 @@
+import { ArticleDate, ArticleDateLine } from '@/components/ui/ArticleDate'
 import { ClemtaWordmark } from '@/components/partners/ClemtaWordmark'
 import { articleMetadata, articleSchema, articleBreadcrumbs, articleSources, modifiedDate } from '@/lib/article-seo'
 import { jsonLd } from '@/lib/site-seo'
@@ -32,6 +33,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
   const relatedTools = TOOLS.filter(tool => articleMentionsTool(article, tool)).slice(0, 5)
   const sources = articleSources(article)
+  const updated = modifiedDate(article)
   const explicitRelated = allArticles.filter(a => a.slug !== article.slug && article.relatedArticles?.includes(a.slug)).slice(0, 3)
   const moreArticles = explicitRelated.length ? explicitRelated : allArticles.filter(a => a.slug !== article.slug && a.category === article.category).slice(0, 3)
 
@@ -53,11 +55,10 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         {/* ARTICLE */}
         <article>
           {article.slug === 'clemta-us-company-formation-for-international-founders' && <ClemtaWordmark />}
-          <div className="flex items-center gap-2 mb-4">
+          <div className="flex flex-wrap items-center gap-2 mb-4">
             <span className={`cat-tag ${CATEGORY_COLORS[article.category]}`}>{article.category}</span>
             {article.partnerName && <span className="cat-tag border-beat-blue bg-beat-blue-light text-beat-blue">Partner feature</span>}
-            <time dateTime={article.publishedAt} className="font-mono text-[10px] text-ink-4">{article.publishedAt.slice(0, 10)}</time>
-            <span className="font-mono text-[10px] text-ink-4">· {article.readTime} min read</span>
+            <span className="font-mono text-[10px] text-ink-4"><ArticleDateLine value={article.publishedAt} readTime={article.readTime} /></span>
           </div>
 
           <h1 className="display-section text-ink mb-4">
@@ -68,7 +69,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           </p>
           <div className="font-mono text-xs text-ink-4 mb-6 pb-4 border-b border-border">
             By {article.author.startsWith('AIBeat') ? <Link href="/about">{article.author}</Link> : article.author}
-            {article.updatedAt && modifiedDate(article) !== article.publishedAt && <> · Updated <time dateTime={modifiedDate(article)}>{article.updatedAt.slice(0, 10)}</time></>}
+            {updated && updated !== article.publishedAt && <> · Updated <ArticleDate value={updated} /></>}
           </div>
 
           <figure className="mb-6">
@@ -151,7 +152,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
               <Link key={a.slug} href={`/news/${a.slug}`}>
                 <div className="py-2.5 border-b border-border last:border-0 card-hover">
                   <div className="text-xs font-semibold text-ink leading-snug hover:text-beat-red transition-colors">{a.title}</div>
-                  <div className="font-mono text-[10px] text-ink-4 mt-1">{a.readTime} min read</div>
+                  <div className="font-mono text-[10px] text-ink-4 mt-1"><ArticleDateLine value={a.publishedAt} readTime={a.readTime} /></div>
                 </div>
               </Link>
             ))}

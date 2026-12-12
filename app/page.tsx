@@ -1,3 +1,4 @@
+import { ArticleDateLine } from '@/components/ui/ArticleDate'
 import Link from 'next/link'
 import { HomeToolSearch } from '@/components/ui/HomeToolSearch'
 import { NewsImage } from '@/components/ui/NewsImage'
@@ -212,7 +213,7 @@ export default async function HomePage() {
                 <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-xs font-semibold text-cyan-100">{heroArticle.category}</span>
                 <h3 className="mt-6 text-3xl font-black leading-tight text-white md:text-5xl">{heroArticle.title}</h3>
                 <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400">{heroArticle.deck}</p>
-                <div className="mt-6 text-xs text-slate-500">{heroArticle.author} - {heroArticle.publishedAt} - {heroArticle.readTime} min read</div>
+                <div className="mt-6 text-xs text-slate-500">{heroArticle.author} · <ArticleDateLine value={heroArticle.publishedAt} readTime={heroArticle.readTime} /></div>
               </Link>
               <div className="grid gap-4">
                 {secondaryArticles.map((article) => (
@@ -221,7 +222,7 @@ export default async function HomePage() {
                     <div className="min-w-0">
                     <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{article.category}</div>
                     <h3 className="mt-3 text-lg font-semibold leading-snug text-white">{article.title}</h3>
-                    <div className="mt-3 text-xs text-slate-500">{article.publishedAt} - {article.readTime} min read</div>
+                    <div className="mt-3 text-xs text-slate-500"><ArticleDateLine value={article.publishedAt} readTime={article.readTime} /></div>
                     </div>
                   </Link>
                 ))}

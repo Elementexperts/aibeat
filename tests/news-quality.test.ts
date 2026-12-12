@@ -108,6 +108,13 @@ test('event dedupe recognizes launch/unveil variants, preserving different produ
   await assert.rejects(evaluateCandidate(candidate, [primary], history, model(), now), rejected('DUPLICATE_STORY'))
   assert.equal(duplicateEvent({ ...facts.event, product: 'Atlas 2' }, 'Acme launches Atlas 2', [{ ...history[0], newsEvent: facts.event }]), undefined)
 })
+test('event dedupe treats nonbreaking and ASCII hyphens in a model name as equivalent', () => {
+  const event = { entities: ['OpenAI'], action: 'launch', product: 'GPT-6.3 Astra', eventDate: '2026-12-11' }
+  const old = { title: 'OpenAI launches GPT‑6.3 Astra model', slug: 'astra', publishedAt: '2026-12-12', newsEvent: { ...event, product: 'GPT‑6.3 Astra' } }
+  assert.equal(duplicateEvent(event, 'OpenAI launches GPT-6.3 Astra with audio and video', [old])?.slug, 'astra')
+  assert.equal(duplicateEvent({ ...event, product: 'GPT-6.4 Astra' }, 'OpenAI launches GPT-6.4 Astra', [old]), undefined)
+})
+
 test('an old event with a refreshed RSS timestamp is rejected', async () => {
   await assert.rejects(evaluateCandidate(candidate, [primary], [], model({ ...facts, event: { ...facts.event, eventDate: '2026-07-01' } }), now), rejected('STALE_STORY'))
   assert.throws(() => checkFresh('2026-02-30', now), rejected('INVALID_DATE'))
