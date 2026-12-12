@@ -8,6 +8,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/news/openai-launches-gpt63-astra-model', destination: '/news/openai-launches-gpt-63-astra-with-audiovideo-perception', permanent: true },
       { source: '/tools/support-pawcinema-com', destination: '/tools/pawcinema', permanent: true },
       // The separate done-for-you service is paused; keep shared links useful.
       { source: '/marketing', destination: '/spotlight', permanent: false },

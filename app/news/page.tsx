@@ -1,3 +1,4 @@
+import { ArticleDateLine } from '@/components/ui/ArticleDate'
 import Link from 'next/link'
 import { NewsImage } from '@/components/ui/NewsImage'
 import { getToolRatingLabel, TRENDING, getFeaturedTools, CATEGORY_COLORS } from '@/lib/data'
@@ -127,7 +128,6 @@ export default async function NewsPage({
                   <span className={`cat-tag ${CATEGORY_COLORS[heroArticle.category]}`}>
                     {heroArticle.category}
                   </span>
-                  <span className="font-mono text-[10px] text-ink-4">{heroArticle.publishedAt}</span>
                 </div>
                 <NewsImage src={heroArticle.coverImageUrl} title={heroArticle.title} alt={heroArticle.coverImageAlt} width={heroArticle.coverImageWidth} height={heroArticle.coverImageHeight} priority />
                 <Link href={`/news/${heroArticle.slug}`}>
@@ -136,10 +136,10 @@ export default async function NewsPage({
                   </h2>
                 </Link>
                 <p className="text-sm text-ink-2 leading-relaxed mb-3">{heroArticle.deck}</p>
-                <div className="flex items-center gap-3 font-mono text-[10px] text-ink-4">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[10px] text-ink-4">
                   <span>{heroArticle.author}</span>
-                  <span>.</span>
-                  <span>{heroArticle.readTime} min read</span>
+                  <span aria-hidden="true">·</span>
+                  <ArticleDateLine value={heroArticle.publishedAt} readTime={heroArticle.readTime} />
                 </div>
               </div>
             )}
@@ -169,13 +169,11 @@ export default async function NewsPage({
                         {article.title}
                       </h2>
                       <p className="text-xs text-ink-3 leading-relaxed mb-2 line-clamp-2">{article.deck}</p>
-                      <div className="flex items-center gap-2 font-mono text-[10px] text-ink-4">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] text-ink-4">
                         <span className={`cat-tag ${CATEGORY_COLORS[article.category]} text-[9px] py-0.5 px-1.5`}>
                           {article.category}
                         </span>
-                        <span>{article.publishedAt}</span>
-                        <span>.</span>
-                        <span>{article.readTime} min read</span>
+                        <ArticleDateLine value={article.publishedAt} readTime={article.readTime} />
                       </div>
                     </div>
                   </div>

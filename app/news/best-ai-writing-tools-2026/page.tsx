@@ -1,3 +1,4 @@
+import { ArticleDateLine } from '@/components/ui/ArticleDate'
 import { articleMetadata, articleSchema, articleBreadcrumbs } from '@/lib/article-seo'
 import { jsonLd } from '@/lib/site-seo'
 import { getArticles } from '@/lib/articles'
@@ -351,8 +352,7 @@ export default function BestAIWritingToolsPage() {
           {/* HEADER */}
           <div className="flex items-center gap-2 mb-4">
             <span className="cat-tag text-beat-green border-beat-green">tools</span>
-            <time dateTime="2026-05-28" className="font-mono text-[10px] text-ink-4">2026-05-28</time>
-            <span className="font-mono text-[10px] text-ink-4">· 10 min read</span>
+            <span className="font-mono text-[10px] text-ink-4"><ArticleDateLine value="2026-05-28" readTime={10} /></span>
           </div>
           <h1 className="font-serif text-3xl md:text-4xl font-bold leading-tight text-ink mb-4">
             11 Best AI Writing Tools in 2026 (Tested &amp; Ranked)
@@ -619,7 +619,7 @@ export default function BestAIWritingToolsPage() {
                   <div className="text-xs font-semibold text-ink leading-snug hover:text-beat-red transition-colors">
                     {a.title}
                   </div>
-                  <div className="font-mono text-[10px] text-ink-4 mt-1">{a.readTime} min read</div>
+                  <div className="font-mono text-[10px] text-ink-4 mt-1"><ArticleDateLine value={a.publishedAt} readTime={a.readTime} /></div>
                 </div>
               </Link>
             ))}

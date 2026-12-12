@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import Parser from 'rss-parser'
+import { readFileSync } from 'node:fs'
+import matter from 'gray-matter'
+import { formatEditorialDate } from '../lib/editorial-date'
 import type { Article } from '../lib/articles'
 import { articleMetadata, articleSchema, articleSources, articleImage, articleRevision, validDate, modifiedDate } from '../lib/article-seo'
 import { newsSitemap, rssFeed, publishedArticles } from '../lib/news-feeds'
@@ -11,6 +14,26 @@ import { TOOLS } from '../lib/data'
 
 const now = new Date('2026-09-15T12:00:00Z')
 const story: Article = { slug: 'example-news', title: 'A & B <launch>', deck: 'A concise summary.', author: 'AIBeat AI', category: 'news', publishedAt: '2026-09-15T09:00:00Z', readTime: 3, featured: false, content: '<p>Evidence.</p>' }
+
+test('editorial dates use the same UTC calendar for timestamps and date-only articles', () => {
+  assert.equal(formatEditorialDate('2026-12-12T00:07:26.509Z'), 'Dec 12, 2026')
+  assert.equal(formatEditorialDate('2026-12-11T23:55:00-05:00'), 'Dec 12, 2026')
+  assert.equal(formatEditorialDate('2026-05-28'), 'May 28, 2026')
+  assert.equal(formatEditorialDate('invalid'), '')
+})
+
+test('merged Astra announcement is excluded from news feeds but redirects to the complete story', async () => {
+  const oldSlug = 'openai-launches-gpt63-astra-model'
+  const newSlug = 'openai-launches-gpt-63-astra-with-audiovideo-perception'
+  const entries = [oldSlug, newSlug].map(slug => matter(readFileSync(`content/articles/${slug}.mdx`, 'utf8')).data as Article)
+  const runAt = new Date('2026-12-12T12:00:00Z')
+  assert.deepEqual(publishedArticles(entries, runAt).map(({ slug }) => slug), [newSlug])
+  const rss = await new Parser().parseString(rssFeed(entries, runAt))
+  assert.deepEqual(rss.items.map(({ link }) => link), [`https://www.aibeat.dev/news/${newSlug}`])
+  assert.ok(!newsSitemap(entries, runAt).includes(oldSlug))
+  const nextConfig = readFileSync('next.config.js', 'utf8')
+  assert.ok(nextConfig.includes(`{ source: '/news/${oldSlug}', destination: '/news/${newSlug}', permanent: true }`))
+})
 
 test('article metadata and schema use canonical URLs, real dates and the existing byline', () => {
   const metadata = articleMetadata(story)

@@ -237,6 +237,7 @@ const stopwords = new Set('the a an its new for to of and in with on at is has t
 export function eventTokens(value: string) {
   return new Set(normalize(value).replace(/\b(unveils?|launch(?:es|ed)?|releases?|introduc(?:es|ed)|announc(?:es|ed))\b/g, ' launch ').replace(/[^a-z0-9.-]+/g, ' ').split(' ').filter(w => w && !stopwords.has(w)))
 }
+const eventProduct = (value: string) => normalize(value).replace(/[\u2010-\u2015\u2212]/g, '-')
 function overlap(a: Set<string>, b: Set<string>) { return Array.from(a).filter(w => b.has(w)).length / Math.max(1, Math.min(a.size, b.size)) }
 export function duplicateEvent(event: NewsEvent, title: string, history: HistoricalStory[]) {
   return history.find(old => {
@@ -244,11 +245,11 @@ export function duplicateEvent(event: NewsEvent, title: string, history: Histori
     if (!Number.isFinite(oldDate) || Math.abs(date(event.eventDate) - oldDate) > QUALITY.duplicateDays * 86400000) return false
     if (old.newsEvent) {
       const sameEntity = event.entities.some(e => old.newsEvent!.entities.some(o => normalize(e) === normalize(o)))
-      return sameEntity && normalize(event.product) === normalize(old.newsEvent.product) && overlap(eventTokens(event.action), eventTokens(old.newsEvent.action)) === 1
+      return sameEntity && eventProduct(event.product) === eventProduct(old.newsEvent.product) && overlap(eventTokens(event.action), eventTokens(old.newsEvent.action)) === 1
     }
     const a = eventTokens(title), b = eventTokens(old.title)
     const sameEntity = event.entities.some(e => normalize(old.title + ' ' + (old.deck || '')).includes(normalize(e)))
-    const sameProduct = !event.product || normalize(old.title + ' ' + (old.deck || '')).includes(normalize(event.product))
+    const sameProduct = !event.product || eventProduct(old.title + ' ' + (old.deck || '')).includes(eventProduct(event.product))
     return sameEntity && sameProduct && a.size >= 2 && b.size >= 2 && overlap(a, b) >= 0.65
   })
 }
