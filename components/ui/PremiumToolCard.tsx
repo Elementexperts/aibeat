@@ -8,6 +8,7 @@ import { ToolLogo } from './ToolLogo'
 type PremiumToolCardProps = {
   tool: Tool
   variant?: 'standard' | 'featured' | 'compact'
+  showSave?: boolean
 }
 
 function pricingLabel(tool: Tool) {
@@ -16,7 +17,7 @@ function pricingLabel(tool: Tool) {
   return tool.pricing
 }
 
-export function PremiumToolCard({ tool, variant = 'standard' }: PremiumToolCardProps) {
+export function PremiumToolCard({ tool, variant = 'standard', showSave = true }: PremiumToolCardProps) {
   const featured = variant === 'featured'
 
   return (
@@ -25,9 +26,11 @@ export function PremiumToolCard({ tool, variant = 'standard' }: PremiumToolCardP
 
       <div className="flex items-start justify-between gap-4">
         <ToolLogo tool={tool} className={`${featured ? 'h-14 w-14 text-lg' : 'h-11 w-11 text-sm'} rounded-xl`} imageClassName="p-2" />
-        <button type="button" className="rounded-full border border-white/10 p-2 text-slate-500 transition hover:border-cyan-300/40 hover:text-cyan-200" aria-label={`Save ${tool.name}`}>
-          <Bookmark className="h-4 w-4" />
-        </button>
+        {showSave && (
+          <button type="button" className="rounded-full border border-white/10 p-2 text-slate-500 transition hover:border-cyan-300/40 hover:text-cyan-200" aria-label={`Save ${tool.name}`}>
+            <Bookmark className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       <div className="mt-5">

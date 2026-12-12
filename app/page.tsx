@@ -5,12 +5,13 @@ import { NewsImage } from '@/components/ui/NewsImage'
 import type { Metadata } from 'next'
 import { HOME_LANGUAGE_ALTERNATES } from '@/lib/home-locales'
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Compass, Megaphone, Newspaper, Rocket, ShieldCheck, Sparkles, Zap } from 'lucide-react'
-import { TOOLS, type Tool } from '@/lib/data'
+import { TOOLS, getPopularTools, type Tool } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
 import { NewsletterBox } from '@/components/ui/NewsletterBox'
 import { BusinessHomepageTeaser } from '@/components/business/BusinessHomepageTeaser'
 import { PUBLIC_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { LatestTools } from '@/components/ui/LatestTools'
+import { PremiumToolCard } from '@/components/ui/PremiumToolCard'
 import { latestPublishedTools } from '@/lib/latest-tools'
 import TOOL_PUBLICATION_DATES from '@/data/tool-publication-dates.json'
 
@@ -78,10 +79,12 @@ function withHomepageLogo(tool: Tool): Tool {
 
 export default async function HomePage() {
   const articles = await getArticles()
-  const latestTools = latestPublishedTools(TOOLS, TOOL_PUBLICATION_DATES, Date.now()).map(({ tool, date }) => ({
-    tool: withHomepageLogo(tool),
-    date,
-  }))
+  const asOf = Date.now()
+  const popularTools = getPopularTools(5).map(withHomepageLogo)
+  const latestTools = latestPublishedTools(TOOLS, TOOL_PUBLICATION_DATES, asOf, TOOLS.length).map(({ tool, date }) => {
+    const { slug, name, tagline, category, logo, logoInitials, logoUrl } = withHomepageLogo(tool)
+    return { tool: { slug, name, tagline, category, logo, logoInitials, logoUrl }, date }
+  })
   const categories = categorySummary()
   const heroArticle = articles[0]
   const secondaryArticles = articles.slice(1, 4)
@@ -196,6 +199,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section id="popular-now" aria-labelledby="popular-now-heading" className="site-shell scroll-mt-24 py-16">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <h2 id="popular-now-heading" className="display-section text-white">Popular Now</h2>
+            <p className="mt-3 max-w-2xl text-sm text-[var(--aibeat-text-secondary)]">AIBeat picks based on editorial scores, category fit, and free access. Not a live click ranking.</p>
+          </div>
+          <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="w-fit rounded-full border border-[var(--aibeat-border-strong)] px-4 py-2 text-sm font-semibold text-[var(--aibeat-link-accent)] hover:border-cyan-500">How AIBeat Score works</Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-4">
+          {popularTools.map((tool, index) => (
+            <PremiumToolCard key={tool.slug} tool={tool} variant={index === 0 ? 'featured' : 'standard'} showSave={false} />
+          ))}
+        </div>
+      </section>
+
       {heroArticle && (
         <section className="border-y border-white/10 bg-white/[0.025] py-20">
           <div className="site-shell">
@@ -232,7 +250,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <LatestTools items={latestTools} />
+      <LatestTools entries={latestTools} asOf={asOf} />
 
       <section id="submit-and-spotlight" aria-labelledby="submit-and-spotlight-heading" className="site-shell py-16">
         <div className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.025] p-6 md:p-10">
