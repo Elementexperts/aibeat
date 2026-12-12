@@ -1,36 +1,34 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { TOOLS } from '@/lib/data'
+import { ListingWorkspace } from './ListingWorkspace'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/claim' },
-  title: 'Claim an AIBeat Listing',
-  description: 'Request ownership review for an AIBeat tool listing and submit listing updates for manual approval.',
+  title: 'Claim or Update an AIBeat Listing',
+  description: 'Find a published AIBeat listing and request manual ownership review or a correction.',
 }
 
 export default function ClaimPage() {
+  const listings = TOOLS.map(({ slug, name, category }) => ({ slug, name, category }))
   return (
     <div className="dark-page">
-      <section className="site-shell py-20">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Claim a Listing</p>
-        <h1 className="mt-4 max-w-4xl text-5xl font-black leading-tight text-white md:text-7xl">Request a manual ownership review</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-400">
-          AIBeat does not grant instant edit access. Founders can request review, submit updated information, and explore Spotlight services after ownership is checked.
-        </p>
+      <section className="site-shell py-16 md:py-20">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Founder listing workspace</p>
+        <h1 className="mt-4 max-w-4xl text-4xl font-black leading-tight text-white md:text-6xl">Claim or update a listing</h1>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">Find your public page and ask AIBeat to review ownership or correct listing information. There is no account sign-in or instant edit access on this page.</p>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {[
-            'Use a matching domain email when possible.',
-            'Share the listing URL and official product website.',
-            'AIBeat reviews updates before publishing changes.',
-          ].map((item) => (
-            <div key={item} className="premium-card p-6 text-sm leading-7 text-slate-300">{item}</div>
-          ))}
-        </div>
+        <ListingWorkspace listings={listings} />
 
-        <div className="mt-12 rounded-3xl border border-white/10 bg-white/[0.035] p-8">
-          <h2 className="text-2xl font-black text-white">Submit a claim request</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">Use the submission form and choose &quot;Update an existing listing.&quot; Include your domain email and the listing URL.</p>
-          <Link href="/submit" className="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">Open submission form</Link>
+        <div className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2">
+          <section className="premium-card p-5">
+            <h2 className="text-lg font-bold text-white">Already submitted a tool?</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Reply to your submission confirmation if you have one. Otherwise, email <a href="mailto:info@aibeat.dev" className="text-cyan-200 underline">info@aibeat.dev</a> from the address you submitted with. Include the tool name and official website so the team can find your request.</p>
+          </section>
+          <section className="premium-card p-5">
+            <h2 className="text-lg font-bold text-white">New to AIBeat?</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-300">If you haven’t submitted this product yet, use <Link href="/submit" className="text-cyan-200 underline">Submit a Tool</Link>. Free submissions still go through editorial review.</p>
+          </section>
         </div>
       </section>
     </div>
