@@ -414,16 +414,6 @@ body:has(> main > .editorial-page) > :is(main, nav, footer, [data-site-topbar]) 
   @apply font-mono text-xs bg-paper-2 px-1 py-0.5 border border-border text-ink;
 }
 
-/* Breaking news ticker */
-@keyframes ticker-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-.ticker-animate {
-  animation: ticker-scroll 20s linear infinite;
-  white-space: nowrap;
-}
-
 /* Live dot pulse */
 @keyframes live-pulse {
   0%, 100% { opacity: 1; }
@@ -494,53 +484,6 @@ body:has(> main > .editorial-page) > :is(main, nav, footer, [data-site-topbar]) 
 .hero-core {
   animation: core-breathe 8s ease-in-out infinite;
   transform-origin: center;
-}
-
-.ticker-viewport {
-  overflow-x: auto;
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-}
-
-.ticker-group {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.5rem 0.25rem 0;
-}
-
-.ticker-copy {
-  display: none;
-}
-
-.ticker-motion-control {
-  display: none;
-}
-
-@media (max-width: 767px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .ticker-motion-control {
-    display: inline-flex;
-  }
-  .ticker-motion-control:has(:focus-visible) {
-    outline: 2px solid var(--aibeat-cyan);
-    outline-offset: 2px;
-  }
-  .ticker-motion-control:not(:has(:checked)) + .ticker-viewport:not(:focus-within) {
-    overflow: hidden;
-  }
-  .ticker-motion-control:not(:has(:checked)) + .ticker-viewport:not(:focus-within) .ticker-track {
-    animation: marquee 36s linear infinite;
-  }
-  .ticker-motion-control:not(:has(:checked)) + .ticker-viewport:not(:focus-within) .ticker-copy {
-    display: flex;
-  }
-  .ticker-viewport:hover .ticker-track {
-    animation-play-state: paused;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

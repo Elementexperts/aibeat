@@ -68,7 +68,7 @@ export function SubmissionPricingCards() {
               data-founder-event={founderEventForPlan(plan.id)}
               className={`mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center text-sm font-bold leading-5 transition-colors ${featured
                 ? 'border-cyan-400 bg-cyan-300 text-slate-950 hover:bg-cyan-200'
-                : 'border-[var(--aibeat-border-strong)] bg-[var(--aibeat-bg-elevated)] text-white hover:border-cyan-500'}`}
+                : 'border-[var(--aibeat-border-strong)] bg-[var(--aibeat-surface)] text-white hover:border-cyan-500 hover:bg-cyan-500/[0.14]'}`}
             >
               {plan.ctaLabel}
               <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />

@@ -11,7 +11,7 @@ const FOOTER_GROUPS = [
       { label: 'AIBeat Score', href: '/ai-score' },
       { label: 'Launches', href: '/launches' },
       { label: 'Free Tools', href: '/free-tools' },
-      { label: 'AIBeat Business', href: '/business/dashboard' },
+      { label: 'AIBeat Business', href: '/business' },
       { label: 'AI Spend Calculator', href: '/business/ai-spend-calculator' },
     ],
   },

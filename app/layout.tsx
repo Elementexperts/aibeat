@@ -3,7 +3,6 @@ import { IBM_Plex_Mono, Inter, Space_Grotesk } from 'next/font/google'
 import { organizationSchema, websiteSchema, jsonLd } from '@/lib/site-seo'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
-import { TopBar } from '@/components/layout/TopBar'
 import { BreakingTicker } from '@/components/layout/BreakingTicker'
 import { Footer } from '@/components/layout/Footer'
 import { SubscribePopup } from '@/components/subscribe/SubscribePopup'
@@ -105,7 +104,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <TopBar />
         <Navbar />
         <BreakingTicker />
         <main>{children}</main>
