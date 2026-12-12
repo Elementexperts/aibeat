@@ -170,9 +170,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div aria-labelledby="footer-featured-in" className="mt-10 border-y border-white/10 py-4">
+        <section id="featured-in" aria-labelledby="footer-featured-in" className="mt-10 scroll-mt-24 border-y border-[var(--aibeat-border)] py-4">
           <div className="mb-3 flex items-center gap-3">
-            <span id="footer-featured-in" className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">Featured in</span>
+            <h2 id="footer-featured-in" className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--aibeat-text-secondary)]">Featured in</h2>
             <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
           </div>
           <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5" aria-labelledby="footer-featured-in">
@@ -194,13 +194,13 @@ export function Footer() {
                     height={badge.height}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-7 w-auto max-w-full object-contain"
+                    className="max-h-8 w-auto max-w-full object-contain"
                   />
                 </a>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
 
         <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
           <span>(c) 2026 AIBeat.dev. Independent AI discovery and media.</span>
