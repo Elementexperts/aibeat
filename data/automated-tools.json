@@ -1054,6 +1054,7 @@
   },
   {
     "slug": "key-finder",
+    "logoUrl": "/tool-logos/key-finder.png",
     "name": "Key Finder",
     "tagline": "In-browser song key, BPM, and Camelot code detector",
     "description": "Key Finder analyzes audio tracks locally in the browser to identify musical key, Camelot codes, relative keys, tempo in BPM, and harmonic compatibility without uploading files. It includes a confidence rating, runner-up candidate keys for uncertain tracks, and chord- or melody-based key matching, with paid plans offering batch queues and multi-pass verification.",

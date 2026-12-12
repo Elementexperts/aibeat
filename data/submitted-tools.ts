@@ -5,7 +5,260 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "ai-cmo",
+  "name": "AI CMO",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://ai-cmo.org",
+  "affiliateUrl": "https://ai-cmo.org",
+  "category": "Marketing",
+  "tagline": "Create recurring fictional characters for campaign imagery",
+  "description": "AI CMO builds a reference library for a fictional character, then uses it to generate images across different scenes. Users choose a character, review its reference photos and write prompts for subsequent images. Short image-to-video animation is also offered. Character consistency is a product goal, not a guarantee; review outputs and disclose synthetic personas where appropriate.",
+  "pricing": "Paid credits: standard character creation $25, subsequent images $0.25; animation priced separately",
+  "pricingType": "paid",
+  "pros": [
+    "Reusable character reference library",
+    "Scene-based image prompts",
+    "Pay-as-you-go pricing"
+  ],
+  "cons": [
+    "Consistency still needs review",
+    "Paid generation",
+    "Video costs are separate"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AC",
+  "logoUrl": "/tool-logos/ai-cmo.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "llm-route",
+  "name": "LLM Route",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://llmroute.top/home",
+  "affiliateUrl": "https://llmroute.top/home",
+  "category": "Developer Tools",
+  "tagline": "Connect developer clients and applications to a third-party model gateway",
+  "description": "LLM Route is an independent third-party API gateway for connecting compatible developer clients and applications to model groups. Its public documentation covers API configuration, usage tracking and per-key quotas, plus an optional LRCode desktop workbench currently in beta. Documentation is primarily in Chinese. Model names and client compatibility do not imply endorsement by their respective providers. Review current model availability, pricing and data-handling terms before routing sensitive work.",
+  "pricing": "Paid usage balances and subscription options; rates and available models vary by group",
+  "pricingType": "paid",
+  "pros": [
+    "Compatible API integration guides",
+    "Usage tracking and key quotas",
+    "Optional desktop workbench"
+  ],
+  "cons": [
+    "Third-party service, not an official model-provider product",
+    "Primarily Chinese documentation",
+    "Availability and rates can change"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "LR",
+  "logoUrl": "/tool-logos/llm-route.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "motifdeck",
+  "name": "MotifDeck",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://motifdeck.com",
+  "affiliateUrl": "https://motifdeck.com",
+  "category": "Design",
+  "tagline": "Generate game characters and assemble animated sprite sheets",
+  "description": "MotifDeck combines AI character and sprite generation with animation and sprite-sheet editing. Creators can start from an idea or reference, animate approved artwork, select frames and assemble sheets for 2D projects. Free access provides limited previews; downloading generated production files requires an upgrade. Generated frames may need cleanup before use in a game.",
+  "pricing": "60 one-time welcome credits for previews; generated-file downloads require a paid plan, from $19/month",
+  "pricingType": "freemium",
+  "pros": [
+    "Character and sprite creation",
+    "Frame selection and sheet tools",
+    "Preview credits available"
+  ],
+  "cons": [
+    "Generated downloads require an upgrade",
+    "Frame limits vary by plan",
+    "Animation may need manual cleanup"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/motifdeck.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "animated-gif-generator",
+  "name": "Animated GIF Generator",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://animatedgifgenerator.com",
+  "affiliateUrl": "https://animatedgifgenerator.com",
+  "category": "AI Video",
+  "tagline": "Create short looping GIFs from text or photos",
+  "description": "Animated GIF Generator creates looping animations from prompts or reference photos, with settings for style, aspect ratio and motion. Users can preview and download GIFs; selected motion options also provide MP4 output. Separate browser utilities compress GIFs, adjust speed and edit frames. AI generation requires sign-in and credits, while local editing utilities are free.",
+  "pricing": "40 introductory credits after Google sign-in; paid credit packs from $4.99 and monthly plans",
+  "pricingType": "freemium",
+  "pros": [
+    "Text and photo inputs",
+    "GIF editing utilities",
+    "GIF and selected MP4 exports"
+  ],
+  "cons": [
+    "Generation requires credits",
+    "Free output includes a watermark",
+    "Credit cost depends on settings"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AG",
+  "logoUrl": "/tool-logos/animated-gif-generator.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "inkown",
+  "name": "Inkown",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://inkown.com",
+  "affiliateUrl": "https://inkown.com",
+  "category": "Design",
+  "tagline": "Turn a handwriting photo into an installable font",
+  "description": "Inkown converts a handwriting photo into an AI-assisted TrueType font. Users upload a clear sample, preview the character set in text and purchase an installable TTF download if satisfied. The supported set contains 76 characters plus a space, so it is not a complete multilingual font generator. Use handwriting you own or have permission to reproduce.",
+  "pricing": "Two free preview generations with Google sign-in; TTF download $7.99, no subscription",
+  "pricingType": "freemium",
+  "pros": [
+    "Photo-based handwriting input",
+    "Preview before purchase",
+    "Installable TrueType output"
+  ],
+  "cons": [
+    "Download is paid",
+    "Limited character set",
+    "Incomplete handwriting may be inferred"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/inkown.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "zoivu",
+  "name": "Zoivu",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://zoivu.com",
+  "affiliateUrl": "https://zoivu.com",
+  "category": "AI Image",
+  "tagline": "Create original characters, reference sheets and illustrated stories",
+  "description": "Zoivu generates original characters from text or permitted reference photos. Users can save a character and explore outfits, reference views, comics and sticker designs. Plans provide different credit allowances, reference limits and output capabilities. Review consistency between images and use only source material you have rights to adapt.",
+  "pricing": "60 introductory credits valid for 14 days; paid plans and credit allowances vary",
+  "pricingType": "freemium",
+  "pros": [
+    "Saved character workflow",
+    "Reference sheets and comics",
+    "Text and photo inputs"
+  ],
+  "cons": [
+    "Introductory credits expire",
+    "Capabilities vary by plan",
+    "Character consistency needs review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "Z",
+  "logoUrl": "/tool-logos/zoivu.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "watermark-remover-video",
+  "name": "WatermarkRemoverVideo",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://watermarkremovervideo.com",
+  "affiliateUrl": "https://watermarkremovervideo.com",
+  "category": "AI Video",
+  "tagline": "Remove overlays from MP4 footage you own or may edit",
+  "description": "WatermarkRemoverVideo uses AI reconstruction to remove visible logos, text and watermarks without cropping the frame. It accepts MP4 footage and displays a processing quote before generation. The service supports files up to 40 MB and ten minutes. Use it only on videos you own or have permission to edit; reconstructed areas can contain visual artifacts.",
+  "pricing": "30 introductory credits after Google sign-in; removal uses 10 credits per second with a 30-credit minimum",
+  "pricingType": "freemium",
+  "pros": [
+    "Preserves frame dimensions",
+    "Quote shown before processing",
+    "Logo and text removal"
+  ],
+  "cons": [
+    "MP4 input limits",
+    "Longer videos require paid credits",
+    "Reconstructed areas may show artifacts"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "W",
+  "logoUrl": "/tool-logos/watermark-remover-video.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "jynno",
+  "name": "Jynno",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://jynno.com",
+  "affiliateUrl": "https://jynno.com",
+  "category": "AI Video",
+  "tagline": "Plan and create AI images, product visuals and short videos",
+  "description": "Jynno is a browser studio for AI image creation, short videos and product visuals. Its creative agent helps develop briefs and scenes, while dedicated tools support generation and editing. Users choose models and output settings before spending credits. Features, resolutions and generation costs depend on the selected model and plan; generated assets need review before publication.",
+  "pricing": "Paid credit packs from $3.99 or subscriptions; costs vary by model and output",
+  "pricingType": "paid",
+  "pros": [
+    "Image and video workspace",
+    "Creative planning agent",
+    "One-time credit packs available"
+  ],
+  "cons": [
+    "Model-dependent output limits",
+    "Generation consumes credits",
+    "Advanced project features vary by plan"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "J",
+  "logoUrl": "/tool-logos/jynno.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ai-christmas-cards",
+  "name": "AI Christmas Cards",
+  "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
+  "websiteUrl": "https://aichristmascards.org",
+  "affiliateUrl": "https://aichristmascards.org",
+  "category": "AI Image",
+  "tagline": "Personalize holiday cards or generate custom Christmas artwork",
+  "description": "AI Christmas Cards offers editable Christmas card templates, photo cards, greetings and Advent calendars. Standard templates can be personalized and downloaded as PNG files without signing in. Custom AI artwork requires Google sign-in and credits. Optional digital-card enhancements also use credits; free card editing is separate from AI generation.",
+  "pricing": "Free template editing and PNG downloads; custom AI artwork requires sign-in and credits",
+  "pricingType": "freemium",
+  "pros": [
+    "Editable holiday templates",
+    "Free standard PNG downloads",
+    "Optional custom AI artwork"
+  ],
+  "cons": [
+    "Seasonal focus",
+    "AI generation requires credits",
+    "Some digital-card effects are paid"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "AC",
+  "logoUrl": "/tool-logos/ai-christmas-cards.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "bpm-finder-online",
+  "logoUrl": "/tool-logos/bpm-finder-online.png",
   "name": "BPM Finder Online",
   "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "tagline": "Estimate tempo and musical key from audio in your browser",
@@ -33,6 +286,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "gmb-briefcase-ai-website-builder",
+  "logoUrl": "/tool-logos/gmb-briefcase-ai-website-builder.png",
   "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "name": "GMB Briefcase AI Website Builder",
   "tagline": "Build no-code local-business websites alongside GBP marketing",
@@ -60,6 +314,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "doremi",
+  "logoUrl": "/tool-logos/doremi.png",
   "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "name": "Doremi",
   "tagline": "Turn prompts or lyrics into editable song drafts",
@@ -89,6 +344,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "mashup-maker",
+  "logoUrl": "/tool-logos/mashup-maker.png",
   "directoryPublishedAt": "2026-12-11T13:07:04.822Z",
   "name": "Mashup Maker",
   "tagline": "Blend two songs with vocal separation and tempo matching",
