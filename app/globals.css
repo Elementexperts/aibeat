@@ -535,3 +535,19 @@ body:has(> main > .editorial-page) > :is(main, nav, footer, [data-site-topbar]) 
   .footer-badge-track { animation: none; }
   .footer-badge-copy { display: none; }
 }
+@media (min-width: 1280px) {
+  .footer-badge-viewport:has(:focus-visible) .footer-badge-track,
+  .footer-badge-viewport:focus-visible .footer-badge-track {
+    width: 100%;
+  }
+  .footer-badge-viewport:has(:focus-visible) .footer-badge-track > ul:first-child,
+  .footer-badge-viewport:focus-visible .footer-badge-track > ul:first-child {
+    width: 100%;
+    padding-right: 0;
+  }
+  .footer-badge-viewport:has(:focus-visible) .footer-badge-track > ul:first-child > li,
+  .footer-badge-viewport:focus-visible .footer-badge-track > ul:first-child > li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
