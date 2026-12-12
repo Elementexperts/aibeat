@@ -1,6 +1,7 @@
+import { COMPARISONS } from '@/lib/comparisons'
 import { HOME_LANGUAGES } from '@/lib/home-locales'
 import { MetadataRoute } from 'next'
-import { TOOLS, COMPARISONS } from '@/lib/data'
+import { TOOLS } from '@/lib/data'
 import { getArticles } from '@/lib/articles'
 import { modifiedDate, validDate } from '@/lib/article-seo'
 import { canonicalUrl } from '@/lib/site-seo'
