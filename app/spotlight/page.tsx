@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Eye, Layers, Sparkles, Target } from 'lucide-react'
-import { ComparisonTable, DisclosureSection, FounderHero, InquiryCTA, NotIncludedList, ServiceGrid } from '@/components/founders/ServiceBlocks'
-import { formatPlanPrice, getPaidSubmissionPlans, getPlanById } from '@/lib/founder-services'
+import { ComparisonTable, FounderHero, InquiryCTA } from '@/components/founders/ServiceBlocks'
+import { formatPlanPrice, getPaidSubmissionPlans } from '@/lib/founder-services'
 import { FOUNDER_ANALYTICS_EVENTS } from '@/lib/analytics'
+import { SpotlightPackages } from '@/components/founders/SpotlightPackages'
 
 export const metadata: Metadata = {
   title: 'AIBeat Spotlight',
@@ -11,7 +12,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/spotlight' },
 }
 
-const spotlight = getPlanById('spotlight_pro')
 const FAQS = [
   ['Can I submit for free?', 'Yes. Free Listing remains available for directory review and possible inclusion.'],
   ['How much does paid visibility cost?', `${getPaidSubmissionPlans().map((plan) => `${plan.name}: ${formatPlanPrice(plan)}`).join('; ')}.`],
@@ -60,6 +60,12 @@ export default function SpotlightPage() {
         viewEvent={FOUNDER_ANALYTICS_EVENTS.pricingPlanView}
       />
 
+      <SpotlightPackages id="paid-listing-packages">
+        <p className="mt-4 text-sm text-slate-400">
+          Not ready for a paid package? <Link href="/submit?plan=free#submission-form" className="font-semibold text-cyan-200 underline underline-offset-4">Start with a free submission</Link>.
+        </p>
+      </SpotlightPackages>
+
       <section className="site-shell py-16">
         <div className="grid gap-4 md:grid-cols-4">
           {BENEFITS.map(({ icon: Icon, title, body }) => (
@@ -72,20 +78,7 @@ export default function SpotlightPage() {
         </div>
       </section>
 
-      <section id="paid-listing-packages" className="scroll-mt-24 border-y border-white/10 bg-white/[0.025] py-16">
-        <div className="site-shell">
-          <div className="mb-10 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">Founder visibility packages</p>
-            <h2 className="mt-3 text-4xl font-black text-white md:text-5xl">Free Listing, Simple, Featured, or Spotlight Pro</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-400">
-              Start free or choose one of three self-service paid listing packages. Order buttons start Stripe Checkout for the selected one-time package. AIBeat still reviews every submission before publication.
-            </p>
-          </div>
-          <ServiceGrid ids={['free', 'simple', 'featured', 'spotlight_pro']} />
-        </div>
-      </section>
-
-      <section className="site-shell grid gap-6 py-16 lg:grid-cols-[1fr_0.8fr]">
+      <section className="site-shell py-16">
         <div>
           <div className="mb-8 max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Compare options</p>
@@ -95,10 +88,7 @@ export default function SpotlightPage() {
             <ComparisonTable ids={['free', 'simple', 'featured', 'spotlight_pro']} />
           </div>
         </div>
-        {spotlight && <NotIncludedList item={spotlight} />}
       </section>
-
-      <DisclosureSection />
 
       <section className="site-shell py-16">
         <div className="mb-8 max-w-2xl">
@@ -119,7 +109,7 @@ export default function SpotlightPage() {
         <div className="premium-card p-6 md:p-8">
           <h2 className="text-2xl font-black text-white">Custom campaigns are separate</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400">
-            Sponsored articles, newsletter sponsorships, launches, and multi-week campaigns are scoped separately from the three self-service listing packages. Spotlight can improve presentation and placement availability, but it does not buy a ranking, review score, recommendation, or guaranteed outcome.
+            Sponsored articles, newsletter sponsorships, launches, and multi-week campaigns are scoped separately from these one-time packages.
           </p>
           <Link href="/affiliate-disclosure" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white">
             Read disclosure policy

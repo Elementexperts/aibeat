@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, BadgeDollarSign, Megaphone, Newspaper, ShieldCheck, Target } from 'lucide-react'
 import { ComparisonTable, DisclosureSection, FounderHero, InquiryCTA, ServiceGrid } from '@/components/founders/ServiceBlocks'
-import { SubmissionPricingCards } from '@/components/founders/SubmissionPricingCards'
+import { SpotlightPackages } from '@/components/founders/SpotlightPackages'
 
 export const metadata: Metadata = {
   title: 'Advertise With AIBeat',
@@ -67,18 +67,7 @@ export default function AdvertisePage() {
         </div>
       </section>
 
-      <section id="self-service-listings" className="scroll-mt-24 border-y border-white/10 bg-white/[0.025] py-16">
-        <div className="site-shell">
-          <div className="mb-10 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">Self-service listings</p>
-            <h2 className="mt-3 text-4xl font-black text-white md:text-5xl">Simple, Featured, and Spotlight Pro are the paid listing tiers</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-400">
-              Choose a one-time paid listing package and continue to Stripe Checkout. Larger advertising and editorial campaigns are scoped separately below.
-            </p>
-          </div>
-          <SubmissionPricingCards />
-        </div>
-      </section>
+      <SpotlightPackages id="self-service-listings" />
 
       <section id="custom-campaigns" className="site-shell scroll-mt-24 py-16">
         <div className="mb-8 max-w-2xl">
