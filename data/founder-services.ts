@@ -89,7 +89,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
   {
     id: 'simple',
     name: 'Simple Placement',
-    shortDescription: 'For straightforward placement where a verified badge is unavailable, difficult to verify, or cannot be added by a free-submission user.',
+    shortDescription: 'A standard directory listing without installing an AIBeat badge or backlink. Editorial review still applies.',
     priceLabel: '$4.99 one time',
     priceAmount: 4.99,
     billingType: 'one_time',

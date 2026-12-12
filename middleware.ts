@@ -13,7 +13,10 @@ const CANONICAL_HOST = 'www.aibeat.dev'
 export async function middleware(request: NextRequest) {
   const host = request.headers.get('host')?.toLowerCase() || ''
 
-  if (host === 'aibeat.dev' || host.endsWith('.vercel.app')) {
+  const submitPreview = process.env.VERCEL_ENV === 'preview'
+    && host.endsWith('.vercel.app')
+    && ['/submit', '/api/submissions/website-autofill'].includes(request.nextUrl.pathname)
+  if (host === 'aibeat.dev' || (host.endsWith('.vercel.app') && !submitPreview)) {
     const url = request.nextUrl.clone()
     url.protocol = 'https'
     url.host = CANONICAL_HOST
