@@ -1,6 +1,10 @@
 // Website text is evidence for an editable draft, not for ownership, pricing or approval.
 export const SUBMISSION_CATEGORIES = ['AI Agents', 'Developer Tools', 'Marketing', 'Sales', 'Education', 'Research', 'Design', 'Video', 'Image', 'Audio', 'Productivity', 'Customer Support', 'Enterprise', 'Open Source', 'Other'] as const
 
+export function websiteAutofillEnabled(environment: string | undefined, dev: boolean, disabled: string | undefined) {
+  return disabled !== '1' && (dev || environment === 'preview' || environment === 'production')
+}
+
 export type WebsiteDraft = Partial<Record<'name' | 'shortDescription' | 'category' | 'logoUrl', string>>
 export type WebsiteDraftResult = { draft: WebsiteDraft; websiteUrl: string; existing?: { slug: string; name: string } }
 export const WEBSITE_DRAFT_FIELDS = ['name', 'shortDescription', 'category', 'logoUrl'] as const
@@ -68,7 +72,7 @@ function findApplication(value: unknown, depth = 0): Application | undefined {
 }
 
 export function readWebsiteDraft(raw: string, source: URL): WebsiteDraft {
-  const head = raw.split(/<\/head\s*>|<body\b/i, 1)[0].replace(/<!--[\s\S]*?-->/g, '')
+  const head = raw.slice(0, 48_000).split(/<\/head\s*>|<body\b/i, 1)[0].replace(/<!--[\s\S]*?-->/g, '')
   const script = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi
   let application: Application | undefined
   for (const match of Array.from(head.matchAll(script))) {

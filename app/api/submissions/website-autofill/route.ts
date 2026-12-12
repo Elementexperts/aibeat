@@ -1,6 +1,7 @@
+import { isIP } from 'node:net'
 import { NextRequest, NextResponse } from 'next/server'
 import { TOOLS } from '@/lib/data'
-import { parseDraftSite, readWebsiteDraft } from '@/lib/submission-website-draft'
+import { parseDraftSite, readWebsiteDraft, websiteAutofillEnabled } from '@/lib/submission-website-draft'
 import { readPublicWebsiteHtml } from '@/lib/public-website-html'
 
 export const runtime = 'nodejs'
@@ -9,6 +10,7 @@ export const dynamic = 'force-dynamic'
 let budgetWindow = 0
 let lookups = 0
 let active = 0
+const perClient = new Map<string, number>()
 function json(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 }
@@ -40,10 +42,10 @@ function findListing(url: URL) {
 }
 
 export async function POST(req: NextRequest) {
-  // The pilot is read-only and never opens this network endpoint on production.
-  if (process.env.VERCEL_ENV !== 'preview' && process.env.NODE_ENV !== 'development') return json({ error: 'Not found' }, 404)
+  if (!websiteAutofillEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV === 'development', process.env.AIBEAT_SUBMISSION_AUTOFILL_DISABLED)) return json({ error: 'Not found' }, 404)
   const browserOrigin = req.headers.get('origin')
   const host = req.headers.get('host')
+  if (process.env.VERCEL_ENV === 'production' && host !== 'www.aibeat.dev') return json({ error: 'Not found' }, 404)
   if (!host || !browserOrigin || ![req.nextUrl.protocol + '//' + host, 'https://' + host].includes(browserOrigin)
     || !/^application\/json(?:;|$)/i.test(req.headers.get('content-type') ?? '')) {
     return json({ error: 'Open the Submit page to use this feature.' }, 403)
@@ -58,10 +60,16 @@ export async function POST(req: NextRequest) {
   const already = findListing(url)
   if (already) return json({ websiteUrl: url.href, draft: {}, existing: { slug: already.slug, name: already.name } })
   const now = Date.now()
-  if (now - budgetWindow >= 60_000) { budgetWindow = now; lookups = 0 }
-  if (active >= 3 || lookups >= 24) return json({ error: 'Autofill is busy. Try again shortly or continue manually.' }, 429)
+  // Instance-local limits bound work without introducing a metered dependency.
+  // Use only the address set by the hosting edge, never an arbitrary client header.
+  if (now - budgetWindow >= 60_000) { budgetWindow = now; lookups = 0; perClient.clear() }
+  const address = process.env.VERCEL_ENV ? req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() : undefined
+  const client = address && isIP(address) ? address : 'unknown'
+  const used = perClient.get(client) ?? 0
+  if (active >= 3 || lookups >= 24 || used >= 6) return json({ error: 'Autofill is busy. Try again shortly or continue manually.' }, 429)
   active += 1
   lookups += 1
+  perClient.set(client, used + 1)
   try {
     const page = await readPublicWebsiteHtml(url)
     const existing = findListing(page.url)

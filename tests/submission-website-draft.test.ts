@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyWebsiteDraft, parseDraftSite, readWebsiteDraft } from '../lib/submission-website-draft'
+import { applyWebsiteDraft, parseDraftSite, readWebsiteDraft, websiteAutofillEnabled } from '../lib/submission-website-draft'
 import { isPublicWebsiteIpv4 } from '../lib/public-website-html'
 
 test('accepts a public HTTPS domain, discards queries and rejects unsupported destinations', () => {
@@ -37,4 +37,13 @@ test('autofill never overwrites a founder’s values or touches price, status or
   assert.deepEqual(applyWebsiteDraft({ name: 'My title', shortDescription: '', category: 'Design', logoUrl: '', email: 'founder@toolsite.com', pricingModel: 'Free', productStatus: 'Live' }, draft), {
     name: 'My title', shortDescription: 'Public description', category: 'Design', logoUrl: 'https://toolsite.com/icon.png', email: 'founder@toolsite.com', pricingModel: 'Free', productStatus: 'Live',
   })
+})
+
+test('release enables autofill on Vercel without lifting the emergency off switch', () => {
+  for (const environment of ['production', 'preview']) {
+    assert.equal(websiteAutofillEnabled(environment, false, undefined), true)
+    assert.equal(websiteAutofillEnabled(environment, false, '1'), false)
+  }
+  assert.equal(websiteAutofillEnabled(undefined, false, undefined), false)
+  assert.equal(websiteAutofillEnabled(undefined, true, undefined), true)
 })

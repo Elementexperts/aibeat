@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, FileCheck2, ShieldCheck } from 'lucide-react'
 import { SubmitToolForm } from '@/components/founders/SubmitToolForm'
 import { SubmissionPricingCards } from '@/components/founders/SubmissionPricingCards'
 import { SubmissionTutorial } from '@/components/founders/SubmissionTutorial'
+import { websiteAutofillEnabled } from '@/lib/submission-website-draft'
 
 export const metadata: Metadata = {
   title: 'Submit an AI Tool',
@@ -67,7 +68,7 @@ export default function SubmitPage() {
 
           <div id="submission-form" className="scroll-mt-28">
             <Suspense fallback={<div className="premium-card p-8 text-sm text-slate-400">Loading submission form...</div>}>
-              <SubmitToolForm previewOnly={previewOnly} autofillEnabled={previewOnly || process.env.NODE_ENV === 'development'} />
+              <SubmitToolForm previewOnly={previewOnly} autofillEnabled={websiteAutofillEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV === 'development', process.env.AIBEAT_SUBMISSION_AUTOFILL_DISABLED)} />
             </Suspense>
           </div>
         </div>
