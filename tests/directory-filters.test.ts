@@ -117,12 +117,14 @@ test('all category/pricing combinations select stable ranked subsequences withou
   assert.equal(JSON.stringify(ranked), before)
 })
 
-test('server markup restores draft, selected controls, global rank labels and listing URLs', () => {
+test('server markup restores draft, selected controls and listing URLs without implying a traffic ranking', () => {
   const example = ranked[10]
   const filters: DirectoryFilters = { q: '', category: example.category, pricing: example.pricingType }
   const markup = html(filters)
-  assert.match(markup, /aria-label="Category"/)
-  assert.match(markup, /aria-label="Pricing"/)
+  assert.match(markup, /for="directory-category"[^>]*>Category<\/label>/)
+  assert.match(markup, /<select[^>]+id="directory-category"/)
+  assert.ok(markup.includes(`value="${escapedText(example.category)}" selected=""`))
+  assert.match(markup, /aria-labelledby="directory-pricing-label"/)
   assert.match(markup, /aria-pressed="true"/)
   assert.match(markup, /for="directory-search"/)
   assert.match(markup, /type="submit"/)
@@ -131,7 +133,7 @@ test('server markup restores draft, selected controls, global rank labels and li
   assert.ok(selected.length)
   const links = Array.from(markup.matchAll(/href="\/tools\/([^"?]+)"/g), match => match[1])
   assert.deepEqual(links, selected.map(tool => tool.slug))
-  assert.deepEqual(Array.from(markup.matchAll(/>#(\d+)<\/span>/g), match => Number(match[1])), selected.filter(tool => tool.listingType !== 'website').map(tool => softwareRanks().indexOf(tool) + 1))
+  assert.doesNotMatch(markup, />#\d+<\/span>/)
   assert.match(html({ ...empty, q: 'ChatGPT' }), /value="ChatGPT"/)
 })
 
@@ -164,19 +166,19 @@ test('static sitemap invariant: unchanged generator enumerates clean directory a
   // Check its unchanged source rather than substituting a fake server runtime.
   const source = readFileSync('app/sitemap.ts', 'utf8')
   assert.equal(source.split("'/directory'").length - 1, 1)
-  assert.ok(source.includes('for (const tool of TOOLS) pages.push'))
-  assert.ok(source.includes('canonicalUrl(`/tools/${tool.slug}`)'))
+  assert.ok(source.includes('catalogSitemapEntries(TOOLS)'))
   assert.ok(source.includes('new Map(pages.map(page => [page.url, page]))'))
   assert.doesNotMatch(source, /searchParams|directory\?/)
 })
 
-test('client wiring commits only via submit/buttons, keeps scroll and avoids keyed remounts', () => {
+test('client wiring commits via explicit search and filter controls, keeps scroll and avoids keyed remounts', () => {
   const source = readFileSync('components/ui/DirectoryClient.tsx', 'utf8')
   assert.match(source, /onChange=\{event => setSearch\(event.target.value\)\}/)
   assert.match(source, /onSubmit=\{event => \{ event.preventDefault\(\); commit/)
   assert.match(source, /router\[navigation.method\]\(navigation.href, \{ scroll: false \}\)/)
   assert.match(source, /useEffect\(\(\) => \{\s*setSearch\(q\)[\s\S]*?searchInput.current.value = q[\s\S]*?\}, \[q, category, pricing\]\)/)
-  assert.match(source, /overflow-x-auto/)
+  assert.doesNotMatch(source, /overflow-x-auto/)
+  assert.match(source, /onChange=\{event => commit\(\{ q, category: event.currentTarget.value, pricing \}\)\}/)
   assert.match(source, /focus-visible:outline/)
   assert.doesNotMatch(readFileSync('app/directory/page.tsx', 'utf8'), /<DirectoryClient key=/)
 })
@@ -185,7 +187,6 @@ test('client wiring commits only via submit/buttons, keeps scroll and avoids key
 const cardMarkup = (filters: DirectoryFilters) => Array.from(
   html(filters).matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g), match => match[1])
 const escapedText = (value: string) => renderToStaticMarkup(createElement('span', null, value)).slice(6, -7)
-const softwareRanks = () => ranked.filter(tool => tool.listingType !== 'website')
 const groupedTools = () => Array.from(new Set(ranked.map(tool => tool.category)))
   .flatMap(category => ranked.filter(tool => tool.category === category))
 
@@ -214,7 +215,8 @@ test('directory cards have product headings and one named native detail link in 
       if (tool.listingType === 'website') {
         assert.match(card, />Website<\/span>/)
         assert.doesNotMatch(card, />#\d+<\/span>/)
-      } else assert.ok(card.includes(`>#${softwareRanks().indexOf(tool) + 1}</span>`))
+      }
+      assert.doesNotMatch(card, />#\d+<\/span>/)
     })
   }
   assert.deepEqual(cardMarkup({ ...empty, q: 'zzzz-no-such-tool' }), [])
@@ -264,10 +266,10 @@ test('directory-only responsive and focus utility contracts are present without 
   // No CSS/browser engine is used here; utility tokens are the available static guard.
   const source = readFileSync('components/ui/DirectoryClient.tsx', 'utf8')
   const grids = Array.from(source.matchAll(/className="([^"]+)"/g), match => match[1].split(/\s+/))
-    .filter(tokens => tokens.includes('grid'))
+    .filter(tokens => tokens.includes('grid-cols-1'))
   assert.equal(grids.length, 2)
   for (const tokens of grids) {
-    for (const token of ['grid-cols-1', 'sm:grid-cols-2', 'md:grid-cols-4']) assert.ok(tokens.includes(token))
+    for (const token of ['grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-4']) assert.ok(tokens.includes(token))
   }
   const card = cardMarkup(empty)[0]
   const mainLink = card.match(/<a\b[^>]*\bclass="([^"]+)"/)
@@ -319,6 +321,7 @@ test('client-only filter controls are disabled until hydration while native sear
     if (attributes.includes('type="button"')) assert.match(attributes, /disabled=""/)
     if (attributes.includes('type="submit"')) assert.doesNotMatch(attributes, /disabled/)
   }
+  assert.match(markup, /<select[^>]+id="directory-category"[^>]+disabled=""/)
   assert.match(markup, /data-directory-ready="false"/)
 })
 

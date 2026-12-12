@@ -257,3 +257,30 @@ test('founder pricing contains the requested initial public lineup', () => {
     ['Media and Affiliate Partnership', 'Custom or exchange-based'],
   ])
 })
+
+test('founder workspace searches only public catalog data and validates listing URL hosts', async () => {
+  const { findPublicFounderListings } = await import('../lib/founder-listing-workspace')
+  const catalog = [
+    { slug: 'notion', name: 'Notion', category: 'Productivity' },
+    { slug: 'notion-extra', name: 'Notion Extra', category: 'Productivity' },
+  ]
+  assert.deepEqual(findPublicFounderListings(catalog, ' Notion '), [catalog[0]])
+  assert.deepEqual(findPublicFounderListings(catalog, 'not'), catalog)
+  assert.deepEqual(findPublicFounderListings(catalog, 'https://aibeat.dev/tools/Notion/?utm_source=test'), [catalog[0]])
+  for (const term of ['https://example.com/tools/notion', 'https://aibeat.dev@evil.example/tools/notion', 'https://aibeat.dev/tools/notion/review', 'https://aibeat.dev:8443/tools/notion', 'https://aibeat.dev/tools/unknown', 'founder@example.com', '']) {
+    assert.deepEqual(findPublicFounderListings(catalog, term), [], term)
+  }
+})
+
+test('founder workspace email is prefilled for the exact listing and does not grant ownership', async () => {
+  const { founderListingRequestHref } = await import('../lib/founder-listing-workspace')
+  const listing = { slug: 'paper-kite', name: 'Paper & Kite\nBcc: someone', category: 'Productivity' }
+  const claim = new URL(founderListingRequestHref(listing, 'claim')!)
+  const correction = new URL(founderListingRequestHref(listing, 'correction')!)
+  assert.equal(claim.pathname, 'info@aibeat.dev')
+  assert.equal(claim.searchParams.get('subject'), 'Ownership review: Paper & Kite Bcc: someone')
+  assert.equal(claim.searchParams.has('bcc'), false)
+  assert.match(claim.searchParams.get('body')!, /https:\/\/www\.aibeat\.dev\/tools\/paper-kite/)
+  assert.match(correction.searchParams.get('body')!, /What should change/)
+  assert.equal(founderListingRequestHref({ ...listing, slug: '../admin' }, 'claim'), null)
+})
