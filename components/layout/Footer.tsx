@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { FooterBadgeRail } from './FooterBadgeRail'
 import { SubscribeForm } from '@/components/subscribe/SubscribeForm'
 
 const FOOTER_GROUPS = [
@@ -170,37 +171,7 @@ export function Footer() {
           </div>
         </div>
 
-        <section id="featured-in" aria-labelledby="footer-featured-in" className="mt-10 scroll-mt-24 border-y border-[var(--aibeat-border)] py-4">
-          <div className="mb-3 flex items-center gap-3">
-            <h2 id="footer-featured-in" className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--aibeat-text-secondary)]">Featured in</h2>
-            <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
-          </div>
-          <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5" aria-labelledby="footer-featured-in">
-            {FEATURED_BADGES.map((badge) => (
-              <li key={badge.href} className="min-w-0">
-                <a
-                  href={badge.href}
-                  target="_blank"
-                  rel={badge.nofollow ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}
-                  className={`flex h-12 w-full items-center justify-center rounded-xl border border-white/10 px-2 transition-colors hover:border-cyan-300/40 focus-visible:border-cyan-300/60 ${
-                    badge.tone === 'dark' ? 'bg-[#0d0f14]' : 'bg-white'
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={badge.src}
-                    alt={badge.label}
-                    width={badge.width}
-                    height={badge.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-8 w-auto max-w-full object-contain"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <FooterBadgeRail badges={FEATURED_BADGES} />
 
         <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
           <span>(c) 2026 AIBeat.dev. Independent AI discovery and media.</span>

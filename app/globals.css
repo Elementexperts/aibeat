@@ -499,3 +499,55 @@ body:has(> main > .editorial-page) > :is(main, nav, footer, [data-site-topbar]) 
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Separate visual copies make the badge rail loop without extra tab stops. */
+.footer-badge-viewport {
+  overflow: clip;
+}
+.footer-badge-track {
+  animation: footer-badge-loop 42s linear infinite;
+}
+@keyframes footer-badge-loop {
+  to { transform: translateX(-50%); }
+}
+.footer-badge-viewport:hover .footer-badge-track,
+.footer-badge-viewport[data-paused='true'] .footer-badge-track {
+  animation-play-state: paused;
+}
+.footer-badge-viewport:has(:focus-visible),
+.footer-badge-viewport:focus-visible {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.footer-badge-viewport:has(:focus-visible) .footer-badge-track,
+.footer-badge-viewport:focus-visible .footer-badge-track {
+  animation: none;
+}
+.footer-badge-viewport:has(:focus-visible) .footer-badge-copy,
+.footer-badge-viewport:focus-visible .footer-badge-copy {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-badge-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .footer-badge-track { animation: none; }
+  .footer-badge-copy { display: none; }
+}
+@media (min-width: 1280px) {
+  .footer-badge-viewport:has(:focus-visible) .footer-badge-track,
+  .footer-badge-viewport:focus-visible .footer-badge-track {
+    width: 100%;
+  }
+  .footer-badge-viewport:has(:focus-visible) .footer-badge-track > ul:first-child,
+  .footer-badge-viewport:focus-visible .footer-badge-track > ul:first-child {
+    width: 100%;
+    padding-right: 0;
+  }
+  .footer-badge-viewport:has(:focus-visible) .footer-badge-track > ul:first-child > li,
+  .footer-badge-viewport:focus-visible .footer-badge-track > ul:first-child > li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

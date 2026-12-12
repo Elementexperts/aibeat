@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { filterLatestTools, latestPublishedTools } from '../lib/latest-tools'
+import { latestPublishedTools } from '../lib/latest-tools'
 import { TOOLS } from '../lib/data'
 import history from '../data/tool-publication-dates.json'
 
@@ -46,15 +46,4 @@ test('every current public software listing has a real recorded first publicatio
     'New manual listings need directoryPublishedAt (first publication, not the edit date)',
   )
   assert.equal(items.find(({ tool }) => tool.slug === 'imagebranch')?.date, '2026-12-05T22:50:29.000Z')
-})
-
-test('publication ranges change eligible tools, including the exact cutoff and no future listings', () => {
-  const results = ['recent', 'day-boundary', 'week', 'month', 'old', 'future'].map((slug, i) => ({
-    tool: { slug }, date: ago([1, 24, 168, 720, 721, -1][i]),
-  }))
-  assert.deepEqual(slugs(filterLatestTools(results, 'day', now)), ['recent', 'day-boundary'])
-  assert.deepEqual(slugs(filterLatestTools(results, 'week', now)), ['recent', 'day-boundary', 'week'])
-  assert.deepEqual(slugs(filterLatestTools(results, 'month', now)), ['recent', 'day-boundary', 'week', 'month'])
-  assert.deepEqual(slugs(filterLatestTools(results, 'all', now)), ['recent', 'day-boundary', 'week', 'month', 'old'])
-  assert.deepEqual(filterLatestTools(results.slice(2), 'day', now), [])
 })

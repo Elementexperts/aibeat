@@ -79,12 +79,11 @@ function withHomepageLogo(tool: Tool): Tool {
 
 export default async function HomePage() {
   const articles = await getArticles()
-  const asOf = Date.now()
   const popularTools = getPopularTools(5).map(withHomepageLogo)
-  const latestTools = latestPublishedTools(TOOLS, TOOL_PUBLICATION_DATES, asOf, TOOLS.length).map(({ tool, date }) => {
-    const { slug, name, tagline, category, logo, logoInitials, logoUrl } = withHomepageLogo(tool)
-    return { tool: { slug, name, tagline, category, logo, logoInitials, logoUrl }, date }
-  })
+  const latestTools = latestPublishedTools(TOOLS, TOOL_PUBLICATION_DATES, Date.now()).map(({ tool, date }) => ({
+    tool: withHomepageLogo(tool),
+    date,
+  }))
   const categories = categorySummary()
   const heroArticle = articles[0]
   const secondaryArticles = articles.slice(1, 4)
@@ -250,7 +249,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <LatestTools entries={latestTools} asOf={asOf} />
+      <LatestTools items={latestTools} />
 
       <section id="submit-and-spotlight" aria-labelledby="submit-and-spotlight-heading" className="site-shell py-16">
         <div className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.025] p-6 md:p-10">
