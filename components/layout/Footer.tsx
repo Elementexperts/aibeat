@@ -11,7 +11,7 @@ const FOOTER_GROUPS = [
       { label: 'AIBeat Score', href: '/ai-score' },
       { label: 'Launches', href: '/launches' },
       { label: 'Free Tools', href: '/free-tools' },
-      { label: 'AIBeat Business', href: '/business/dashboard' },
+      { label: 'AIBeat Business', href: '/business' },
       { label: 'AI Spend Calculator', href: '/business/ai-spend-calculator' },
     ],
   },
@@ -133,7 +133,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#07080B]">
       <div className="site-shell py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-sm font-black text-black">AI</span>

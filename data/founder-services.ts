@@ -150,7 +150,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     features: [
       'Everything in Featured Placement',
       '14-day Spotlight on the homepage or a relevant category',
-      'Up to 3 screenshots or 1 demo video, plus a workflow or use case & custom CTA',
+      'Up to 3 screenshots or 1 demo video, plus a workflow or use-case & custom CTA',
       'Editorial & newsletter consideration',
     ],
     exclusions: [

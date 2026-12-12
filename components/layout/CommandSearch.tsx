@@ -63,14 +63,12 @@ export function CommandSearch() {
         ref={trigger}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2.5 text-sm text-slate-300 transition-colors hover:border-cyan-300/40 hover:text-white"
+        className="inline-flex h-10 w-9 items-center justify-center rounded-full border border-[var(--aibeat-border-strong)] text-[var(--aibeat-text)] transition-colors hover:bg-[var(--aibeat-card)] sm:w-10"
         aria-label="Search AIBeat"
         aria-keyshortcuts="Control+K Meta+K"
         title="Search AIBeat (Ctrl or ⌘ + K)"
       >
-        <Search className="h-4 w-4" />
-        <span className="hidden lg:inline min-[1440px]:hidden">Search AIBeat</span>
-        <kbd className="hidden whitespace-nowrap rounded-md border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 xl:inline min-[1440px]:hidden">Ctrl K</kbd>
+        <Search aria-hidden="true" className="h-4 w-4" />
       </button>
 
       {open && createPortal(
