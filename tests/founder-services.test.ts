@@ -40,6 +40,23 @@ test('founder service plans expose active pricing from central configuration', (
   assert.equal(getPaidSubmissionPlans().map((plan) => plan.id).join(','), 'simple,featured,spotlight_pro')
 })
 
+test('paid Spotlight cards retain one-time prices and map benefits to the correct plan', () => {
+  const [simple, featured, pro] = getPaidSubmissionPlans()
+  assert.deepEqual([simple, featured, pro].map(({ billingType }) => billingType), Array(3).fill('one_time'))
+  assert.deepEqual([simple, featured, pro].map(({ features }) => features.length), [3, 4, 4])
+  assert.deepEqual([simple, featured, pro].map(({ turnaround }) => turnaround), ['Standard queue', '2–4 business days', '1–3 business days'])
+  assert.deepEqual([simple, featured, pro].map(({ ctaLabel }) => ctaLabel),
+    ['Start Simple — $4.99', 'Boost My Listing — $19.95', 'Launch with Spotlight Pro — $49.99'])
+  assert.equal(featured.badge, 'Recommended')
+  assert.equal(featured.placementDuration, '7 days')
+  assert.equal(pro.placementDuration, '14 days')
+  assert.ok(pro.features.some((feature) => /newsletter consideration/.test(feature)))
+  const cards = readFileSync('components/founders/SubmissionPricingCards.tsx', 'utf8')
+  const section = readFileSync('components/founders/SpotlightPackages.tsx', 'utf8')
+  assert.doesNotMatch(cards, /plan\.disclosure/)
+  assert.match(section, /<SubmissionPricingCards \/>[\s\S]+don’t guarantee approval, rankings, traffic, leads, or coverage/)
+})
+
 test('invalid plan falls back safely and Free Listing requires verification', () => {
   const fallback = getPlanById('not-real')
   const paid = getPlanById('simple')
