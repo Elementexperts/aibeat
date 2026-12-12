@@ -1104,5 +1104,83 @@
     "logoInitials": "VM",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-11T20:19:34.854Z"
+  },
+  {
+    "slug": "expose-ai",
+    "name": "Expose AI",
+    "tagline": "On-device AI image and video detector that checks files, links, and metadata without uploading your media.",
+    "description": "Expose AI is a mobile application for iOS and Android designed to detect AI-generated and AI-edited images, videos, and GIFs directly on-device. It inspects embedded metadata and Content Credentials (C2PA) alongside built-in machine learning models to provide confidence ratings and regional heat maps without uploading files to external servers.",
+    "category": "AI Image",
+    "pricing": "Free with ad-supported unlimited standard scans. Pro upgrades cost $3.99 per week, $29.99 per year, or a $49.99 one-time lifetime fee.",
+    "pricingType": "freemium",
+    "pros": [
+      "Performs all model inference locally on-device without uploading images or videos",
+      "Inspects embedded Content Credentials (C2PA), XMP tags, and image frames",
+      "Offers a region heat map to detect localized edits and face-swaps"
+    ],
+    "cons": [
+      "AI detection is probabilistic and brand-new generative models or heavy compression can cause uncertain results",
+      "Advanced deep scan features and ad removal require optional ads or a paid Pro plan"
+    ],
+    "websiteUrl": "https://expose.chinesepowered.com/",
+    "affiliateUrl": "https://expose.chinesepowered.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "EA",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-12T19:07:01.310Z"
+  },
+  {
+    "slug": "formacv",
+    "name": "FormaCV",
+    "tagline": "AI CV formatting software that turns candidate inputs and transcripts into branded resumes.",
+    "description": "FormaCV is an AI-powered resume formatting tool designed for recruitment agencies and staffing firms. It ingests candidate data from PDFs, Word documents, LinkedIn profiles, or call transcripts and automatically restructures the content into agency-branded CV templates. The platform includes AI role tailoring, skill matching, candidate anonymization for GDPR compliance, Model Context Protocol (MCP) support, and integrations with major applicant tracking systems.",
+    "category": "Business",
+    "pricing": "Pay-as-you-go at $0.99 per CV with a 30-day free trial and no per-seat fees.",
+    "pricingType": "paid",
+    "pros": [
+      "Transparent pay-as-you-go pricing at $0.99 per CV with no seat licensing fees or minimums",
+      "Parses diverse formats including call transcripts from Zoom, Teams, and Otter into structured CVs",
+      "Includes AI tailoring, MCP support, multi-language translation, and candidate blinding out of the box"
+    ],
+    "cons": [
+      "Not an instant self-serve tool; each customer requires isolated custom onboarding by the provider",
+      "No perpetual free tier available after the 30-day trial period"
+    ],
+    "websiteUrl": "https://formacv.ai/",
+    "affiliateUrl": "https://formacv.ai/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "F",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-12T19:07:01.310Z"
+  },
+  {
+    "slug": "ghostminutes",
+    "name": "GhostMinutes",
+    "tagline": "AI meeting and audio transcription tool offering speaker labels, summaries, and chat without bots joining calls.",
+    "description": "GhostMinutes is an AI transcription tool that converts audio and video recordings into text with speaker labels, timestamps, and AI summaries. Rather than using an automated bot that joins live meetings, it processes uploaded audio or recordings captured through its iOS app. Users can edit transcripts, query them with AI chat, and export results in formats including TXT, DOCX, PDF, SRT, and VTT across more than 95 languages.",
+    "category": "Productivity",
+    "pricing": "Free tier includes 150 minutes/month (first 30 mins per file). Paid plans start at $1/month (or $5/year) for Lite, $5/month for Pro, and $15/month for Business, plus standalone minute packs from $1.",
+    "pricingType": "freemium",
+    "pros": [
+      "Transcribes recordings without requiring a bot to join the meeting",
+      "Supports speaker labels, timestamps, and AI summaries in over 95 languages",
+      "Provides multiple export options including TXT, DOCX, PDF, SRT, and VTT"
+    ],
+    "cons": [
+      "Free plan only transcribes the first 30 minutes of each file",
+      "Every upload consumes at least 15 minutes of quota, even for shorter clips"
+    ],
+    "websiteUrl": "https://ghostminutes.com/",
+    "affiliateUrl": "https://ghostminutes.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "G",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-12T19:07:01.310Z"
   }
 ]
