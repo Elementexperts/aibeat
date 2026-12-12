@@ -8,7 +8,7 @@ import { AIBEAT_CANONICAL_URL, formatPlanPrice, getSubmissionPlan, getSubmission
 import type { VerificationMethod, VerificationResult } from '@/lib/aibeat-link-verification'
 import { FOUNDER_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { getSpotlightCheckoutUrl } from '@/lib/spotlight-checkout-client'
-import { applyWebsiteDraft, SUBMISSION_CATEGORIES, type WebsiteDraftResult } from '@/lib/submission-website-draft'
+import { applyWebsiteDraft, buildSubmissionDescription, SUBMISSION_CATEGORIES, type WebsiteDraftResult } from '@/lib/submission-website-draft'
 
 const CATEGORIES = [...SUBMISSION_CATEGORIES]
 const PRICING_MODELS = ['Free', 'Freemium', 'Paid', 'Free trial', 'Open source', 'Custom pricing']
@@ -34,7 +34,6 @@ const EMPTY_FORM = {
   integrations: '',
   founderName: '',
   socialLinks: '',
-  productHuntUrl: '',
   githubUrl: '',
   contactName: '',
   email: '',
@@ -237,7 +236,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
       const res = await fetch('/api/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, submitWithoutVerification: freeRequiresVerification && submitWithoutVerification, selectedPlan: selectedPlan.id, type: selectedPlan.id, description: `${form.shortDescription}\n\n${form.description}` }),
+        body: JSON.stringify({ ...form, submitWithoutVerification: freeRequiresVerification && submitWithoutVerification, selectedPlan: selectedPlan.id, type: selectedPlan.id, description: buildSubmissionDescription(form.shortDescription, form.description) }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -362,10 +361,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
             <FormInput label="Launch date" type="date" value={form.launchDate} onChange={(value) => set('launchDate', value)} />
           </div>
           <FormTextarea label="More details (optional)" value={form.description} onChange={(value) => set('description', value)} placeholder="Who is it for? What workflow does it improve? What makes it different?" />
-          <div className="grid gap-5 sm:grid-cols-2">
-            <FormInput label="Logo URL (optional)" type="url" value={form.logoUrl} onChange={(value) => set('logoUrl', value)} placeholder="https://..." />
-            <FormInput label="Product Hunt or launch link (optional)" type="url" value={form.productHuntUrl} onChange={(value) => set('productHuntUrl', value)} />
-          </div>
+          <FormInput label="Logo URL (optional)" type="url" value={form.logoUrl} onChange={(value) => set('logoUrl', value)} placeholder="https://..." />
         </div>
       )}
 

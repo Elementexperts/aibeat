@@ -5,9 +5,9 @@ export function websiteAutofillEnabled(environment: string | undefined, dev: boo
   return disabled !== '1' && (dev || environment === 'preview' || environment === 'production')
 }
 
-export type WebsiteDraft = Partial<Record<'name' | 'shortDescription' | 'category' | 'logoUrl', string>>
+export type WebsiteDraft = Partial<Record<'name' | 'shortDescription' | 'description' | 'category' | 'logoUrl', string>>
 export type WebsiteDraftResult = { draft: WebsiteDraft; websiteUrl: string; existing?: { slug: string; name: string } }
-export const WEBSITE_DRAFT_FIELDS = ['name', 'shortDescription', 'category', 'logoUrl'] as const
+export const WEBSITE_DRAFT_FIELDS = ['name', 'shortDescription', 'description', 'category', 'logoUrl'] as const
 
 export function parseDraftSite(input: string): URL | undefined {
   if (input.length > 1400 || !input.trim()) return
@@ -92,7 +92,11 @@ export function readWebsiteDraft(raw: string, source: URL): WebsiteDraft {
   const pageTitle = clean(title, 120)
   if (title && !pageTitle) return {}
   const name = clean(application?.name, 100) ?? clean(meta['og:site_name'], 100) ?? clean(meta['application-name'], 100) ?? clean(meta['og:title'], 100) ?? pageTitle
-  const shortDescription = clean(application?.description, 220) ?? clean(meta.description, 220) ?? clean(meta['og:description'], 220)
+  const descriptions = [application?.description, meta.description, meta['og:description'], meta['twitter:description']]
+    .map(value => clean(value, 1200)).filter((value): value is string => Boolean(value))
+  const description = descriptions[0]
+  const summary = descriptions.find(value => value.length <= 220) ?? description
+  const shortDescription = summary && (summary.length <= 220 ? summary : (summary.slice(0, 219).replace(/\s+\S*$/, '') + '…'))
   const category = categoryFrom(application?.applicationCategory) ?? categoryFrom(meta['application-category'])
   let logoUrl: string | undefined
   const logo = application?.logo
@@ -103,7 +107,7 @@ export function readWebsiteDraft(raw: string, source: URL): WebsiteDraft {
       if (parseDraftSite(resolved.href)) logoUrl = resolved.href
     } catch { /* Skip invalid images. */ }
   }
-  return { name, shortDescription, category, logoUrl }
+  return { name, shortDescription, description, category, logoUrl }
 }
 
 export function applyWebsiteDraft<T extends Record<typeof WEBSITE_DRAFT_FIELDS[number], string>>(form: T, draft: WebsiteDraft): T {
@@ -116,4 +120,14 @@ export function applyWebsiteDraft<T extends Record<typeof WEBSITE_DRAFT_FIELDS[n
     }
   }
   return updated
+}
+
+// Keep a shared source blurb from being repeated in the editorial submission.
+export function buildSubmissionDescription(shortDescription: string, description: string) {
+  const intro = shortDescription.trim()
+  const details = description.trim()
+  if (!details || intro === details) return intro
+  const prefix = intro.endsWith('…') ? intro.slice(0, -1) : intro
+  if (!prefix || details.startsWith(prefix + ' ') || details.startsWith(prefix + '\n')) return details
+  return [intro, details].join('\n\n')
 }

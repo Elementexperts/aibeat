@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyWebsiteDraft, parseDraftSite, readWebsiteDraft, websiteAutofillEnabled } from '../lib/submission-website-draft'
+import { applyWebsiteDraft, buildSubmissionDescription, parseDraftSite, readWebsiteDraft, websiteAutofillEnabled } from '../lib/submission-website-draft'
 import { isPublicWebsiteIpv4 } from '../lib/public-website-html'
 
 test('accepts a public HTTPS domain, discards queries and rejects unsupported destinations', () => {
@@ -18,7 +18,7 @@ test('only public unicast IPv4 addresses pass the connection guard', () => {
 test('extracts editable details from structured data and resolves an HTTPS logo', () => {
   const html = '<head><script type="application/ld+json">{"@type":"SoftwareApplication","name":"Example &amp; Co","description":"Turn notes into searchable documents.","applicationCategory":"ProductivityApplication","logo":"/logo.svg"}</script></head>'
   assert.deepEqual(readWebsiteDraft(html, new URL('https://toolsite.com/launch')), {
-    name: 'Example & Co', shortDescription: 'Turn notes into searchable documents.', category: 'Productivity', logoUrl: 'https://toolsite.com/logo.svg',
+    name: 'Example & Co', shortDescription: 'Turn notes into searchable documents.', description: 'Turn notes into searchable documents.', category: 'Productivity', logoUrl: 'https://toolsite.com/logo.svg',
   })
 })
 
@@ -33,9 +33,9 @@ test('does not use hidden markup, browser-check pages, guessed categories or uns
 })
 
 test('autofill never overwrites a founder’s values or touches price, status or email', () => {
-  const draft = { name: 'Imported', shortDescription: 'Public description', category: 'Research', logoUrl: 'https://toolsite.com/icon.png' }
-  assert.deepEqual(applyWebsiteDraft({ name: 'My title', shortDescription: '', category: 'Design', logoUrl: '', email: 'founder@toolsite.com', pricingModel: 'Free', productStatus: 'Live' }, draft), {
-    name: 'My title', shortDescription: 'Public description', category: 'Design', logoUrl: 'https://toolsite.com/icon.png', email: 'founder@toolsite.com', pricingModel: 'Free', productStatus: 'Live',
+  const draft = { name: 'Imported', shortDescription: 'Public description', description: 'Imported details', category: 'Research', logoUrl: 'https://toolsite.com/icon.png' }
+  assert.deepEqual(applyWebsiteDraft({ name: 'My title', shortDescription: '', description: 'My own details', category: 'Design', logoUrl: '', email: 'founder@toolsite.com', pricingModel: 'Free', productStatus: 'Live' }, draft), {
+    name: 'My title', shortDescription: 'Public description', description: 'My own details', category: 'Design', logoUrl: 'https://toolsite.com/icon.png', email: 'founder@toolsite.com', pricingModel: 'Free', productStatus: 'Live',
   })
 })
 
@@ -46,4 +46,16 @@ test('release enables autofill on Vercel without lifting the emergency off switc
   }
   assert.equal(websiteAutofillEnabled(undefined, false, undefined), false)
   assert.equal(websiteAutofillEnabled(undefined, true, undefined), true)
+})
+
+test('fills both description fields from public metadata without repeating content on submission', () => {
+  const details = 'A collaborative workspace for editors. '.repeat(10).trim()
+  const draft = readWebsiteDraft('<meta name="twitter:description" content="' + details + '">', new URL('https://toolsite.com'))
+  assert.equal(draft.description, details)
+  assert.ok(draft.shortDescription && draft.shortDescription.length <= 220)
+  const filled = applyWebsiteDraft({ name: '', shortDescription: '', description: '', category: '', logoUrl: '' }, draft)
+  assert.equal(filled.description, details)
+  assert.equal(buildSubmissionDescription(filled.shortDescription, filled.description), details)
+  assert.equal(buildSubmissionDescription('Same blurb.', 'Same blurb.'), 'Same blurb.')
+  assert.equal(buildSubmissionDescription('My summary.', 'Separate details.'), 'My summary.\n\nSeparate details.')
 })
