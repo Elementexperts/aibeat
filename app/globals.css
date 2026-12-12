@@ -551,3 +551,38 @@ body:has(> main > .editorial-page) > :is(main, nav, footer, [data-site-topbar]) 
     min-width: 0;
   }
 }
+
+/* The static list remains the default for reduced motion, paused, and keyboard reading. */
+.latest-headline-copy {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .latest-headline-strip:not([data-paused='true']):not(:has(.latest-headline-link:focus-visible)) .latest-headline-viewport {
+    container-type: inline-size;
+    overflow: clip;
+  }
+  .latest-headline-strip:not([data-paused='true']):not(:has(.latest-headline-link:focus-visible)) .latest-headline-track {
+    display: flex;
+    width: max-content;
+    animation: footer-badge-loop 42s linear infinite;
+  }
+  .latest-headline-strip:not([data-paused='true']):not(:has(.latest-headline-link:focus-visible)) .latest-headline-set {
+    display: flex;
+    flex: none;
+    min-width: 100cqi;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .latest-headline-strip:not([data-paused='true']):not(:has(.latest-headline-link:focus-visible)) .latest-headline-set > li {
+    border-width: 0;
+    padding-inline: 0.875rem;
+  }
+  .latest-headline-strip:not([data-paused='true']):not(:has(.latest-headline-link:focus-visible)) .latest-headline-link {
+    white-space: nowrap;
+  }
+}
+@media (hover: hover) {
+  .latest-headline-viewport:hover .latest-headline-track {
+    animation-play-state: paused !important;
+  }
+}
