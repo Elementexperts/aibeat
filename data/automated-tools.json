@@ -1185,5 +1185,56 @@
     "logoInitials": "G",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-12T19:07:01.310Z"
+  },
+  {
+    "slug": "tiktok-song-finder",
+    "name": "TikTok Song Finder",
+    "tagline": "Identify songs and background music from public TikTok video links.",
+    "description": "TikTok Song Finder is an online tool that identifies songs featured in public TikTok videos from their URL. Users paste a video link to check the audio against a music catalog, retrieving the track title, artist, and streaming links for matched songs. Credits are charged only when a successful match is identified.",
+    "category": "AI Audio",
+    "pricing": "Paid one-time credits: $1.99 for 1 lookup, $9.99 for 10 credits, or $99.99 for 200 credits.",
+    "pricingType": "paid",
+    "pros": [
+      "Credits are only consumed when a matching song is successfully identified.",
+      "Provides direct listening links to Spotify, Apple Music, and YouTube Music."
+    ],
+    "cons": [
+      "Cannot process private, deleted, or restricted videos.",
+      "Edits like speed alterations, reverb, or loud voiceovers can prevent recognition."
+    ],
+    "websiteUrl": "https://tiktoksongfinder.org/",
+    "affiliateUrl": "https://tiktoksongfinder.org/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "TS",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-13T18:41:09.331Z"
+  },
+  {
+    "slug": "bank-statement-converter",
+    "name": "Bank Statement Converter",
+    "tagline": "Convert bank statement PDFs to Excel or CSV spreadsheets directly within your browser.",
+    "description": "Bank Statement Converter extracts transaction tables from text-selectable bank and credit card statement PDFs directly within the browser without uploading files to a remote server. It parses dates, descriptions, debits, credits, and balances into Excel or CSV formats, running an automated balance check against opening and closing balances. Paid options add multi-file batch processing, scanned statement support, and QBO/OFX export formats.",
+    "category": "Productivity",
+    "pricing": "Free tier provides 3 pages per day without an account. Paid options include a $19 one-time 200-page pack, Plus at $15/month ($150/year), and Studio at $29/month ($290/year).",
+    "pricingType": "freemium",
+    "pros": [
+      "Processes files client-side inside the browser tab without uploading data to external servers.",
+      "Performs an automatic arithmetic balance check comparing opening and closing balances with transaction sums.",
+      "Free plan allows quick single-file conversion without requiring account creation."
+    ],
+    "cons": [
+      "Free tier does not support scanned PDFs, photos, or password-protected files.",
+      "Export to QBO/OFX formats and batch file processing require paid plans."
+    ],
+    "websiteUrl": "https://bank-statement-converter.net/",
+    "affiliateUrl": "https://bank-statement-converter.net/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "BS",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-13T18:41:09.331Z"
   }
 ]
