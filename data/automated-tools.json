@@ -1107,6 +1107,7 @@
   },
   {
     "slug": "expose-ai",
+    "logoUrl": "/tool-logos/expose-ai.png",
     "name": "Expose AI",
     "tagline": "On-device AI image and video detector that checks files, links, and metadata without uploading your media.",
     "description": "Expose AI is a mobile application for iOS and Android designed to detect AI-generated and AI-edited images, videos, and GIFs directly on-device. It inspects embedded metadata and Content Credentials (C2PA) alongside built-in machine learning models to provide confidence ratings and regional heat maps without uploading files to external servers.",
@@ -1133,6 +1134,7 @@
   },
   {
     "slug": "formacv",
+    "logoUrl": "/tool-logos/formacv.png",
     "name": "FormaCV",
     "tagline": "AI CV formatting software that turns candidate inputs and transcripts into branded resumes.",
     "description": "FormaCV is an AI-powered resume formatting tool designed for recruitment agencies and staffing firms. It ingests candidate data from PDFs, Word documents, LinkedIn profiles, or call transcripts and automatically restructures the content into agency-branded CV templates. The platform includes AI role tailoring, skill matching, candidate anonymization for GDPR compliance, Model Context Protocol (MCP) support, and integrations with major applicant tracking systems.",
@@ -1159,6 +1161,7 @@
   },
   {
     "slug": "ghostminutes",
+    "logoUrl": "/tool-logos/ghostminutes.png",
     "name": "GhostMinutes",
     "tagline": "AI meeting and audio transcription tool offering speaker labels, summaries, and chat without bots joining calls.",
     "description": "GhostMinutes is an AI transcription tool that converts audio and video recordings into text with speaker labels, timestamps, and AI summaries. Rather than using an automated bot that joins live meetings, it processes uploaded audio or recordings captured through its iOS app. Users can edit transcripts, query them with AI chat, and export results in formats including TXT, DOCX, PDF, SRT, and VTT across more than 95 languages.",

@@ -5,6 +5,174 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "apisea",
+  "name": "APISea",
+  "directoryPublishedAt": "2026-12-13T15:11:31.816Z",
+  "websiteUrl": "https://apisea.ai/",
+  "affiliateUrl": "https://apisea.ai/",
+  "category": "Developer Tools",
+  "tagline": "Access multiple AI models through one API",
+  "description": "APISea lets developers route requests to different model providers using one API key. A shared prepaid balance covers usage across models. Compare the rates for each model and review how this third-party gateway handles requests before sending sensitive data.",
+  "pricing": "Prepaid usage billed by model",
+  "pricingType": "paid",
+  "pros": [
+    "Shared balance"
+  ],
+  "cons": [
+    "Model-specific pricing"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/apisea.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "happywan",
+  "name": "HappyWan",
+  "directoryPublishedAt": "2026-12-13T15:11:31.840Z",
+  "websiteUrl": "https://happywan.cool/",
+  "affiliateUrl": "https://happywan.cool/",
+  "category": "AI Video",
+  "tagline": "Guide a video with opening and closing frames",
+  "description": "HappyWan turns prompts and reference media into short videos with sound. Creators can supply the first and last frames to guide a shot, then extend the result or revise an existing clip. Available durations and resolutions depend on the selected model.",
+  "pricing": "Paid generation credits",
+  "pricingType": "paid",
+  "pros": [
+    "Frame and audio references"
+  ],
+  "cons": [
+    "Model-dependent duration limits"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/happywan.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "magi-2-ai",
+  "name": "Magi-2 AI",
+  "directoryPublishedAt": "2026-12-13T15:11:31.840Z",
+  "websiteUrl": "https://magi2ai.ai/",
+  "affiliateUrl": "https://magi2ai.ai/",
+  "category": "AI Video",
+  "tagline": "Create short videos with sound from mixed references",
+  "description": "Magi-2 AI combines text, photos and reference clips to guide motion and sound in a short scene. Its web workspace offers a choice of video models. Check the generation settings and review dialogue timing before using a clip in a finished edit.",
+  "pricing": "Paid credits with one-time purchase options",
+  "pricingType": "paid",
+  "pros": [
+    "Multiple reference formats"
+  ],
+  "cons": [
+    "Audio timing may need adjustment"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/magi-2-ai.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "nano-banana-3",
+  "name": "Nano Banana 3",
+  "directoryPublishedAt": "2026-12-13T15:11:31.840Z",
+  "websiteUrl": "https://nananobanana3.com/",
+  "affiliateUrl": "https://nananobanana3.com/",
+  "category": "AI Image",
+  "tagline": "Edit photos with text and animate selected stills",
+  "description": "Nano Banana 3 is a third-party creative workspace for generating images and revising photos with written instructions. Users can take a selected image into a video workflow without switching sites. Credit costs vary with the model and output settings.",
+  "pricing": "Introductory credits on signup and paid packs",
+  "pricingType": "freemium",
+  "pros": [
+    "Image editing and video in one workspace"
+  ],
+  "cons": [
+    "Limited introductory allowance"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/nano-banana-3.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "spritecanvas",
+  "name": "SpriteCanvas",
+  "directoryPublishedAt": "2026-12-13T15:11:31.840Z",
+  "websiteUrl": "https://spritecanvas.com",
+  "affiliateUrl": "https://spritecanvas.com",
+  "category": "Design",
+  "tagline": "Build 2D sprite sheets from a character reference",
+  "description": "SpriteCanvas helps game developers turn a prompt or reference image into character poses and movement sequences. Review the frames and export a transparent sprite sheet with a JSON atlas for use in a game engine. Check alignment and timing in the target engine.",
+  "pricing": "Free starting allowance and paid credit packs",
+  "pricingType": "freemium",
+  "pros": [
+    "Sprite sheet and JSON export"
+  ],
+  "cons": [
+    "Frames may need manual alignment"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/spritecanvas.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "appsout-mcp",
+  "name": "AppsOut MCP Connector",
+  "directoryPublishedAt": "2026-12-13T15:11:31.840Z",
+  "websiteUrl": "https://www.appsout.app/mcp",
+  "affiliateUrl": "https://www.appsout.app/mcp",
+  "category": "Developer Tools",
+  "tagline": "Research competing mobile apps from an AI assistant",
+  "description": "AppsOut MCP Connector brings mobile app market estimates, competitor ads and captured onboarding screens into compatible assistants. Teams can compare how apps introduce features and ask follow-up questions about market data. Estimates can differ from publisher figures.",
+  "pricing": "Requires an active paid AppsOut plan and available credits",
+  "pricingType": "paid",
+  "pros": [
+    "Compare onboarding screens and ads"
+  ],
+  "cons": [
+    "Requires a compatible MCP client"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/appsout-mcp.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "xcrawl",
+  "name": "XCrawl",
+  "directoryPublishedAt": "2026-12-13T15:11:31.840Z",
+  "websiteUrl": "https://www.xcrawl.ai/",
+  "affiliateUrl": "https://www.xcrawl.ai/",
+  "category": "Developer Tools",
+  "tagline": "Convert web pages into Markdown or structured JSON",
+  "description": "XCrawl provides an API for extracting page content and crawling linked pages for search and AI applications. Developers can test requests in a playground before integrating them into an application. Check source permissions and validate extracted fields before indexing results.",
+  "pricing": "Free starter credits and paid usage options",
+  "pricingType": "freemium",
+  "pros": [
+    "Markdown and JSON output"
+  ],
+  "cons": [
+    "Extraction quality varies by page"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "X",
+  "logoUrl": "/tool-logos/xcrawl.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "ai-cmo",
   "name": "AI CMO",
   "directoryPublishedAt": "2026-12-12T04:09:20.000Z",
