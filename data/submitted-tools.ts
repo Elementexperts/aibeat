@@ -5,6 +5,294 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "aigentcandor",
+  "name": "AIgentCandor",
+  "directoryPublishedAt": "2026-12-14T04:48:35.433Z",
+  "websiteUrl": "https://aigentcandor.com/measurement.html",
+  "affiliateUrl": "https://aigentcandor.com/measurement.html",
+  "category": "Marketing",
+  "tagline": "Check which business facts AI assistants can find",
+  "description": "AIgentCandor compares answers from AI models with facts supplied by a business. The service identifies missing details and helps publish a structured profile for a second round of checks.",
+  "pricing": "Free homepage check and paid implementation",
+  "pricingType": "freemium",
+  "pros": [
+    "Before and after comparisons"
+  ],
+  "cons": [
+    "Results depend on the models tested"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/aigentcandor.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "booklierai",
+  "name": "BooklierAI",
+  "directoryPublishedAt": "2026-12-14T04:48:35.452Z",
+  "websiteUrl": "https://booklierai.com",
+  "affiliateUrl": "https://booklierai.com",
+  "category": "Writing",
+  "tagline": "Draft and format ebooks and paperbacks",
+  "description": "BooklierAI helps authors expand an idea into chapters and revise the manuscript in a browser. Authors can prepare EPUB files, print PDFs and draft metadata for bookstore listings.",
+  "pricing": "Free starter credits and paid options",
+  "pricingType": "freemium",
+  "pros": [
+    "Digital and print formats"
+  ],
+  "cons": [
+    "Manuscripts still need editorial review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/booklierai.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "cadcraft",
+  "name": "CADCraft",
+  "directoryPublishedAt": "2026-12-14T04:48:35.452Z",
+  "websiteUrl": "https://cadcraft.io/",
+  "affiliateUrl": "https://cadcraft.io/",
+  "category": "Design",
+  "tagline": "Draw 2D plans with an optional AI assistant",
+  "description": "CADCraft combines browser drafting tools with a drawing assistant. Users can create and edit geometry on a canvas, then inspect dimensions and adjust the drawing manually.",
+  "pricing": "Free browser drafting with optional AI features",
+  "pricingType": "freemium",
+  "pros": [
+    "Manual drawing controls"
+  ],
+  "cons": [
+    "Check dimensions before fabrication"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/cadcraft.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "capafy-ai",
+  "name": "Capafy AI",
+  "directoryPublishedAt": "2026-12-14T04:48:35.452Z",
+  "websiteUrl": "https://capafyai.io/",
+  "affiliateUrl": "https://capafyai.io/",
+  "category": "AI Video",
+  "tagline": "Animate still images and generate video from prompts",
+  "description": "Capafy AI offers image and video models in one workspace. Creators can provide reference images and choose supported clip lengths and resolutions before checking the generation cost.",
+  "pricing": "Paid credit packs and plans",
+  "pricingType": "paid",
+  "pros": [
+    "Cost preview"
+  ],
+  "cons": [
+    "Settings vary by model"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/capafy-ai.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "hackrouter",
+  "name": "Hackrouter",
+  "directoryPublishedAt": "2026-12-14T04:48:35.452Z",
+  "websiteUrl": "https://hackrouter.ai/",
+  "affiliateUrl": "https://hackrouter.ai/",
+  "category": "Developer Tools",
+  "tagline": "Route model requests through a compatible API",
+  "description": "Hackrouter is a third-party gateway for applications using OpenAI or Anthropic API formats. Developers can compare models and track usage through a shared prepaid account.",
+  "pricing": "Free introductory credit and paid top-ups",
+  "pricingType": "freemium",
+  "pros": [
+    "Shared billing"
+  ],
+  "cons": [
+    "Review gateway data handling before use"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/hackrouter.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "kling4-5",
+  "name": "Kling4-5.io",
+  "directoryPublishedAt": "2026-12-14T04:48:35.452Z",
+  "websiteUrl": "https://kling4-5.io/",
+  "affiliateUrl": "https://kling4-5.io/",
+  "category": "AI Video",
+  "tagline": "Generate short clips with Kling v4 and explore the 4.5 preview",
+  "description": "Kling4-5.io is an independent video workspace. Its v4 workflow accepts prompts, reference images or start and end frames to guide clips with sound. The site labels Kling 4.5 as a preview.",
+  "pricing": "Paid generation credits",
+  "pricingType": "paid",
+  "pros": [
+    "Multiple reference inputs"
+  ],
+  "cons": [
+    "Version 4.5 is preview only"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "K",
+  "logoUrl": "/tool-logos/kling4-5.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "kuotia",
+  "name": "Kuotia",
+  "directoryPublishedAt": "2026-12-14T04:48:35.452Z",
+  "websiteUrl": "https://kuotia.com/servidor-mcp/",
+  "affiliateUrl": "https://kuotia.com/servidor-mcp/",
+  "category": "Developer Tools",
+  "tagline": "Look up Spanish tax deadlines through an MCP client",
+  "description": "Kuotia provides public tools for AI assistants used by self-employed workers in Spain. Users can look up filing dates, estimate contributions and find guides with sources. Check figures against current official guidance.",
+  "pricing": "Free public MCP tools",
+  "pricingType": "freemium",
+  "pros": [
+    "Source links for further reading"
+  ],
+  "cons": [
+    "Estimates depend on individual circumstances"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "K",
+  "logoUrl": "/tool-logos/kuotia.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "neon-blue",
+  "name": "Neon Blue",
+  "directoryPublishedAt": "2026-12-14T04:48:35.453Z",
+  "websiteUrl": "https://neonblue.ai",
+  "affiliateUrl": "https://neonblue.ai",
+  "category": "Marketing",
+  "tagline": "Test product and pricing ideas with simulated audiences",
+  "description": "Neon Blue uses interviews and surveys to model customer segments. Teams can compare reactions to prices, creative concepts and interface changes, then investigate questions in follow-up interviews.",
+  "pricing": "Paid service with pricing on request",
+  "pricingType": "paid",
+  "pros": [
+    "Segment comparisons"
+  ],
+  "cons": [
+    "Simulations cannot establish actual demand"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/neon-blue.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "omophub",
+  "name": "OMOPHub",
+  "directoryPublishedAt": "2026-12-14T04:48:35.453Z",
+  "websiteUrl": "https://omophub.com",
+  "affiliateUrl": "https://omophub.com",
+  "category": "Developer Tools",
+  "tagline": "Search and map medical terminology through an API",
+  "description": "OMOPHub helps developers find standard concepts and compare codes across vocabularies such as LOINC and RxNorm. An MCP server makes terminology lookup available to compatible assistants.",
+  "pricing": "Free plan with monthly API limits and paid options",
+  "pricingType": "freemium",
+  "pros": [
+    "Cross-vocabulary search"
+  ],
+  "cons": [
+    "Mappings require domain review"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/omophub.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "seedance2-5-io",
+  "name": "Seedance 2.5 (seedance2-5.io)",
+  "directoryPublishedAt": "2026-12-14T04:48:35.453Z",
+  "websiteUrl": "https://seedance2-5.io/",
+  "affiliateUrl": "https://seedance2-5.io/",
+  "category": "AI Video",
+  "tagline": "Plan short videos with prompts and storyboards",
+  "description": "Seedance 2.5 is an independent workspace for creating short clips from scene descriptions and reference images. Creators can check framing and timing in a draft before choosing a higher resolution render.",
+  "pricing": "Free starter credits and paid generation",
+  "pricingType": "freemium",
+  "pros": [
+    "Storyboard guidance"
+  ],
+  "cons": [
+    "Final renders consume credits"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/seedance2-5-io.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "synklarity",
+  "name": "SynKlarity",
+  "directoryPublishedAt": "2026-12-14T04:48:35.453Z",
+  "websiteUrl": "https://www.1cfo.ai/synklarity/predictive",
+  "affiliateUrl": "https://www.1cfo.ai/synklarity/predictive",
+  "category": "Business",
+  "tagline": "Model cash flow over the next thirteen weeks",
+  "description": "SynKlarity from 1CFO uses historical financial data to forecast revenue, expenses and cash balances. Teams can review projected shortfalls and compare assumptions before making spending decisions.",
+  "pricing": "Paid service by proposal with a free assessment",
+  "pricingType": "paid",
+  "pros": [
+    "Cash flow alerts"
+  ],
+  "cons": [
+    "Forecasts depend on historical data"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/synklarity.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "launchmeme",
+  "name": "LaunchMeme",
+  "directoryPublishedAt": "2026-12-14T04:48:35.453Z",
+  "websiteUrl": "https://www.launchme.me",
+  "affiliateUrl": "https://www.launchme.me",
+  "category": "Marketing",
+  "tagline": "Create memes for a product launch",
+  "description": "LaunchMeme helps founders turn a software pitch into AI-generated memes and share their launch with a community. Weekly competitions give visitors a way to discover and vote on submissions.",
+  "pricing": "Free meme creation",
+  "pricingType": "free",
+  "pros": [
+    "Community voting"
+  ],
+  "cons": [
+    "Exposure depends on audience participation"
+  ],
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/launchmeme.png",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "apisea",
   "name": "APISea",
   "directoryPublishedAt": "2026-12-13T15:11:31.816Z",

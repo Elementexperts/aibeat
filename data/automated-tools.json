@@ -1188,6 +1188,7 @@
   },
   {
     "slug": "tiktok-song-finder",
+    "logoUrl": "/tool-logos/tiktok-song-finder.png",
     "name": "TikTok Song Finder",
     "tagline": "Identify songs and background music from public TikTok video links.",
     "description": "TikTok Song Finder is an online tool that identifies songs featured in public TikTok videos from their URL. Users paste a video link to check the audio against a music catalog, retrieving the track title, artist, and streaming links for matched songs. Credits are charged only when a successful match is identified.",
@@ -1213,6 +1214,7 @@
   },
   {
     "slug": "bank-statement-converter",
+    "logoUrl": "/tool-logos/bank-statement-converter.png",
     "name": "Bank Statement Converter",
     "tagline": "Convert bank statement PDFs to Excel or CSV spreadsheets directly within your browser.",
     "description": "Bank Statement Converter extracts transaction tables from text-selectable bank and credit card statement PDFs directly within the browser without uploading files to a remote server. It parses dates, descriptions, debits, credits, and balances into Excel or CSV formats, running an automated balance check against opening and closing balances. Paid options add multi-file batch processing, scanned statement support, and QBO/OFX export formats.",
