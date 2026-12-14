@@ -66,6 +66,16 @@ export default function ForFoundersPage() {
         secondaryLabel="Compare Promotion Options"
       />
 
+      <section className="site-shell pt-8" aria-labelledby="manage-existing-listing">
+        <div className="premium-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="manage-existing-listing" className="text-lg font-bold text-white">Already listed on AIBeat?</h2>
+            <p className="mt-1 text-sm text-slate-300">Find your published page, request ownership review, or suggest a correction.</p>
+          </div>
+          <Link href="/claim" className="shrink-0 text-sm font-semibold text-cyan-200 underline underline-offset-4">Open listing workspace</Link>
+        </div>
+      </section>
+
       <section className="site-shell py-16">
         <div className="grid gap-4 md:grid-cols-4">
           {PATHS.map(({ icon: Icon, title, body }) => (
