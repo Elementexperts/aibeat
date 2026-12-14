@@ -48,6 +48,14 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://macapp.directory/apps/aibeat?ref=badge',
+    label: 'Listed on macapp.directory',
+    src: 'https://macapp.directory/badge/listed-light.svg',
+    width: 208,
+    height: 54,
+    tone: 'light',
+  },
+  {
     href: 'https://peerpush.com/p/aibeat',
     label: 'AIBeat on PeerPush',
     src: 'https://peerpush.com/p/aibeat/badge.png',
