@@ -1238,5 +1238,82 @@
     "logoInitials": "BS",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-13T18:41:09.331Z"
+  },
+  {
+    "slug": "hum-to-search",
+    "name": "hum to search",
+    "tagline": "Identify songs by humming, singing, whistling, or uploading an audio recording.",
+    "description": "Hum to Search is a music identification web tool that helps users find songs by humming, singing, whistling, or playing recorded audio clips. It analyzes melodic contours and audio samples through the browser or uploaded files to provide title, artist, and candidate song matches without permanently storing the audio recordings.",
+    "category": "AI Audio",
+    "pricing": "First search is free; additional searches require credit packs.",
+    "pricingType": "freemium",
+    "pros": [
+      "Supports multiple input methods including humming, whistling, and audio file uploads",
+      "Does not store user audio recordings in its database"
+    ],
+    "cons": [
+      "Requires a continuous audio sample of at least 6 to 12 seconds",
+      "Returns possible match candidates rather than guaranteed exact matches"
+    ],
+    "websiteUrl": "https://humtosearch.dev/",
+    "affiliateUrl": "https://humtosearch.dev/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "HT",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-14T20:16:16.813Z"
+  },
+  {
+    "slug": "coloringpage-ai",
+    "name": "ColoringPage AI",
+    "tagline": "Generate printable black-and-white coloring pages and book interiors from text prompts or photos.",
+    "description": "ColoringPage AI creates printable black-and-white coloring sheets and book interiors from text prompts or uploaded photographs. It supports multiple art styles, aspect ratios, and export formats including PNG, SVG, and A4 or US Letter PDFs. The platform also includes a free browser-based name outline generator, ready-to-print curated themes, an AI colorizer, and print-ready multi-page book interior exports.",
+    "category": "AI Image",
+    "pricing": "Free tier with 2 guest trials and daily library downloads; paid annual subscriptions start at $5/month ($60/year) for 100 monthly credits.",
+    "pricingType": "freemium",
+    "pros": [
+      "Generates clean black-and-white line art from text prompts and uploaded photos",
+      "Exports to print-ready A4 and US Letter PDFs, PNG, and SVG vector files",
+      "Offers free in-browser name coloring sheets and downloadable library pages"
+    ],
+    "cons": [
+      "Monthly subscription credits expire at the end of each billing cycle",
+      "Commercial rights require an active paid subscription"
+    ],
+    "websiteUrl": "https://coloringpage.dev/",
+    "affiliateUrl": "https://coloringpage.dev/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "CA",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-14T20:16:16.813Z"
+  },
+  {
+    "slug": "photo-background-changer",
+    "name": "Photo Background Changer",
+    "tagline": "Change photo backgrounds using AI text prompts, preset scenes, or solid colors",
+    "description": "Photo Background Changer is an online tool that replaces image backgrounds while preserving the primary subject, such as a person, pet, or product. Users can describe a new scene in words, select from preset scenes, pick solid colors, or blur and clean the existing backdrop. It also includes an in-browser portrait background removal feature that exports transparent PNGs.",
+    "category": "AI Image",
+    "pricing": "Free portrait cutouts and 1 free AI edit; paid credit packs start at $5 for 10 edits up to $24 for 80 edits",
+    "pricingType": "freemium",
+    "pros": [
+      "Transparent PNG portrait cutout runs locally in the browser for free without sign-up",
+      "Pay-as-you-go credit packs with no recurring subscription requirements",
+      "Credits are refunded automatically if an edit fails"
+    ],
+    "cons": [
+      "Only one free AI background generation edit is provided before credits are required",
+      "Free in-browser background removal is optimized primarily for portraits rather than products or pets"
+    ],
+    "websiteUrl": "https://photo-background-changer.com/",
+    "affiliateUrl": "https://photo-background-changer.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "PB",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-14T20:16:16.813Z"
   }
 ]
