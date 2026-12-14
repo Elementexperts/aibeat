@@ -5,6 +5,224 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "ai-trading-bot",
+  "name": "AI Trading Bot",
+  "websiteUrl": "https://aitradingbotapp.com",
+  "affiliateUrl": "https://aitradingbotapp.com",
+  "category": "Finance",
+  "tagline": "Review rule-based gold signals on Android",
+  "description": "AI Trading Bot displays gold trading setups with entry levels, stops and targets. The provider describes rule-based signals and does not execute trades or hold funds. Signals can be wrong and trading can result in losses.",
+  "pricing": "Free Android download",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-trading-bot.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.072Z",
+  "pros": [
+    "Shows risk levels"
+  ],
+  "cons": [
+    "No trade execution"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "attractivenesstest",
+  "name": "AttractivenessTest",
+  "websiteUrl": "https://attractivenesstest.dev/",
+  "affiliateUrl": "https://attractivenesstest.dev/",
+  "category": "Lifestyle",
+  "tagline": "Explore facial geometry and style previews for adults",
+  "description": "AttractivenessTest uses a portrait to estimate facial proportions and eye shape. Its free test presents a score range, while optional AI reports and styling previews use credits. Scores reflect the site’s own criteria and cannot objectively measure attractiveness.",
+  "pricing": "Free basic test and paid report credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/attractivenesstest.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.086Z",
+  "pros": [
+    "Optional style previews"
+  ],
+  "cons": [
+    "For adults aged 18 and over"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "jevjob",
+  "name": "JevJob",
+  "websiteUrl": "https://jevjob.io/",
+  "affiliateUrl": "https://jevjob.io/",
+  "category": "Productivity",
+  "tagline": "Compare a resume with US technology job requirements",
+  "description": "JevJob matches English resumes to job descriptions and highlights evidence for each match. Candidates can review suggested changes and prepare applications. Check the accuracy of generated wording before submitting a resume.",
+  "pricing": "Free usage with additional paid allowances",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "J",
+  "logoUrl": "/tool-logos/jevjob.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.086Z",
+  "pros": [
+    "Evidence for job matches"
+  ],
+  "cons": [
+    "English resume support"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "kitline",
+  "name": "Kitline",
+  "websiteUrl": "https://kitline.zombieitservices.com",
+  "affiliateUrl": "https://kitline.zombieitservices.com",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Prepare freelance quotes, invoices and day rates",
+  "description": "Kitline collects small utilities for freelance client work. Users can draft a quote, prepare invoice text and estimate a day rate. Individual utilities can be unlocked separately and an account lets customers access purchases across devices.",
+  "pricing": "Paid individual unlocks and seat options",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "K",
+  "logoUrl": "/tool-logos/kitline.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.086Z",
+  "pros": [
+    "Separate tool purchases"
+  ],
+  "cons": [
+    "Free account does not unlock all tools"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "openany",
+  "name": "OpenAny",
+  "websiteUrl": "https://openany.si",
+  "affiliateUrl": "https://openany.si",
+  "category": "Developer Tools",
+  "tagline": "Connect agents to models and data services through one gateway",
+  "description": "OpenAny routes requests from applications and AI agents through a shared API key and balance. Developers can connect through MCP or APIs and compare service rates. Review the data policies of each connected provider before sharing sensitive inputs.",
+  "pricing": "Paid usage with service-specific rates",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/openany.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.086Z",
+  "pros": [
+    "API and MCP access"
+  ],
+  "cons": [
+    "Costs vary across providers"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "singmylyrics",
+  "name": "SingMyLyrics",
+  "websiteUrl": "https://singmylyrics.com/",
+  "affiliateUrl": "https://singmylyrics.com/",
+  "category": "AI Audio",
+  "tagline": "Turn original lyrics into a song and preview the result",
+  "description": "SingMyLyrics creates a song from lyrics or a short idea. Writers can choose a musical style and voice, listen in the browser and download audio. Check the credit cost for your selected quality before generating.",
+  "pricing": "Free starter credits and paid packs",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/singmylyrics.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.086Z",
+  "pros": [
+    "Voice and style controls"
+  ],
+  "cons": [
+    "Higher quality options require more credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "tenmiki",
+  "name": "Tenmiki",
+  "websiteUrl": "https://tenmiki.com/",
+  "affiliateUrl": "https://tenmiki.com/",
+  "category": "Lifestyle",
+  "tagline": "Explore Chinese astrology charts with optional AI readings",
+  "description": "Tenmiki calculates BaZi and Zi Wei Dou Shu charts from birth details. Visitors can explore chart sections and request AI interpretations. The readings are intended for personal reflection and have no established predictive validity.",
+  "pricing": "Free charts and optional paid readings",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/tenmiki.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.086Z",
+  "pros": [
+    "Two chart traditions"
+  ],
+  "cons": [
+    "Interpretations are subjective"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "typechart",
+  "name": "TypeChart",
+  "websiteUrl": "https://typechart.net",
+  "affiliateUrl": "https://typechart.net",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Compare type matchups and shared team weaknesses",
+  "description": "TypeChart is an unofficial Pokémon reference for checking strengths, weaknesses and resistances. Visitors can combine two types, look for common vulnerabilities across a team and share the result without registering.",
+  "pricing": "Free without signup",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/typechart.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.087Z",
+  "pros": [
+    "Dual-type comparisons"
+  ],
+  "cons": [
+    "Matchups alone do not predict battle outcomes"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "emaildj",
+  "name": "EmailDJ",
+  "websiteUrl": "https://www.emaildj.com/",
+  "affiliateUrl": "https://www.emaildj.com/",
+  "category": "Productivity",
+  "tagline": "Track client decisions and outstanding replies in email",
+  "description": "EmailDJ helps consultants identify tasks, promises and approvals in client correspondence. It connects to supported email accounts and offers plans with included AI access or a user-supplied model key. Review requested mailbox permissions before connecting.",
+  "pricing": "Paid plans with a seven-day trial",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "E",
+  "logoUrl": "/tool-logos/emaildj.png",
+  "directoryPublishedAt": "2026-12-14T12:47:15.087Z",
+  "pros": [
+    "Client follow-up tracking"
+  ],
+  "cons": [
+    "Requires mailbox access"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "photo2text",
   "name": "Photo2Text",
   "websiteUrl": "https://photo2text.online/",
