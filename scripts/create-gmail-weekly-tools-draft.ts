@@ -8,6 +8,7 @@ loadEnv({ path: '.env.local', quiet: true })
 async function main() {
   const slugs = process.env.WEEKLY_TOOL_SLUGS?.split(',').map((slug) => slug.trim()).filter(Boolean)
   const newsletter = buildWeeklyToolsNewsletter({ slugs })
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'batch=' + newsletter.key + '\n')
   const selection = newsletter.selectedTools.map((tool) => tool.slug).join(', ')
   console.log(`Weekly tools selection: ${selection}`)
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Weekly tools selection\n\n${newsletter.selectedTools.map((tool) => `- ${tool.name} (${tool.slug})`).join('\n')}\n\n`)

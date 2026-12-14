@@ -129,7 +129,7 @@ async function findExistingDraft(accessToken: string, newsletterKey: string, fet
       if (response.status === 404) continue // A draft can be deleted while scanning.
       if (!response.ok) throw new Error(`Gmail draft inspection failed (${response.status}).`)
       const detail = await response.json() as { message?: { payload?: { headers?: Array<{ name?: string; value?: string }> } } }
-      const match = detail.message?.payload?.headers?.some((header) => header.name?.toLowerCase() === 'x-aibeat-newsletter-key' && (header.value === newsletterKey || (matchLegacySuffix && header.value?.startsWith(`${newsletterKey}-`))))
+      const match = detail.message?.payload?.headers?.some((header) => header.name?.toLowerCase() === 'x-aibeat-newsletter-key' && (header.value === newsletterKey || (matchLegacySuffix && !newsletterKey.startsWith('aibeat-weekly-tools-') && header.value?.startsWith(`${newsletterKey}-`))))
       if (match) return draft.id
       // Migrate earlier weekly outreach drafts without creating another message.
       const headers = detail.message?.payload?.headers || []

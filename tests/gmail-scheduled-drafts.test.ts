@@ -6,7 +6,7 @@ import { parseDailyManualLeads } from '../lib/daily-manual-outreach-leads'
 import { buildGenericMimeMessage, createGmailDraft, validateWeeklyReviewRecipient } from '../lib/gmail-newsletter-draft'
 import { buildOutreachDraft } from '../lib/gmail-outreach-drafts'
 import { buildWeeklyToolsNewsletter, PICTORY_PARTNER_HTML, selectWeeklyTools } from '../lib/weekly-tools-newsletter'
-import type { Tool } from '../lib/data'
+import { TOOLS, type Tool } from '../lib/data'
 
 function tool(index: number): Tool {
   return { slug: `tool-${index}`, name: `Tool ${index}`, tagline: `Useful workflow ${index}`, description: '', category: 'AI Tools', logo: '#000', logoInitials: 'T', logoUrl: `https://example.com/${index}.png`, rating: 4, pricing: 'Free', pricingType: 'free', affiliateUrl: `https://tool${index}.example`, websiteUrl: `https://tool${index}.example`, featured: true, pros: [], cons: [], alternatives: [] }
@@ -35,10 +35,10 @@ test('Delibora replaces the partner slot through December 8 UTC+5 before Clemta 
 test('Clemta has one separately keyed sponsored issue with untracked links', () => {
   const tools = Array.from({ length: 8 }, (_, i) => tool(i + 1))
   const prior = buildWeeklyToolsNewsletter({ tools, now: new Date('2026-12-08T18:59:59.999Z') })
-  assert.equal(prior.key, 'aibeat-weekly-tools-2026-W50')
+  assert.match(prior.key, /^aibeat-weekly-tools-2026-W50-[a-f0-9]{24}$/)
   for (const date of ['2026-12-08T19:00:00Z', '2026-12-11T16:00:00Z', '2026-12-13T18:59:59.999Z']) {
     const n = buildWeeklyToolsNewsletter({ tools, now: new Date(date) })
-    assert.equal(n.key, 'aibeat-weekly-tools-clemta-2026-12-11')
+    assert.match(n.key, /^aibeat-weekly-tools-clemta-2026-12-11-2026-W5[01]-[a-f0-9]{24}$/)
     assert.notEqual(n.key, prior.key)
     assert.match(n.subject, /and Clemta$/)
     assert.match(n.html, /images\/partners\/clemta\/icon-blue.png/)
@@ -148,10 +148,22 @@ test('weekly tool images use absolute URLs and copy does not invent launch dates
 })
 
 
-test('rerunning this week updates the existing draft, including a legacy slug-suffixed key', async () => {
-  for (const suffix of ['', '-old-tool-selection']) {
+test('batch identity follows the selected set and ISO week, preserving display order', () => {
+  const slugs = selectWeeklyTools().map(t => t.slug)
+  const build = (selection: string[], day = 14) => buildWeeklyToolsNewsletter({ slugs: selection, now: new Date(Date.UTC(2026, 11, day)) })
+  const original = build(slugs)
+  const reversed = build([...slugs].reverse(), 18)
+  assert.equal(original.key, reversed.key)
+  assert.deepEqual(reversed.selectedTools.map(t => t.slug), [...slugs].reverse())
+  assert.notEqual(original.key, build(slugs, 21).key)
+  const replacement = TOOLS.find(t => !slugs.includes(t.slug))!
+  assert.notEqual(original.key, build([replacement.slug, ...slugs.slice(1)]).key)
+})
+
+test('only an exact weekly batch updates a draft, preserving other and legacy drafts', async () => {
+  const key = buildWeeklyToolsNewsletter({ now: new Date('2026-09-11') }).key
+  for (const stored of [key, key + '-other', key.slice(0, -25), key.slice(0, -24) + 'another-batch']) {
     const calls: Array<{ url: string; init?: RequestInit }> = []
-    const key = 'aibeat-weekly-tools-2026-W37'
     const result = await createGmailDraft({ suppression: allowMarketing,
       message: { key, to: 'hello@aibeat.dev', subject: 'Updated tools', plainText: 'Astrea and Sistava', html: '<p>Astrea and Sistava</p>' },
       config: { clientId: 'client', clientSecret: 'secret', refreshToken: 'refresh', to: 'hello@aibeat.dev', fromEmail: 'hello@aibeat.dev' },
@@ -160,14 +172,15 @@ test('rerunning this week updates the existing draft, including a legacy slug-su
         calls.push({ url: String(url), init })
         if (String(url).includes('oauth2')) return Response.json({ access_token: 'token' })
         if (String(url).includes('/drafts?')) return String(url).includes('pageToken=next') ? Response.json({ drafts: [{ id: 'existing' }] }) : Response.json({ drafts: [], nextPageToken: 'next' })
+        if (init?.method === 'POST') return Response.json({ id: 'new' })
         if (init?.method === 'PUT') return Response.json({ id: 'existing' })
-        return Response.json({ message: { payload: { headers: [{ name: 'X-AIBeat-Newsletter-Key', value: key + suffix }] } } })
+        return Response.json({ message: { payload: { headers: [{ name: 'X-AIBeat-Newsletter-Key', value: stored }] } } })
       },
     })
-    assert.equal(result.created, false)
+    assert.equal(result.created, stored !== key)
     assert.equal(result.duplicate, false)
-    assert.equal(calls.at(-1)?.init?.method, 'PUT')
-    assert.match(calls.at(-1)!.url, /drafts\/existing$/)
+    assert.equal(calls.at(-1)?.init?.method, stored === key ? 'PUT' : 'POST')
+    assert.match(calls.at(-1)!.url, stored === key ? /drafts\/existing$/ : /drafts$/)
     assert.ok(calls.every(({ url }) => !url.includes('/send')))
     const mime = Buffer.from(JSON.parse(String(calls.at(-1)?.init?.body)).message.raw, 'base64url').toString()
     assert.match(mime, /Subject: =\?UTF-8/)
