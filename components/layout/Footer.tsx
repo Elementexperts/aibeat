@@ -48,6 +48,14 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://builtbyindies.com/products/aibeat?utm_source=badge&utm_medium=embed&utm_campaign=live',
+    label: 'BuiltByIndies',
+    src: 'https://builtbyindies.com/badge/9d2d2aac-ad9e-48d2-b3a9-008db34f2f2d.svg',
+    width: 250,
+    height: 60,
+    tone: 'light',
+  },
+  {
     href: 'https://macapp.directory/apps/aibeat?ref=badge',
     label: 'Listed on macapp.directory',
     src: 'https://macapp.directory/badge/listed-light.svg',
