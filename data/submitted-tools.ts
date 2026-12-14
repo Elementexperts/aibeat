@@ -5,6 +5,81 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "noomi",
+  "name": "Noomi",
+  "websiteUrl": "https://noomi.travel",
+  "affiliateUrl": "https://noomi.travel",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "directoryPublishedAt": "2026-12-14T06:02:28.624Z",
+  "tagline": "Compare pocket Wi-Fi rentals and travel eSIMs",
+  "description": "Noomi rents a portable hotspot that doubles as a power bank. Travelers can also choose an eSIM delivered by email. Check coverage for your destination, device compatibility and rental return arrangements before booking.",
+  "pricing": "Paid hotspot rentals and eSIM plans",
+  "pricingType": "paid",
+  "logoUrl": "/tool-logos/noomi.png",
+  "logo": "#6366f1",
+  "logoInitials": "N",
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "pros": [
+    "Portable charging and connectivity"
+  ],
+  "cons": [
+    "Coverage varies by destination"
+  ]
+},
+{
+  "slug": "slowed-and-reverb",
+  "name": "Slowed and Reverb",
+  "websiteUrl": "https://slowed-and-reverb.com",
+  "affiliateUrl": "https://slowed-and-reverb.com",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "directoryPublishedAt": "2026-12-14T06:02:29.186Z",
+  "tagline": "Adjust speed, pitch and reverb on a song in your browser",
+  "description": "Open an audio file, choose a preset or adjust the effects yourself, then preview the mix and export it as a WAV file. The site describes local browser processing without an account. Use recordings you have permission to edit.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logoUrl": "/tool-logos/slowed-and-reverb.png",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "pros": [
+    "Full-track WAV export"
+  ],
+  "cons": [
+    "Input size limits apply"
+  ]
+},
+{
+  "slug": "opt-pulse",
+  "name": "OPT Pulse",
+  "websiteUrl": "https://www.optpulse.org/",
+  "affiliateUrl": "https://www.optpulse.org/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "directoryPublishedAt": "2026-12-14T06:02:29.698Z",
+  "tagline": "Compare community-reported OPT and STEM OPT processing timelines",
+  "description": "OPT Pulse collects processing dates shared by applicants and offers case lookup and estimated decision dates. Community reports can be incomplete. This independent website cannot predict an individual outcome or replace official USCIS case updates.",
+  "pricing": "Free tracker with optional paid reports",
+  "pricingType": "freemium",
+  "logoUrl": "/tool-logos/opt-pulse.png",
+  "logo": "#6366f1",
+  "logoInitials": "O",
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "pros": [
+    "Community timeline comparisons"
+  ],
+  "cons": [
+    "Estimates are unofficial"
+  ]
+},
+{
   "slug": "aigentcandor",
   "name": "AIgentCandor",
   "directoryPublishedAt": "2026-12-14T04:48:35.433Z",
