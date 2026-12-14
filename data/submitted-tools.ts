@@ -5,6 +5,103 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "photo2text",
+  "name": "Photo2Text",
+  "websiteUrl": "https://photo2text.online/",
+  "affiliateUrl": "https://photo2text.online/",
+  "category": "Productivity",
+  "tagline": "Extract editable English, Urdu and Arabic text from images",
+  "description": "Photo2Text uses optical character recognition to turn screenshots, scans and photos into text you can copy. The site describes browser-based processing without registration. Check names, numbers and mixed-language passages against the source before reusing them.",
+  "pricing": "Free without signup",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "PT",
+  "logoUrl": "/tool-logos/photo2text.png",
+  "directoryPublishedAt": "2026-12-14T07:03:19.635Z",
+  "pros": [
+    "Supports right-to-left scripts"
+  ],
+  "cons": [
+    "Image quality affects recognition"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "eight-tools",
+  "name": "eight.tools",
+  "websiteUrl": "https://eight.tools",
+  "affiliateUrl": "https://eight.tools",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Discover eight indie launches and vote for a daily winner",
+  "description": "eight.tools presents eight indie websites and apps each day. Visitors can browse the launch lineup and vote without creating an account. Founders can submit a project for review. The daily result reflects visitor votes.",
+  "pricing": "Free browsing and voting with optional paid submission upgrades",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "8",
+  "logoUrl": "/tool-logos/eight-tools.png",
+  "directoryPublishedAt": "2026-12-14T07:03:19.658Z",
+  "pros": [
+    "Daily selection of indie projects"
+  ],
+  "cons": [
+    "Limited daily launch slots"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "onekdp",
+  "name": "OneKDP",
+  "websiteUrl": "https://onekdp.com/",
+  "affiliateUrl": "https://onekdp.com/",
+  "category": "Writing",
+  "tagline": "Prepare editable book interiors and matching covers",
+  "description": "OneKDP helps authors draft and edit book pages, size a paperback cover around the final page count and prepare a Kindle front cover. Authors can use layout calculators separately from AI generation. Check the print proof and publishing requirements before uploading files.",
+  "pricing": "Free editing and export tools with paid AI generation credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "OK",
+  "logoUrl": "/tool-logos/onekdp.png",
+  "directoryPublishedAt": "2026-12-14T07:03:19.658Z",
+  "pros": [
+    "Print and ebook cover workflows"
+  ],
+  "cons": [
+    "Generated content needs editorial review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "cartoonvideoai",
+  "name": "CartoonVideoAI",
+  "websiteUrl": "https://cartoonvideoai.com/",
+  "affiliateUrl": "https://cartoonvideoai.com/",
+  "category": "AI Video",
+  "tagline": "Turn a story idea into editable cartoon scenes",
+  "description": "CartoonVideoAI breaks a short idea or script into scenes that creators can revise before generating images or clips. A sample storyboard shows the workflow without signing in. The editor displays generation costs before confirmation.",
+  "pricing": "Free drafting and demo with credit-based generation",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "CV",
+  "logoUrl": "/tool-logos/cartoonvideoai.png",
+  "directoryPublishedAt": "2026-12-14T07:03:19.658Z",
+  "pros": [
+    "Scene-by-scene editing"
+  ],
+  "cons": [
+    "New scene images and video consume credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "noomi",
   "name": "Noomi",
   "websiteUrl": "https://noomi.travel",
