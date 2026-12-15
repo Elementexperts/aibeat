@@ -5,6 +5,496 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "mojisuu",
+  "name": "Mojisuu Character Counter",
+  "websiteUrl": "https://mojisuu.app/",
+  "affiliateUrl": "https://mojisuu.app/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Count Japanese characters and manuscript pages",
+  "description": "Mojisuu counts characters, lines and paragraphs as you type. Writers can check byte limits and estimate how many Japanese manuscript pages a draft fills.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mojisuu.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.726Z",
+  "pros": [
+    "Live byte counts"
+  ],
+  "cons": [
+    "Does not proofread text"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "topkaroge",
+  "name": "TopKaroge",
+  "websiteUrl": "https://topkaroge.in",
+  "affiliateUrl": "https://topkaroge.in",
+  "category": "Education",
+  "tagline": "Practice Indian school maths with worked examples",
+  "description": "TopKaroge pairs NCERT and Exemplar maths lessons with handwritten notes and practice questions. Paid courses include AI study support and access to a teacher on request.",
+  "pricing": "Free lessons and paid courses",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/topkaroge.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Worked examples"
+  ],
+  "cons": [
+    "AI help requires a course"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "solveacross",
+  "name": "SolveAcross",
+  "websiteUrl": "https://solveacross.com",
+  "affiliateUrl": "https://solveacross.com",
+  "category": "Education",
+  "tagline": "Find maths tuition for international exams",
+  "description": "SolveAcross offers English-language maths lessons for IB, IGCSE, A Level and other exams. Paid programmes combine live teaching with AI study support between classes.",
+  "pricing": "Free lessons and paid tuition",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/solveacross.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Exam-specific lessons"
+  ],
+  "cons": [
+    "Classes are taught in English"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "acavya",
+  "name": "ACAVYA",
+  "websiteUrl": "https://acavya.com",
+  "affiliateUrl": "https://acavya.com",
+  "category": "Business",
+  "tagline": "Manage school administration and sales follow-ups",
+  "description": "ACAVYA helps education teams track admissions, attendance, fees and exams across branches. Its separate sales workspace lets staff review AI drafts and summaries before acting on them.",
+  "pricing": "Free education tier and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/acavya.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Branch permissions"
+  ],
+  "cons": [
+    "Sales workspace requires an invitation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "morse-code-translator",
+  "name": "Morse Code Translator",
+  "websiteUrl": "https://morsecodetranslator.tools/",
+  "affiliateUrl": "https://morsecodetranslator.tools/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Translate text and Morse code in either direction",
+  "description": "Morse Code Translator converts typed messages to dots and dashes in the browser. Paste a Morse sequence to check the decoded text against the original message.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/morse-code-translator.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Two-way translation"
+  ],
+  "cons": [
+    "Spacing affects decoding"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "creatinine-clearance-calculator",
+  "name": "Creatinine Clearance Calculator",
+  "websiteUrl": "https://creatinineclearance.com",
+  "affiliateUrl": "https://creatinineclearance.com",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Explore a creatinine clearance calculation",
+  "description": "Creatinine Clearance Calculator presents the Cockcroft-Gault equation and its references alongside an input form. It provides an estimate for reference and cannot determine treatment or medication doses.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/creatinine-clearance-calculator.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Formula references"
+  ],
+  "cons": [
+    "Requires clinical interpretation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "height-comparison",
+  "name": "Height Comparison",
+  "websiteUrl": "https://heightcomparison.dev",
+  "affiliateUrl": "https://heightcomparison.dev",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Compare heights on a shared scale",
+  "description": "Height Comparison plots up to ten people or fictional characters side by side. Compare gaps in centimetres and inches, then export the chart as a PNG or share a link.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/height-comparison.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Shareable charts"
+  ],
+  "cons": [
+    "Ten entries per comparison"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "notfair",
+  "name": "NotFair",
+  "websiteUrl": "https://notfair.co/",
+  "affiliateUrl": "https://notfair.co/",
+  "category": "Marketing",
+  "tagline": "Connect an AI assistant to advertising and analytics accounts",
+  "description": "NotFair provides a hosted MCP server for working with ad platforms, analytics services and CRM tools. Teams can connect supported accounts and query campaign data from their assistant.",
+  "pricing": "Free monthly allowance and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/notfair.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Multiple marketing integrations"
+  ],
+  "cons": [
+    "Connected accounts require permissions"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "sunset-today",
+  "name": "Sunset Today",
+  "websiteUrl": "https://sunsettoday.app/",
+  "affiliateUrl": "https://sunsettoday.app/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Check daylight hours and plan around sunset",
+  "description": "Sunset Today displays sunrise, sunset and daylight duration for selected US cities. A monthly table helps compare dates for outdoor plans.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/sunset-today.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Monthly view"
+  ],
+  "cons": [
+    "Limited city coverage"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "text-photo-ai",
+  "name": "Text Photo AI",
+  "websiteUrl": "https://textphotoai.com/",
+  "affiliateUrl": "https://textphotoai.com/",
+  "category": "AI Image",
+  "tagline": "Replace lettering or add captions to a photo",
+  "description": "Text Photo AI lets you overlay captions or use AI to replace and remove existing text in images. Occasional users can buy credits without starting a subscription.",
+  "pricing": "Free captions with paid AI credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/text-photo-ai.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "One-time credit packs"
+  ],
+  "cons": [
+    "Reconstructed backgrounds can vary"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "gamepad-tester",
+  "name": "Gamepad Tester",
+  "websiteUrl": "https://gamepad-tester.app",
+  "affiliateUrl": "https://gamepad-tester.app",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Check controller buttons, vibration and stick drift",
+  "description": "Gamepad Tester shows button presses and analogue stick movement in real time. Players can check vibration on compatible controllers and save a report locally.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/gamepad-tester.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Live input display"
+  ],
+  "cons": [
+    "Browser support varies"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "dot-symbol",
+  "name": "Dot Symbol",
+  "websiteUrl": "https://dot-symbol.com/",
+  "affiliateUrl": "https://dot-symbol.com/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Copy dot symbols and build text separators",
+  "description": "Dot Symbol pairs bullets and mathematical dots with Unicode values and code examples for HTML, CSS and JavaScript. A separator builder combines symbols for copying into a document.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "D",
+  "logoUrl": "/tool-logos/dot-symbol.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Code references"
+  ],
+  "cons": [
+    "Appearance depends on the font"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "bmi-keisan",
+  "name": "BMI Keisan",
+  "websiteUrl": "https://bmikeisan.net/",
+  "affiliateUrl": "https://bmikeisan.net/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Explore Japanese BMI and metabolism calculators",
+  "description": "BMI Keisan displays estimates for body mass index and basal metabolism alongside links to the underlying formulas. Results are general reference figures and cannot assess individual health.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/bmi-keisan.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Source-linked formulas"
+  ],
+  "cons": [
+    "Japanese-language interface"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "block-circle-plans",
+  "name": "Block Circle Plans",
+  "websiteUrl": "https://minecraftcircle-generator.dev",
+  "affiliateUrl": "https://minecraftcircle-generator.dev",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Plan circular Minecraft builds row by row",
+  "description": "Block Circle Plans draws circles and ovals on a block grid. Builders can check material totals and export a PNG, SVG or printable plan to follow while building.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/block-circle-plans.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Row-by-row guides"
+  ],
+  "cons": [
+    "Dimensions limited to 256 blocks"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "aifontgen",
+  "name": "AIFontGen",
+  "websiteUrl": "https://aifontgenerator.net",
+  "affiliateUrl": "https://aifontgenerator.net",
+  "category": "AI Design",
+  "tagline": "Turn a style description or handwriting into a font",
+  "description": "AIFontGen generates editable letterforms from a prompt or handwriting sample. Designers can inspect individual glyphs before exporting a TTF, OTF or WOFF file.",
+  "pricing": "Free and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/aifontgen.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Editable glyphs"
+  ],
+  "cons": [
+    "Free-plan fonts are public"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "pixverse-v7",
+  "name": "Pixverse V7 AI Video Generator",
+  "websiteUrl": "https://pixversev7.io/",
+  "affiliateUrl": "https://pixversev7.io/",
+  "category": "AI Video",
+  "tagline": "Create video clips from text and reference frames",
+  "description": "Pixverse V7 AI Video Generator is an independent video editor that currently uses PixVerse V6 by default. Users can guide clips with reference images or keyframes. The site describes V7 as a preview.",
+  "pricing": "Credit-based generation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/pixverse-v7.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Keyframe control"
+  ],
+  "cons": [
+    "V7 remains a preview"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "barcodegen",
+  "name": "BarcodeGen",
+  "websiteUrl": "https://www.barcodegen.net/",
+  "affiliateUrl": "https://www.barcodegen.net/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Generate barcodes individually or in bulk",
+  "description": "BarcodeGen creates EAN-13, UPC-A, Code 128 and QR codes in the browser. Batch generation lets users prepare multiple labels without an account.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "b",
+  "logoUrl": "/tool-logos/barcodegen.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Bulk generation"
+  ],
+  "cons": [
+    "Users must supply valid identifiers"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "gesture-synth",
+  "name": "Gesture Synth",
+  "websiteUrl": "https://gesturesynth.org/",
+  "affiliateUrl": "https://gesturesynth.org/",
+  "category": "AI Audio",
+  "tagline": "Play synthesizer chords with hand gestures",
+  "description": "Gesture Synth uses local webcam hand tracking to turn movements into chords. Players can adjust octave, volume and filter tone while playing a browser-based music game.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/gesture-synth.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Local tracking"
+  ],
+  "cons": [
+    "Requires webcam access for gestures"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ai-lyrics-changer",
+  "name": "AI Lyrics Changer",
+  "websiteUrl": "https://ailyricschanger.com/",
+  "affiliateUrl": "https://ailyricschanger.com/",
+  "category": "AI Audio",
+  "tagline": "Revise a short lyric in a recorded song",
+  "description": "AI Lyrics Changer lets musicians edit a sung passage in a recording they have permission to use. A listening preview helps check how the replacement blends with the surrounding vocals.",
+  "pricing": "One free preview and paid downloads",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-lyrics-changer.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Preview before purchase"
+  ],
+  "cons": [
+    "Vocal transitions can vary"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "remove-background-music",
+  "name": "RemoveBackgroundMusic",
+  "websiteUrl": "https://removebackgroundmusic.com/",
+  "affiliateUrl": "https://removebackgroundmusic.com/",
+  "category": "AI Audio",
+  "tagline": "Reduce background music while keeping dialogue audible",
+  "description": "RemoveBackgroundMusic processes audio and video to separate speech from music. A local mode works on compatible devices, while the advanced option offers a preview before paid processing.",
+  "pricing": "Free local option and paid advanced processing",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/remove-background-music.png",
+  "directoryPublishedAt": "2026-12-15T04:37:00.750Z",
+  "pros": [
+    "Local processing available"
+  ],
+  "cons": [
+    "Separation quality depends on the mix"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "ai-trading-bot",
   "name": "AI Trading Bot",
   "websiteUrl": "https://aitradingbotapp.com",

@@ -1241,7 +1241,8 @@
   },
   {
     "slug": "hum-to-search",
-    "name": "hum to search",
+    "logoUrl": "/tool-logos/hum-to-search.png",
+    "name": "Hum to Search",
     "tagline": "Identify songs by humming, singing, whistling, or uploading an audio recording.",
     "description": "Hum to Search is a music identification web tool that helps users find songs by humming, singing, whistling, or playing recorded audio clips. It analyzes melodic contours and audio samples through the browser or uploaded files to provide title, artist, and candidate song matches without permanently storing the audio recordings.",
     "category": "AI Audio",
@@ -1266,6 +1267,7 @@
   },
   {
     "slug": "coloringpage-ai",
+    "logoUrl": "/tool-logos/coloringpage-ai.png",
     "name": "ColoringPage AI",
     "tagline": "Generate printable black-and-white coloring pages and book interiors from text prompts or photos.",
     "description": "ColoringPage AI creates printable black-and-white coloring sheets and book interiors from text prompts or uploaded photographs. It supports multiple art styles, aspect ratios, and export formats including PNG, SVG, and A4 or US Letter PDFs. The platform also includes a free browser-based name outline generator, ready-to-print curated themes, an AI colorizer, and print-ready multi-page book interior exports.",
@@ -1292,6 +1294,7 @@
   },
   {
     "slug": "photo-background-changer",
+    "logoUrl": "/tool-logos/photo-background-changer.png",
     "name": "Photo Background Changer",
     "tagline": "Change photo backgrounds using AI text prompts, preset scenes, or solid colors",
     "description": "Photo Background Changer is an online tool that replaces image backgrounds while preserving the primary subject, such as a person, pet, or product. Users can describe a new scene in words, select from preset scenes, pick solid colors, or blur and clean the existing backdrop. It also includes an in-browser portrait background removal feature that exports transparent PNGs.",
