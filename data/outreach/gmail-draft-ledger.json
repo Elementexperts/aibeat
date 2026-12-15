@@ -1734,5 +1734,8 @@
   "aibeat-outreach-spotlight-v1-d72d8c793030369cec3938fc89a74310871d648a443e902f4a95d163a956ac65": {
     "status": "complete",
     "draftId": "r2242075205519548567"
+  },
+  "aibeat-outreach-spotlight-v1-b588f5e8acb74a8bf219095fcb184251167d09ef33dadde2a5ca507259b4ea1c": {
+    "status": "reserved"
   }
 }
