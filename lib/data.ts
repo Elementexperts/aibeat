@@ -2091,7 +2091,45 @@ const CURATED_TOOLS: Tool[] = [
 // ============================================================
 // COMPARISONS
 // ============================================================
-export const TOOLS: Tool[] = mergeToolCatalog(CURATED_TOOLS, AUTOMATED_TOOLS as Tool[])
+// Editorial AIBeat scores are assigned after review, never by submission automation.
+const editorialScores = new Map<string, number>([
+  ['kitline', 4],
+  ['emaildj', 4.2],
+  ['tenmiki', 4],
+  ['openany', 4.3],
+  ['attractivenesstest', 4.1],
+  ['ai-trading-bot', 4.1],
+  ['singmylyrics', 4],
+  ['typechart', 4],
+  ['jevjob', 4.1],
+  ['sunset-today', 4],
+  ['topkaroge', 4.1],
+  ['solveacross', 4.1],
+  ['acavya', 4.2],
+  ['morse-code-translator', 4],
+  ['creatinine-clearance-calculator', 4],
+  ['height-comparison', 4],
+  ['notfair', 4.3],
+  ['text-photo-ai', 4],
+  ['gamepad-tester', 4],
+  ['dot-symbol', 4],
+  ['bmi-keisan', 4],
+  ['block-circle-plans', 4],
+  ['photo-background-changer', 4],
+  ['aifontgen', 4.1],
+  ['coloringpage-ai', 4],
+  ['hum-to-search', 4],
+  ['pixverse-v7', 4.2],
+  ['barcodegen', 4],
+  ['gesture-synth', 4],
+  ['ai-lyrics-changer', 4.1],
+  ['remove-background-music', 4.1],
+])
+
+export const TOOLS: Tool[] = mergeToolCatalog(CURATED_TOOLS, AUTOMATED_TOOLS as Tool[]).map(tool => {
+  const rating = editorialScores.get(tool.slug)
+  return rating === undefined ? tool : { ...tool, rating }
+})
 
 export const COMPARISONS: Comparison[] = [
   {

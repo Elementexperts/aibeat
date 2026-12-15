@@ -120,3 +120,13 @@ test('December submissions remain standard, private-contact-free and pricing-qua
   assert.match(TOOLS.find(t => t.slug === 'doremi')!.pricing, /annual billing/)
   assert.match(TOOLS.find(t => t.slug === 'mashup-maker')!.pricing, /60-second/)
 })
+
+test('editorial scores apply to reviewed directory entries only', () => {
+  for (const [slug, score] of [
+    ['kitline', 4], ['emaildj', 4.2], ['notfair', 4.3], ['jevjob', 4.1],
+    ['photo-background-changer', 4], ['coloringpage-ai', 4], ['hum-to-search', 4],
+    ['topkaroge', 4.1], ['solveacross', 4.1], ['mojisuu', null],
+  ] as const) {
+    assert.equal(TOOLS.find(tool => tool.slug === slug)?.rating, score, slug)
+  }
+})
