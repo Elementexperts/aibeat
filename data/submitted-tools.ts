@@ -5,6 +5,150 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "yixuela",
+  "name": "Yixuela",
+  "websiteUrl": "https://www.yixuela.cn/",
+  "affiliateUrl": "https://www.yixuela.cn/",
+  "category": "Education",
+  "tagline": "Find interactive lessons by textbook and chapter",
+  "description": "Yixuela helps teachers find Chinese-language K-12 lessons by grade, subject and textbook edition. Teachers can preview classroom demonstrations online and download eligible materials for offline use.",
+  "pricing": "Free lessons and paid memberships",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "Y",
+  "logoUrl": "/tool-logos/yixuela.png",
+  "directoryPublishedAt": "2026-12-15T06:34:27.838Z",
+  "pros": [
+    "Textbook-specific search"
+  ],
+  "cons": [
+    "Offline downloads require eligible membership"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ai-stem-splitter",
+  "name": "AI Stem Splitter",
+  "websiteUrl": "https://ai-stem-splitter.com/",
+  "affiliateUrl": "https://ai-stem-splitter.com/",
+  "category": "AI Audio",
+  "tagline": "Separate vocals, bass and drums for practice",
+  "description": "AI Stem Splitter separates recordings into individual tracks in the browser. Musicians can isolate a part to learn it or practise against the remaining instruments.",
+  "pricing": "Free clips up to 60 seconds and paid longer tracks",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-stem-splitter.png",
+  "directoryPublishedAt": "2026-12-15T06:34:27.858Z",
+  "pros": [
+    "Short trials without signing in"
+  ],
+  "cons": [
+    "Separation varies by recording"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ai-mashup-maker",
+  "name": "AI Mashup Maker",
+  "websiteUrl": "https://aimashupmaker.com/",
+  "affiliateUrl": "https://aimashupmaker.com/",
+  "category": "AI Audio",
+  "tagline": "Preview a mashup or arrange a medley",
+  "description": "AI Mashup Maker combines vocals and backing tracks from recordings you have permission to edit. Creators can listen to a mix before using credits to export a WAV file.",
+  "pricing": "Free previews and paid WAV exports",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-mashup-maker.png",
+  "directoryPublishedAt": "2026-12-15T06:34:27.858Z",
+  "pros": [
+    "Preview before export"
+  ],
+  "cons": [
+    "Downloads require credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "lyrics-extractor",
+  "name": "Lyrics Extractor",
+  "websiteUrl": "https://lyricsextractor.com/",
+  "affiliateUrl": "https://lyricsextractor.com/",
+  "category": "AI Audio",
+  "tagline": "Transcribe song lyrics and edit the result",
+  "description": "Lyrics Extractor turns a song recording into an editable draft for musicians working with authorized audio. Users can correct words and export plain text or manually timed LRC files.",
+  "pricing": "Monthly free credits with Google sign-in and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/lyrics-extractor.png",
+  "directoryPublishedAt": "2026-12-15T06:34:27.858Z",
+  "pros": [
+    "Editable transcriptions"
+  ],
+  "cons": [
+    "LRC timing is manual"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "cardify",
+  "name": "Cardify",
+  "websiteUrl": "https://cardify.blynkai.app/",
+  "affiliateUrl": "https://cardify.blynkai.app/",
+  "category": "Education",
+  "tagline": "Build a practice worksheet from missed maths questions",
+  "description": "Cardify helps students photograph missed maths questions and compare their steps with AI explanations on iPhone and iPad. They can group problems by topic and print an answer-free A4 worksheet for another attempt.",
+  "pricing": "Free download with optional in-app purchases",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/cardify.png",
+  "directoryPublishedAt": "2026-12-15T06:34:27.858Z",
+  "pros": [
+    "Printable practice sheets"
+  ],
+  "cons": [
+    "AI explanations need checking"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "launch-os",
+  "name": "Launch OS",
+  "websiteUrl": "https://launchautomation.ai/launch-os",
+  "affiliateUrl": "https://launchautomation.ai/launch-os",
+  "category": "Business",
+  "tagline": "Trace customer follow-ups to their tasks and quotes",
+  "description": "Launch OS gives small teams a shared workspace for customers, jobs and follow-ups. Managers can ask Atlas which quotes need attention and open the records behind each answer to see who owns the next step.",
+  "pricing": "Paid monthly or annual subscription with separate AI usage costs",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/launch-os.png",
+  "directoryPublishedAt": "2026-12-15T06:34:27.858Z",
+  "pros": [
+    "Links answers to underlying records"
+  ],
+  "cons": [
+    "Atlas requires a separate AI account"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "mojisuu",
   "name": "Mojisuu Character Counter",
   "websiteUrl": "https://mojisuu.app/",
