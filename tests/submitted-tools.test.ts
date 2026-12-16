@@ -5,7 +5,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 282)
+  assert.equal(SUBMITTED_TOOLS.length, 285)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -143,4 +143,19 @@ test('Riffwise offers iPhone and iPad support while retaining its standard deskt
   assert.equal(tool.featured, false)
   assert.equal(tool.rating, null)
   assert.deepEqual(TOOLS.filter(tool => tool.appStoreUrl).map(tool => tool.slug), ['riffwise'])
+})
+
+
+test('December 16 retry batch lists three distinct standard entries', () => {
+  const entries = ['drawlesson', 'clean-voice-app', 'free-tools-ai'].map(slug => {
+    const tool = TOOLS.find(tool => tool.slug === slug)
+    assert.ok(tool)
+    assert.ok(Number.isFinite(Date.parse(tool.directoryPublishedAt ?? '')))
+    assert.equal(tool.featured, false)
+    assert.equal(tool.rating, null)
+    return tool
+  })
+  assert.deepEqual(entries.map(tool => tool.pricingType), ['freemium', 'freemium', 'free'])
+  assert.equal(entries[2].listingType, 'website')
+  assert.match(entries[1].pricing, /10 signup credits/)
 })

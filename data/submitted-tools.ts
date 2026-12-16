@@ -5,6 +5,82 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "drawlesson",
+  "name": "DrawLesson",
+  "websiteUrl": "https://drawlesson.com/",
+  "category": "Education",
+  "tagline": "Turn reference images into step-by-step drawing lessons",
+  "description": "DrawLesson combines ready-made drawing lessons with an AI tutorial maker that turns a reference image into a sequence of drawing steps. Learners can draw on screen or use camera-assisted tracing on paper. Basic practice is free; additional AI generations and some exports use paid credits or membership.",
+  "pricing": "Free basic practice; optional AI credit packs and Plus membership.",
+  "pricingType": "freemium",
+  "logo": "#7c3aed",
+  "logoInitials": "DL",
+  "pros": [
+    "Ready-made lessons and tutorials from your own images",
+    "On-screen drawing and camera-assisted tracing"
+  ],
+  "cons": [
+    "Extra AI generations and some exports require paid access",
+    "AI-generated steps may need correction"
+  ],
+  "affiliateUrl": "https://drawlesson.com/",
+  "directoryPublishedAt": "2026-12-16T10:52:11.951Z",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "clean-voice-app",
+  "name": "Clean Voice",
+  "websiteUrl": "https://cleanvoice.app/",
+  "category": "AI Audio",
+  "tagline": "Reduce background noise in spoken audio and video",
+  "description": "Clean Voice processes uploaded recordings to reduce background noise such as traffic, wind, hiss and hum. It supports audio files and can clean the soundtrack of a video without changing the picture. New accounts receive 10 credits, enough for up to 10 minutes at one credit per minute.",
+  "pricing": "10 signup credits; paid credit packs and monthly plans for more minutes.",
+  "pricingType": "freemium",
+  "logo": "#0e7490",
+  "logoInitials": "CV",
+  "pros": [
+    "Supports both standalone audio and video soundtracks",
+    "10 minutes of processing included at signup"
+  ],
+  "cons": [
+    "Files are uploaded for processing",
+    "Up to 30 minutes per file"
+  ],
+  "affiliateUrl": "https://cleanvoice.app/",
+  "directoryPublishedAt": "2026-12-16T10:52:11.951Z",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "free-tools-ai",
+  "name": "Free Tools AI",
+  "websiteUrl": "https://freetoolsai.site/",
+  "listingType": "website",
+  "category": "AI News & Resources",
+  "tagline": "Browse free browser utilities and discover AI tools",
+  "description": "Free Tools AI combines a searchable directory of third-party AI products with browser utilities such as an image compressor, QR code generator, and unit converter. The site's own utilities are free to use without signing up. Products listed in its directory have separate pricing.",
+  "pricing": "Free directory and browser utilities; linked products set their own prices.",
+  "pricingType": "free",
+  "logo": "#2563eb",
+  "logoInitials": "FT",
+  "pros": [
+    "Built-in utilities do not require an account",
+    "Directory separates free, freemium and paid products"
+  ],
+  "cons": [
+    "Third-party products may require an account or payment",
+    "Most built-in utilities are general-purpose rather than AI tools"
+  ],
+  "affiliateUrl": "https://freetoolsai.site/",
+  "directoryPublishedAt": "2026-12-16T10:52:11.951Z",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "yixuela",
   "name": "Yixuela",
   "websiteUrl": "https://www.yixuela.cn/",
