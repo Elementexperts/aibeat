@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { TOOLS, getFeaturedTools, getPopularTools, getToolRatingLabel, getToolPopularityScore } from '../lib/data'
+import { toolMetadata, toolSchema } from '../lib/tool-seo'
 import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
@@ -77,7 +78,7 @@ test('December 9 review adds four standard tools and updates Math AI without a d
     const tool = TOOLS.find(t => t.slug === slug)
     assert.ok(tool)
     assert.equal(tool.featured, false)
-    assert.equal(tool.rating, null)
+    assert.equal(SUBMITTED_TOOLS.find(t => t.slug === slug)?.rating, null)
     assert.equal(tool.logoUrl, '/tool-logos/' + slug + '.png')
   }
   assert.deepEqual(TOOLS.filter(t => ['mathai.io', 'math-gpt.ai'].includes(new URL(t.websiteUrl).hostname)).map(t => t.slug), ['homework-helper'])
@@ -152,7 +153,7 @@ test('December 16 retry batch lists three distinct standard entries', () => {
     assert.ok(tool)
     assert.ok(Number.isFinite(Date.parse(tool.directoryPublishedAt ?? '')))
     assert.equal(tool.featured, false)
-    assert.equal(tool.rating, null)
+    assert.equal(tool.editorialScoreOnly, true)
     return tool
   })
   assert.deepEqual(entries.map(tool => tool.pricingType), ['freemium', 'freemium', 'free'])
@@ -167,11 +168,51 @@ test('December 16 editorial batch keeps the new listings standard and distinct',
     const matches = TOOLS.filter(tool => tool.slug === slug)
     assert.equal(matches.length, 1, slug)
     assert.equal(matches[0].featured, false)
-    assert.equal(matches[0].rating, null)
+    assert.equal(matches[0].editorialScoreOnly, true)
     assert.equal(matches[0].affiliateUrl, matches[0].websiteUrl)
   }
   const merchant = TOOLS.find(tool => tool.slug === 'merchant-interview-system')!
   const launchOS = TOOLS.find(tool => tool.slug === 'launch-os')!
   assert.notEqual(productIdentity(merchant.websiteUrl), productIdentity(launchOS.websiteUrl))
   assert.equal(TOOLS.find(tool => tool.slug === 'coworking-price-index')?.listingType, 'website')
+})
+
+test('December 16 approved scores match all eighteen editorial submissions', () => {
+  for (const [slug, score] of [
+  ['drawlesson', 4.1],
+  ['clean-voice-app', 4],
+  ['free-tools-ai', 4],
+  ['zentor', 4.1],
+  ['allinvestview', 4.3],
+  ['multifate', 4],
+  ['ai-image-to-3d', 4.3],
+  ['massvai', 4.1],
+  ['lansy-desk', 4.5],
+  ['maxrouter', 4.1],
+  ['mp4tosrt', 4],
+  ['openpond', 4.3],
+  ['coworking-price-index', 4.3],
+  ['vidbreak', 4.2],
+  ['free-ai-image-editor', 4.2],
+  ['merchant-interview-system', 4.2],
+  ['newsongai', 4],
+  ['editimgtext', 4],
+  ] as const) {
+    const tool = TOOLS.find(t => t.slug === slug)
+    assert.ok(tool, slug)
+    assert.equal(tool.rating, score, slug)
+    assert.equal(tool.editorialScoreOnly, true, slug)
+    assert.equal(getToolRatingLabel(tool), `AIBeat Score ${score}`, slug)
+    assert.equal(SUBMITTED_TOOLS.find(t => t.slug === slug)?.rating, null, slug)
+  }
+})
+
+test('listing-only editorial scores preserve overview titles and website markup', () => {
+  assert.match(String(toolMetadata(TOOLS.find(t => t.slug === 'drawlesson')!).title), /Features, Pricing & Alternatives/)
+  for (const slug of ['free-tools-ai', 'coworking-price-index']) {
+    const site = TOOLS.find(t => t.slug === slug)!
+    assert.equal(site.listingType, 'website')
+    assert.equal(toolSchema(site)['@type'], 'WebPage')
+    assert.equal('aggregateRating' in toolSchema(site), false)
+  }
 })

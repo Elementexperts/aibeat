@@ -272,7 +272,7 @@ function ToolCard({ tool, i, rank }: { tool: typeof TOOLS[number]; i: number; ra
         <div className="min-w-0 break-words font-mono text-xs text-ink-3 uppercase tracking-wide mb-1.5">{tool.category}</div>
         <p className="break-words text-sm text-ink-3 leading-relaxed mb-2 line-clamp-2">{tool.tagline}</p>
         <div className="flex flex-wrap justify-between items-start gap-2">
-          {!isWebsite && <span className="min-w-0 break-words text-xs font-semibold text-cyan-700">{getToolRatingLabel(tool)}</span>}
+          {(!isWebsite || tool.rating !== null) && <span className="min-w-0 break-words text-xs font-semibold text-cyan-700">{getToolRatingLabel(tool)}</span>}
           <span className={`min-w-0 max-w-full break-words font-mono text-xs px-1.5 py-0.5 ${
             tool.pricingType === 'free'     ? 'bg-beat-green-light text-beat-green' :
             tool.pricingType === 'freemium' ? 'bg-yellow-50 text-yellow-700' :

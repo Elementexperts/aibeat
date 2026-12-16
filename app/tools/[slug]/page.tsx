@@ -62,13 +62,12 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
             <div>
               <h1 className="font-serif text-3xl font-bold text-ink leading-tight [overflow-wrap:anywhere]">{tool.name}</h1>
               <p className="text-ink-3 text-sm mt-1">{tool.tagline}</p>
-              <div className="flex items-center gap-3 mt-2">
-                {isWebsite
-                  ? <span className="text-ink-2 text-sm font-semibold">Website</span>
-                  : <>
-                    <span className="text-cyan-700 text-sm font-semibold">{getToolRatingLabel(tool)}</span>
-                    <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="text-xs text-ink-3 hover:text-beat-red">How it works</Link>
-                  </>}
+              <div className="flex flex-wrap items-center gap-3 mt-2">
+                {isWebsite && <span className="text-ink-2 text-sm font-semibold">Website</span>}
+                {(!isWebsite || tool.rating !== null) && <>
+                  <span className="text-cyan-700 text-sm font-semibold">{getToolRatingLabel(tool)}</span>
+                  <Link href="/ai-score" data-analytics-event={PUBLIC_ANALYTICS_EVENTS.aiScoreLearnMore} className="text-xs text-ink-3 hover:text-beat-red">How it works</Link>
+                </>}
                 <span className={`font-mono text-[10px] px-2 py-0.5 ${
                   tool.pricingType === 'free' ? 'bg-beat-green-light text-beat-green' :
                   tool.pricingType === 'freemium' ? 'bg-yellow-50 text-yellow-700' :
@@ -95,7 +94,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           {relatedNews.length > 0 && <section className="mb-6"><h2 className="font-serif text-xl mb-2">Related news</h2><ul>{relatedNews.map(article => <li key={article.slug}><Link className="text-sm underline" href={`/news/${article.slug}`}>{article.title}</Link></li>)}</ul></section>}
           {/* Quick Verdict */}
           <div className="bg-paper-2 border border-border p-4 mb-6">
-            <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-2">{isWebsite ? 'Website overview' : tool.rating === null || guidePick ? 'Product overview' : 'Quick verdict'}</div>
+            <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-2">{isWebsite ? 'Website overview' : tool.rating === null || tool.editorialScoreOnly || guidePick ? 'Product overview' : 'Quick verdict'}</div>
             <p className="text-sm text-ink-2 leading-relaxed">{tool.description}</p>
           </div>
 
