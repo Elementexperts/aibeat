@@ -47,7 +47,7 @@ export function toolMetadata(tool: Tool): Metadata {
   const description = toolDescription(tool)
   let title = tool.listingType === 'website'
     ? tool.name + ' — ' + tool.category
-    : tool.rating === null || isTranscriptionPick(tool.slug)
+    : tool.rating === null || tool.editorialScoreOnly || isTranscriptionPick(tool.slug)
     ? tool.name + ' — Features, Pricing & Alternatives'
     : tool.name + ' Review (2026) — Is It Worth It?'
   if (title.length > TOOL_TITLE_MAX) title = tool.name + ' — Features & Pricing'

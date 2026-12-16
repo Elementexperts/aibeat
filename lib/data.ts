@@ -31,6 +31,7 @@ export interface Tool {
   logoInitials: string
   logoUrl?: string
   rating: number | null
+  editorialScoreOnly?: boolean
   pricing: string
   pricingType: 'free' | 'freemium' | 'paid'
   affiliateUrl: string
@@ -2127,7 +2128,31 @@ const editorialScores = new Map<string, number>([
   ['remove-background-music', 4.1],
 ])
 
+// Scores supplied by AIBeat's editor for this batch; no standalone review article.
+const editorialListingScores = new Map<string, number>([
+  ['drawlesson', 4.1],
+  ['clean-voice-app', 4],
+  ['free-tools-ai', 4],
+  ['zentor', 4.1],
+  ['allinvestview', 4.3],
+  ['multifate', 4],
+  ['ai-image-to-3d', 4.3],
+  ['massvai', 4.1],
+  ['lansy-desk', 4.5],
+  ['maxrouter', 4.1],
+  ['mp4tosrt', 4],
+  ['openpond', 4.3],
+  ['coworking-price-index', 4.3],
+  ['vidbreak', 4.2],
+  ['free-ai-image-editor', 4.2],
+  ['merchant-interview-system', 4.2],
+  ['newsongai', 4],
+  ['editimgtext', 4],
+])
+
 export const TOOLS: Tool[] = mergeToolCatalog(CURATED_TOOLS, AUTOMATED_TOOLS as Tool[]).map(tool => {
+  const listingScore = editorialListingScores.get(tool.slug)
+  if (listingScore !== undefined) return { ...tool, rating: listingScore, editorialScoreOnly: true }
   const rating = editorialScores.get(tool.slug)
   return rating === undefined ? tool : { ...tool, rating }
 })
