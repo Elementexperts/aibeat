@@ -5,6 +5,332 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "editimgtext",
+  "name": "EditImgText",
+  "websiteUrl": "https://editimgtext.com/",
+  "affiliateUrl": "https://editimgtext.com/",
+  "category": "AI Image",
+  "tagline": "Replace text inside an image",
+  "description": "EditImgText replaces text in screenshots, posters and other images. Use the local editor for simple text changes on flat backgrounds, or use the AI editor to help match the original styling on more complex images.",
+  "pricing": "Free local screenshot editor; advanced AI edits use one-time credit packs.",
+  "pricingType": "freemium",
+  "logo": "#2563eb",
+  "logoInitials": "EI",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Local mode for simple screenshot edits",
+    "AI mode for more complex image text"
+  ],
+  "cons": [
+    "AI previews and edits have separate limits",
+    "Results on textured backgrounds may need review"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "newsongai",
+  "name": "NewSongAI",
+  "websiteUrl": "https://newsongai.com/",
+  "affiliateUrl": "https://newsongai.com/",
+  "category": "AI Audio",
+  "tagline": "Create Christian songs from lyrics or scripture",
+  "description": "NewSongAI generates Christian and Bible-inspired music from prompts, lyrics or scripture. The composer offers style and instrumental settings, and generated tracks can be played back or downloaded from the account library.",
+  "pricing": "Limited free generations; optional paid plans and credits.",
+  "pricingType": "freemium",
+  "logo": "#7c3aed",
+  "logoInitials": "NS",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Lyrics, scripture and instrumental options",
+    "MP3 downloads from the account library"
+  ],
+  "cons": [
+    "Account required to generate music",
+    "Review plan terms for how tracks may be used"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "merchant-interview-system",
+  "name": "Merchant Interview System",
+  "websiteUrl": "https://launchautomation.ai/merchant-interview",
+  "affiliateUrl": "https://launchautomation.ai/merchant-interview",
+  "category": "Business",
+  "tagline": "Record merchant funding interviews for team review",
+  "description": "Launch Automation’s Merchant Interview System uses an AI video guide to ask preset questions, read back offer terms, and record responses. Funding teams review the recorded interview rather than relying on an automated funding decision.",
+  "pricing": "Paid monthly or annual plans; a sample interview is available.",
+  "pricingType": "paid",
+  "logo": "#0e7490",
+  "logoInitials": "MI",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Preset interview questions and terms read-back",
+    "Reviewable recording for staff"
+  ],
+  "cons": [
+    "Recording and consent requirements must be reviewed separately",
+    "Designed for merchant funding teams"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "free-ai-image-editor",
+  "name": "Free AI Image Editor",
+  "websiteUrl": "https://free-ai-image-editor.com/",
+  "affiliateUrl": "https://free-ai-image-editor.com/",
+  "category": "AI Image",
+  "tagline": "Edit images with prompts or local tools",
+  "description": "Free AI Image Editor offers prompt-based edits alongside browser-local editing tools. It also provides workflows for replacing text in images and splitting images into PSD layers. Access and credit costs vary by feature.",
+  "pricing": "Up to three standard free edits a day without an account; paid credit packs available.",
+  "pricingType": "freemium",
+  "logo": "#0f766e",
+  "logoInitials": "FE",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Prompt-based editing and local tools",
+    "Text replacement and PSD workflows"
+  ],
+  "cons": [
+    "Some workflows require sign-in",
+    "Resolution and layer limits vary by plan"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "vidbreak",
+  "name": "VidBreak",
+  "websiteUrl": "https://vidbreak.com/",
+  "affiliateUrl": "https://vidbreak.com/",
+  "category": "AI Video",
+  "tagline": "Turn reference videos into shot-by-shot prompts",
+  "description": "VidBreak analyzes a supported video link or upload and produces timestamped shot descriptions, scripts or prompts. A short no-signup preview is available; uploading files and exporting full results require signing in.",
+  "pricing": "Limited free preview and signup credits; paid credit packs available.",
+  "pricingType": "freemium",
+  "logo": "#2563eb",
+  "logoInitials": "VB",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Time-coded descriptions and prompts",
+    "Preview from supported public links"
+  ],
+  "cons": [
+    "Free preview is view-only and limited in length",
+    "Only analyze video you have permission to use"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "maxrouter",
+  "name": "Max Router",
+  "websiteUrl": "https://maxrouterai.com/",
+  "affiliateUrl": "https://maxrouterai.com/",
+  "category": "Developer Tools",
+  "tagline": "Access language, image and video models through one API",
+  "description": "Max Router is a gateway for connecting applications to available language, image and video models. Developers use an account API key with compatible clients and can review model-specific endpoints and usage details.",
+  "pricing": "Usage charges vary by model, request and applicable rate.",
+  "pricingType": "paid",
+  "logo": "#7c3aed",
+  "logoInitials": "MR",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "One gateway for several model types",
+    "Model-specific endpoint documentation"
+  ],
+  "cons": [
+    "Account and API key required",
+    "Verify the applicable rate before making requests"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "openpond",
+  "name": "OpenPond",
+  "websiteUrl": "https://openpond.ai/",
+  "affiliateUrl": "https://openpond.ai/",
+  "category": "Developer Tools",
+  "tagline": "Train and serve open-weight AI models",
+  "description": "OpenPond provides infrastructure for training, benchmarking and serving open-weight models. Teams can use their data for training, run evaluations and serve models through usage-based inference.",
+  "pricing": "Pay-as-you-go training compute and usage-based serverless inference.",
+  "pricingType": "paid",
+  "logo": "#0e7490",
+  "logoInitials": "OP",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Training, benchmarking and inference workflows",
+    "Public usage-based pricing page"
+  ],
+  "cons": [
+    "Costs depend on compute and workload",
+    "Teams supply suitable data and evaluation criteria"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "coworking-price-index",
+  "name": "Coworking Price Index by CoworkingView",
+  "websiteUrl": "https://coworkingview.com/en/tools/price-index",
+  "affiliateUrl": "https://coworkingview.com/en/tools/price-index",
+  "category": "AI News & Resources",
+  "tagline": "Compare published coworking prices by city",
+  "description": "CoworkingView’s public price index compares published coworking desk and office prices across selected European cities. It reports medians, sample sizes and differences by workspace type. Figures are market references, not booking quotes.",
+  "pricing": "Free to browse public price tables and city summaries.",
+  "pricingType": "free",
+  "logo": "#0f766e",
+  "logoInitials": "CP",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "City comparisons by workspace type",
+    "Shows sample counts and price methodology"
+  ],
+  "cons": [
+    "Only covers markets with sufficient published data",
+    "Not a live availability or booking tool"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z",
+  "listingType": "website"
+},
+{
+  "slug": "zentor",
+  "name": "Zentor",
+  "websiteUrl": "https://zentor.ai/",
+  "affiliateUrl": "https://zentor.ai/",
+  "category": "Productivity",
+  "tagline": "Draft replies and handle work across connected apps",
+  "description": "Zentor is an assistant for individuals that can help with email and tasks in connected apps such as Gmail, Notion, Airtable and Slack. It uses context from the workspace and a user’s preferences to help with recurring work.",
+  "pricing": "Monthly credit-based plans with a free trial.",
+  "pricingType": "paid",
+  "logo": "#2563eb",
+  "logoInitials": "Z",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Works across several common business apps",
+    "Credit allowances are shown by plan"
+  ],
+  "cons": [
+    "Requires permissions for connected apps",
+    "Usage depends on monthly credit allowance"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "allinvestview",
+  "name": "AllInvestView",
+  "websiteUrl": "https://www.allinvestview.com/",
+  "affiliateUrl": "https://www.allinvestview.com/",
+  "category": "Business",
+  "tagline": "Track investments across accounts and asset types",
+  "description": "AllInvestView brings holdings into one portfolio dashboard via supported integrations, CSV upload or manual entry. It offers performance, dividend and reporting tools, and the provider lists AI-assisted insights among its analysis features. It is a tracking tool, not investment advice.",
+  "pricing": "Free portfolio-tracking plan; paid tiers add reporting and analysis features.",
+  "pricingType": "freemium",
+  "logo": "#7c3aed",
+  "logoInitials": "AV",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Multiple asset classes in one dashboard",
+    "Manual entry and CSV import available"
+  ],
+  "cons": [
+    "Broker coverage and features vary by plan",
+    "Review data permissions before connecting an account"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "multifate",
+  "name": "Multifate",
+  "websiteUrl": "https://multifate.com/reports/2027",
+  "affiliateUrl": "https://multifate.com/reports/2027",
+  "category": "Other",
+  "tagline": "Explore traditional astrology charts and AI-written readings",
+  "description": "Multifate calculates charts for systems such as BaZi and Zi Wei Dou Shu, then uses AI to explain an already-calculated chart. The 2027 report offers a limited free preview and a paid full version. Readings are for reflection and entertainment, not reliable predictions or professional advice.",
+  "pricing": "Free charts and a limited report preview; paid in-depth readings and full report.",
+  "pricingType": "freemium",
+  "logo": "#0e7490",
+  "logoInitials": "MF",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Free chart calculation",
+    "Chart-based explanations and a preview of the annual report"
+  ],
+  "cons": [
+    "Full report and deeper readings cost extra",
+    "AI explanations can be wrong"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "ai-image-to-3d",
+  "name": "AI Image to 3D",
+  "websiteUrl": "https://aiimageto3d.net/",
+  "affiliateUrl": "https://aiimageto3d.net/",
+  "category": "Design",
+  "tagline": "Create exportable 3D models from photos or prompts",
+  "description": "AI Image to 3D generates meshes from a photo, several reference images, or a text prompt. The browser workspace offers several models and export options including GLB, OBJ and STL. Exact input and export options depend on the chosen workflow.",
+  "pricing": "Limited no-signup trial; credit costs vary by model and generation.",
+  "pricingType": "freemium",
+  "logo": "#0f766e",
+  "logoInitials": "3D",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Single-image and multi-image inputs",
+    "Common 3D file formats"
+  ],
+  "cons": [
+    "Free access is limited",
+    "Generated meshes may need cleanup before production use"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
+  "slug": "massvai",
+  "name": "Massvai",
+  "websiteUrl": "https://massvai.com/",
+  "affiliateUrl": "https://massvai.com/",
+  "category": "Developer Tools",
+  "tagline": "Build and preview Next.js apps from prompts",
+  "description": "Massvai generates Next.js application code from prompts and provides a live preview. It integrates with Supabase, GitHub and Vercel for database, code and hosting workflows. Developers can review the generated TypeScript before deployment.",
+  "pricing": "Free plan with welcome credits; paid monthly plans add recurring credits.",
+  "pricingType": "freemium",
+  "logo": "#2563eb",
+  "logoInitials": "MV",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Live preview and editable TypeScript",
+    "Supabase and GitHub integrations"
+  ],
+  "cons": [
+    "Usage is metered in credits",
+    "Generated code still needs review before deployment"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T10:59:07.650Z"
+},
+{
   "slug": "drawlesson",
   "name": "DrawLesson",
   "websiteUrl": "https://drawlesson.com/",
