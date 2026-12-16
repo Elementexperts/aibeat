@@ -5,6 +5,84 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "asmrhooklab",
+  "name": "ASMRHookLab",
+  "websiteUrl": "https://www.ai-asmr.co/",
+  "category": "AI Video",
+  "tagline": "Create short ASMR videos with synchronized sound",
+  "description": "ASMRHookLab generates 15-second ASMR clips from a written prompt or template. Creators can change materials and objects and choose portrait or landscape framing. The tool generates sound alongside the video.",
+  "pricing": "Paid credit plans. A video costs 180 credits; eligible new accounts receive 30 starter credits, not enough for a full clip.",
+  "pricingType": "paid",
+  "logo": "#312e81",
+  "logoInitials": "AH",
+  "pros": [
+    "Prompts and reusable templates",
+    "Synchronized audio in portrait or landscape clips"
+  ],
+  "cons": [
+    "Clips are limited to 15 seconds",
+    "Starter credits do not cover a full generation"
+  ],
+  "affiliateUrl": "https://www.ai-asmr.co/",
+  "logoUrl": "/tool-logos/asmrhooklab.webp",
+  "directoryPublishedAt": "2026-12-16T12:04:18.734Z",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "orzoni",
+  "name": "Orzoni",
+  "websiteUrl": "https://orzoni.com/",
+  "category": "Developer Tools",
+  "tagline": "Find UI components and prompts for AI coding tools",
+  "description": "Orzoni is a library of interface components, page sections and app screens for people building with AI coding tools. Entries include a prompt and source files or code. Developers can browse the examples or pull supported components into a project through shadcn.",
+  "pricing": "Free components available; Pro is offered as an annual plan or a one-time lifetime purchase.",
+  "pricingType": "freemium",
+  "logo": "#9a3412",
+  "logoInitials": "OZ",
+  "pros": [
+    "Pairs interface examples with code and prompts",
+    "Includes components, sections and app screens"
+  ],
+  "cons": [
+    "Some categories have few or no free entries",
+    "Check the generated code and styling before reuse"
+  ],
+  "affiliateUrl": "https://orzoni.com/",
+  "logoUrl": "/tool-logos/orzoni.webp",
+  "directoryPublishedAt": "2026-12-16T12:04:18.734Z",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "lumi",
+  "name": "Lumi",
+  "websiteUrl": "https://lumi.new/",
+  "category": "Developer Tools",
+  "tagline": "Build and publish websites and web apps from a prompt",
+  "description": "Lumi builds websites and web apps from natural-language instructions. It can set up features such as a database, user sign-in, file storage and backend functions. The free plan lets builders publish to a lumi.ing subdomain.",
+  "pricing": "Free plan with monthly chat credits and a lumi.ing subdomain; paid tiers add features such as custom domains and code export.",
+  "pricingType": "freemium",
+  "logo": "#4338ca",
+  "logoInitials": "LU",
+  "pros": [
+    "Website and app generation from plain-language prompts",
+    "Built-in database, login and publishing features"
+  ],
+  "cons": [
+    "Free plan has a credit limit and platform subdomain",
+    "Review generated code and access rules before going live"
+  ],
+  "affiliateUrl": "https://lumi.new/",
+  "logoUrl": "/tool-logos/lumi.webp",
+  "directoryPublishedAt": "2026-12-16T12:04:18.734Z",
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "editimgtext",
   "logoUrl": "/tool-logos/editimgtext.webp",
   "name": "EditImgText",

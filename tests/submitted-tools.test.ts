@@ -6,7 +6,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 298)
+  assert.equal(SUBMITTED_TOOLS.length, 301)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -215,4 +215,18 @@ test('listing-only editorial scores preserve overview titles and website markup'
     assert.equal(toolSchema(site)['@type'], 'WebPage')
     assert.equal('aggregateRating' in toolSchema(site), false)
   }
+})
+
+
+test('late December 16 batch adds three standard listings without duplicating Multifate', () => {
+  for (const slug of ['asmrhooklab', 'orzoni', 'lumi']) {
+    const tool = TOOLS.find(t => t.slug === slug)
+    assert.ok(tool, slug)
+    assert.equal(tool.featured, false)
+    assert.equal(tool.rating, null)
+    assert.equal(tool.logoUrl, `/tool-logos/${slug}.webp`)
+  }
+  assert.equal(TOOLS.find(t => t.slug === 'asmrhooklab')?.pricingType, 'paid')
+  assert.equal(TOOLS.filter(t => t.slug === 'multifate').length, 1)
+  assert.equal(TOOLS.find(t => t.slug === 'multifate')?.rating, 4)
 })
