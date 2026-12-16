@@ -5416,12 +5416,13 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "riffwise",
+  "appStoreUrl": "https://apps.apple.com/us/app/riffwise-ai-reply-assistant/id6835486695",
   "demoUrl": "https://riffwise.app/#demo",
-  "demoDescription": "Maker-provided X workflow demo. Music only, without narration; it does not demonstrate the other supported platforms or establish measured performance.",
+  "demoDescription": "Maker-provided desktop Chrome demo on X. It has no narration and does not show the iPhone or iPad keyboard.",
   "chromeWebStoreUrl": "https://chromewebstore.google.com/detail/riffwise-%E2%80%94-ai-reply-gener/nmnmflphiibhdnnbghffjhclhlehelle?utm_source=aibeat&utm_medium=directory&utm_campaign=riffwise_202611&utm_content=install_button",
   "name": "Riffwise",
-  "tagline": "Draft replies from the conversation open in desktop Chrome",
-  "description": "Riffwise is a desktop Chrome extension that drafts replies and quote text for supported social platforms and Gmail. It uses relevant conversation context and writing preferences, then lets the user review, edit, insert or copy the draft. It does not automatically post or send messages. An account is required, and selected writing-request context is sent for AI processing.",
+  "tagline": "Draft replies on desktop Chrome, iPhone, and iPad",
+  "description": "Riffwise drafts replies and quote text. Use the desktop Chrome extension on supported social platforms and Gmail, or the Riffwise keyboard in compatible apps on iPhone and iPad (iOS 16 or iPadOS 16 and later). Review and edit drafts before inserting or copying them. Riffwise never posts or sends automatically. An account is required, and selected context is sent for AI processing.",
   "category": "Productivity",
   "logo": "#2563eb",
   "logoInitials": "R",
@@ -5437,7 +5438,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
     "Tone and reply-length preferences"
   ],
   "cons": [
-    "Desktop Chrome and an account required",
+    "Account required; mobile keyboard works in compatible apps",
     "Conversation context is sent for processing"
   ],
   "alternatives": []

@@ -38,6 +38,7 @@ export interface Tool {
   demoUrl?: string
   demoDescription?: string
   chromeWebStoreUrl?: string
+  appStoreUrl?: string
   affiliateOffer?: { discount: string; code: string }
   featured: boolean
   pros: string[]
