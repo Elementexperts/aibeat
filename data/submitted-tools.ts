@@ -5,6 +5,33 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "neko-arcade",
+  "name": "Neko Arcade",
+  "websiteUrl": "https://nekoarcade.com/",
+  "affiliateUrl": "https://nekoarcade.com/",
+  "listingType": "website",
+  "category": "AI News & Resources",
+  "tagline": "Browse free browser games made with AI",
+  "description": "Neko Arcade is a curated website for discovering browser games made by independent creators who used AI for code, stories or art. It organizes titles by model, newest additions and the publisher’s own scores. Game entries include creator credits and, where available, play notes from Neko Arcade.",
+  "pricing": "Free to browse; the publisher lists free-to-play browser games.",
+  "pricingType": "free",
+  "logo": "#7c3aed",
+  "logoInitials": "NA",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Browse new and top-rated browser games",
+    "Creator credits, AI model tags and publisher play notes"
+  ],
+  "cons": [
+    "A discovery site, not a game-making tool",
+    "Game ratings come from Neko Arcade, not AIBeat"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-16T12:16:40.337Z",
+  "logoUrl": "/tool-logos/neko-arcade.webp"
+},
+{
   "slug": "asmrhooklab",
   "name": "ASMRHookLab",
   "websiteUrl": "https://www.ai-asmr.co/",
