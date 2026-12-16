@@ -119,6 +119,24 @@ export default async function NewsPage({
         ))}
       </div>
 
+      {!selectedCategory && currentPage === 1 && Date.now() < Date.parse('2026-12-19T14:30:00Z') && (
+        <aside id="packt-langgraph-workshop" aria-labelledby="packt-workshop-title" className="scroll-mt-24 border-b border-border bg-paper-2 px-6 py-6">
+          <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,12rem)]">
+            <div>
+              <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-3">Affiliate partner feature · Packt</p>
+              <h2 id="packt-workshop-title" className="headline-md mb-2 text-ink">Build AI Research Agents with LangGraph</h2>
+              <p className="mb-2 text-sm leading-relaxed text-ink-2">In this three-hour online workshop, you’ll start with a fixed research workflow and add tool use, planning, and persistent memory. You’ll work with real SEC filings, inspect execution traces, and check the agent’s answers against the source material.</p>
+              <p className="mb-3 text-sm text-ink-2"><time dateTime="2026-12-19T14:30:00Z">Saturday, December 19, 14:30–17:30 UTC</time>. Use <strong>AIBEAT20</strong> for 20% off an eligible ticket.</p>
+              <p className="mb-3 text-xs text-ink-3">AIBeat may earn a commission on eligible registrations.</p>
+              <a href="https://www.eventbrite.co.uk/e/build-ai-research-agents-with-langgraph-react-planning-and-memory-tickets-2003503477835?aff=aibeat&amp;discount=AIBEAT20" rel="sponsored noopener" target="_blank" className="inline-flex rounded border border-ink px-3 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:text-beat-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">View tickets on Eventbrite</a>
+            </div>
+            {/* Approved Packt artwork, hosted locally so the placement does not depend on mail or an external image host. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/campaigns/packt-langgraph-dec19.webp" alt="Packt workshop poster featuring instructor Alessandro Negro" width={800} height={800} loading="lazy" decoding="async" className="h-auto w-full max-w-48 rounded border border-border" />
+          </div>
+        </aside>
+      )}
+
       {heroArticle ? (
         <div className="grid grid-cols-1 md:grid-cols-[1fr_300px]">
           <div className="border-r border-border">
