@@ -5,7 +5,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 285)
+  assert.equal(SUBMITTED_TOOLS.length, 298)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -158,4 +158,20 @@ test('December 16 retry batch lists three distinct standard entries', () => {
   assert.deepEqual(entries.map(tool => tool.pricingType), ['freemium', 'freemium', 'free'])
   assert.equal(entries[2].listingType, 'website')
   assert.match(entries[1].pricing, /10 signup credits/)
+})
+
+
+test('December 16 editorial batch keeps the new listings standard and distinct', () => {
+  const slugs = ["editimgtext","newsongai","merchant-interview-system","free-ai-image-editor","vidbreak","maxrouter","openpond","coworking-price-index","zentor","allinvestview","multifate","ai-image-to-3d","massvai"]
+  for (const slug of slugs) {
+    const matches = TOOLS.filter(tool => tool.slug === slug)
+    assert.equal(matches.length, 1, slug)
+    assert.equal(matches[0].featured, false)
+    assert.equal(matches[0].rating, null)
+    assert.equal(matches[0].affiliateUrl, matches[0].websiteUrl)
+  }
+  const merchant = TOOLS.find(tool => tool.slug === 'merchant-interview-system')!
+  const launchOS = TOOLS.find(tool => tool.slug === 'launch-os')!
+  assert.notEqual(productIdentity(merchant.websiteUrl), productIdentity(launchOS.websiteUrl))
+  assert.equal(TOOLS.find(tool => tool.slug === 'coworking-price-index')?.listingType, 'website')
 })
