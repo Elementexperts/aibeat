@@ -130,3 +130,17 @@ test('editorial scores apply to reviewed directory entries only', () => {
     assert.equal(TOOLS.find(tool => tool.slug === slug)?.rating, score, slug)
   }
 })
+
+
+test('Riffwise offers iPhone and iPad support while retaining its standard desktop listing', () => {
+  const tool = TOOLS.find(tool => tool.slug === 'riffwise')
+  assert.ok(tool)
+  assert.match(tool.tagline, /desktop Chrome, iPhone, and iPad/)
+  assert.match(tool.description, /keyboard in compatible apps on iPhone and iPad/)
+  assert.match(tool.demoDescription ?? '', /desktop Chrome demo on X/)
+  assert.equal(tool.appStoreUrl, 'https://apps.apple.com/us/app/riffwise-ai-reply-assistant/id6835486695')
+  assert.equal(new URL(tool.chromeWebStoreUrl!).searchParams.get('utm_campaign'), 'riffwise_202611')
+  assert.equal(tool.featured, false)
+  assert.equal(tool.rating, null)
+  assert.deepEqual(TOOLS.filter(tool => tool.appStoreUrl).map(tool => tool.slug), ['riffwise'])
+})

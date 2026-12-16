@@ -151,6 +151,16 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
                   Install for Chrome →
                 </a>
               )}
+              {tool.appStoreUrl && (
+                <a
+                  href={tool.appStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-white/30 text-white px-5 py-2 text-sm font-semibold hover:bg-white/10 transition-colors"
+                >
+                  Download on the App Store →
+                </a>
+              )}
               <a
                 href={tool.affiliateUrl}
                 data-analytics-event="tool_outbound_click"
