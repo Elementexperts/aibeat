@@ -6,6 +6,7 @@ import type { Tool } from '@/lib/data'
 export const SUBMITTED_TOOLS: Tool[] = [
 {
   "slug": "editimgtext",
+  "logoUrl": "/tool-logos/editimgtext.webp",
   "name": "EditImgText",
   "websiteUrl": "https://editimgtext.com/",
   "affiliateUrl": "https://editimgtext.com/",
@@ -31,6 +32,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "newsongai",
+  "logoUrl": "/tool-logos/newsongai.webp",
   "name": "NewSongAI",
   "websiteUrl": "https://newsongai.com/",
   "affiliateUrl": "https://newsongai.com/",
@@ -56,6 +58,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "merchant-interview-system",
+  "logoUrl": "/tool-logos/merchant-interview-system.webp",
   "name": "Merchant Interview System",
   "websiteUrl": "https://launchautomation.ai/merchant-interview",
   "affiliateUrl": "https://launchautomation.ai/merchant-interview",
@@ -81,6 +84,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "free-ai-image-editor",
+  "logoUrl": "/tool-logos/free-ai-image-editor.webp",
   "name": "Free AI Image Editor",
   "websiteUrl": "https://free-ai-image-editor.com/",
   "affiliateUrl": "https://free-ai-image-editor.com/",
@@ -106,6 +110,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "vidbreak",
+  "logoUrl": "/tool-logos/vidbreak.webp",
   "name": "VidBreak",
   "websiteUrl": "https://vidbreak.com/",
   "affiliateUrl": "https://vidbreak.com/",
@@ -131,6 +136,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "maxrouter",
+  "logoUrl": "/tool-logos/maxrouter.webp",
   "name": "Max Router",
   "websiteUrl": "https://maxrouterai.com/",
   "affiliateUrl": "https://maxrouterai.com/",
@@ -156,6 +162,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "openpond",
+  "logoUrl": "/tool-logos/openpond.webp",
   "name": "OpenPond",
   "websiteUrl": "https://openpond.ai/",
   "affiliateUrl": "https://openpond.ai/",
@@ -181,6 +188,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "coworking-price-index",
+  "logoUrl": "/tool-logos/coworking-price-index.webp",
   "name": "Coworking Price Index by CoworkingView",
   "websiteUrl": "https://coworkingview.com/en/tools/price-index",
   "affiliateUrl": "https://coworkingview.com/en/tools/price-index",
@@ -207,6 +215,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "zentor",
+  "logoUrl": "/tool-logos/zentor.webp",
   "name": "Zentor",
   "websiteUrl": "https://zentor.ai/",
   "affiliateUrl": "https://zentor.ai/",
@@ -232,6 +241,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "allinvestview",
+  "logoUrl": "/tool-logos/allinvestview.webp",
   "name": "AllInvestView",
   "websiteUrl": "https://www.allinvestview.com/",
   "affiliateUrl": "https://www.allinvestview.com/",
@@ -257,6 +267,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "multifate",
+  "logoUrl": "/tool-logos/multifate.webp",
   "name": "Multifate",
   "websiteUrl": "https://multifate.com/reports/2027",
   "affiliateUrl": "https://multifate.com/reports/2027",
@@ -282,6 +293,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "ai-image-to-3d",
+  "logoUrl": "/tool-logos/ai-image-to-3d.webp",
   "name": "AI Image to 3D",
   "websiteUrl": "https://aiimageto3d.net/",
   "affiliateUrl": "https://aiimageto3d.net/",
@@ -307,6 +319,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "massvai",
+  "logoUrl": "/tool-logos/massvai.webp",
   "name": "Massvai",
   "websiteUrl": "https://massvai.com/",
   "affiliateUrl": "https://massvai.com/",
@@ -332,6 +345,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "drawlesson",
+  "logoUrl": "/tool-logos/drawlesson.webp",
   "name": "DrawLesson",
   "websiteUrl": "https://drawlesson.com/",
   "category": "Education",
@@ -357,6 +371,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "clean-voice-app",
+  "logoUrl": "/tool-logos/clean-voice-app.webp",
   "name": "Clean Voice",
   "websiteUrl": "https://cleanvoice.app/",
   "category": "AI Audio",
@@ -382,6 +397,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "free-tools-ai",
+  "logoUrl": "/tool-logos/free-tools-ai.webp",
   "name": "Free Tools AI",
   "websiteUrl": "https://freetoolsai.site/",
   "listingType": "website",
