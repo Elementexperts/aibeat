@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { isDeliboraNewsletterWindow, DELIBORA_SPONSOR_HTML, DELIBORA_SPONSOR_TEXT, isClemtaNewsletterWindow, CLEMTA_SPONSOR_HTML, CLEMTA_SPONSOR_TEXT, CLEMTA_NEWSLETTER_KEY } from './weekly-tools-sponsor'
+import { isDeliboraNewsletterWindow, DELIBORA_SPONSOR_HTML, DELIBORA_SPONSOR_TEXT, isClemtaNewsletterWindow, CLEMTA_SPONSOR_HTML, CLEMTA_SPONSOR_TEXT, CLEMTA_NEWSLETTER_KEY, isPacktNewsletterWindow, PACKT_SPONSOR_HTML, PACKT_SPONSOR_TEXT, PACKT_DISCLOSURE, PACKT_WEEKLY_TOOL_SLUGS } from './weekly-tools-sponsor'
 import { TOOLS, type Tool } from './data'
 
 const SITE_URL = 'https://www.aibeat.dev'
@@ -61,11 +61,12 @@ export function buildWeeklyToolsNewsletter(input: { tools?: Tool[]; slugs?: stri
   const now = input.now ?? new Date()
   const delibora = isDeliboraNewsletterWindow(now)
   const clemta = isClemtaNewsletterWindow(now)
-  const sponsorHtml = delibora ? DELIBORA_SPONSOR_HTML : clemta ? CLEMTA_SPONSOR_HTML : PICTORY_PARTNER_HTML
-  const sponsorText = delibora ? DELIBORA_SPONSOR_TEXT : clemta ? CLEMTA_SPONSOR_TEXT : PICTORY_PARTNER_TEXT
-  const subjectTail = delibora ? 'Delibora' : clemta ? 'Clemta' : 'a Pictory discount'
-  const disclosure = delibora ? 'Sponsored placement: Delibora is featured in this newsletter.' : clemta ? 'Partner disclosure: Clemta is an AIBeat partner and is featured in a separate sponsored placement in this issue.' : 'Affiliate disclosure: the Pictory link is an affiliate link. AIBeat may earn a commission if you purchase through it, at no additional cost to you.'
-  const selectedTools = selectWeeklyTools({ tools: input.tools, slugs: input.slugs, limit: 8 })
+  const packt = isPacktNewsletterWindow(now)
+  const sponsorHtml = packt ? PACKT_SPONSOR_HTML : delibora ? DELIBORA_SPONSOR_HTML : clemta ? CLEMTA_SPONSOR_HTML : PICTORY_PARTNER_HTML
+  const sponsorText = packt ? PACKT_SPONSOR_TEXT : delibora ? DELIBORA_SPONSOR_TEXT : clemta ? CLEMTA_SPONSOR_TEXT : PICTORY_PARTNER_TEXT
+  const subjectTail = packt ? 'a Packt workshop' : delibora ? 'Delibora' : clemta ? 'Clemta' : 'a Pictory discount'
+  const disclosure = packt ? PACKT_DISCLOSURE : delibora ? 'Sponsored placement: Delibora is featured in this newsletter.' : clemta ? 'Partner disclosure: Clemta is an AIBeat partner and is featured in a separate sponsored placement in this issue.' : 'Affiliate disclosure: the Pictory link is an affiliate link. AIBeat may earn a commission if you purchase through it, at no additional cost to you.'
+  const selectedTools = selectWeeklyTools({ tools: input.tools, slugs: input.slugs ?? (packt && !input.tools ? [...PACKT_WEEKLY_TOOL_SLUGS] : undefined), limit: 8 })
   const hasServices = selectedTools.some(tool => tool.listingType === 'service')
   const selectionLabel = hasServices ? 'tools and founder services' : 'tools'
   const heading = hasServices ? 'Latest tools and founder services on AIBeat' : 'Latest tools launched on AIBeat'
