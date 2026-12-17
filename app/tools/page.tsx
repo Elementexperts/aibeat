@@ -112,7 +112,7 @@ export default function ToolsPage() {
             Is your tool<br />missing from the list?
           </h2>
           <p className="text-xs text-ink-3 mb-4 leading-relaxed">
-            We review 10–15 new tools every month. Submit yours for consideration — completely free.
+            We review 100+ new tools every month. Submit yours for consideration — completely free.
           </p>
           <Link
             href="/submit"
