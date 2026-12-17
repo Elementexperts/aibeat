@@ -37,7 +37,16 @@ export function createReceiptSources(env: Env, fetchImpl: typeof fetch = fetch) 
   }
 
   return {
-    newReceipts: (since: Date) => rows({ kind: 'in.(tool_submission,newsletter)', status: 'in.(NEW,IN_REVIEW,COMPLETED)', created_at: `gte.${since.toISOString()}`, email: 'not.is.null' }),
+    newReceipts: (since: Date) => {
+      // Filter before pagination so newsletter signups cannot crowd out tool receipts.
+      const includeNewsletter = env.ACK_NEWSLETTER_DRAFTS === 'true'
+      return rows({
+        kind: includeNewsletter ? 'in.(tool_submission,newsletter)' : 'eq.tool_submission',
+        status: includeNewsletter ? 'in.(NEW,IN_REVIEW,COMPLETED)' : 'in.(NEW,IN_REVIEW)',
+        created_at: `gte.${since.toISOString()}`,
+        email: 'not.is.null',
+      })
+    },
     avoidOffersForHistory,
   }
 }

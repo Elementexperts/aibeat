@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-      - name: Prepare unsent tool and newsletter replies
+      - name: Prepare unsent form acknowledgment replies
         env:
           ACKNOWLEDGMENTS_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'true' || 'false' }}
           SUBMISSIONS_SUPABASE_URL: ${{ vars.SUBMISSIONS_SUPABASE_URL }}
@@ -68,6 +68,8 @@ jobs:
           GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
           GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          # Pause signup receipts by default; this does not control signup or newsletter delivery.
+          ACK_NEWSLETTER_DRAFTS: ${{ vars.ACK_NEWSLETTER_DRAFTS || 'false' }}
           GMAIL_FROM_NAME: AIBeat
           GMAIL_FROM_EMAIL: hello@aibeat.dev
           # Enabled for production acknowledgment drafts after the sandbox match. Set the variable to false to roll back.
