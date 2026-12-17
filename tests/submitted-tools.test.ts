@@ -1,12 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { TOOLS, getFeaturedTools, getPopularTools, getToolRatingLabel, getToolPopularityScore } from '../lib/data'
 import { toolMetadata, toolSchema } from '../lib/tool-seo'
 import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 302)
+  assert.equal(SUBMITTED_TOOLS.length, 311)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -240,4 +241,18 @@ test('Neko Arcade is a free, unscored website resource', () => {
   assert.equal(tool.rating, null)
   assert.equal(tool.featured, false)
   assert.equal(tool.logoUrl, '/tool-logos/neko-arcade.webp')
+})
+
+
+test('December 17 reviews add standard unsponsored listings with local logos', () => {
+  const slugs = ["otobiz", "raphael-ai", "colorz", "ai-hairstyle-changer", "cleanyourtv-ai", "couple-video", "anyshare", "wordcraft-online", "kerox"]
+  for (const slug of slugs) {
+    const item = TOOLS.find(tool => tool.slug === slug)
+    assert.ok(item, slug)
+    assert.equal(item.rating, null)
+    assert.equal(item.featured, false)
+    assert.equal(item.logoUrl, '/tool-logos/' + slug + '.webp')
+    assert.equal(readFileSync('public' + item.logoUrl).subarray(8, 12).toString(), 'WEBP')
+    assert.ok(item.directoryPublishedAt)
+  }
 })

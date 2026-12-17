@@ -5,6 +5,223 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "kerox",
+  "name": "Kerox",
+  "websiteUrl": "https://kerox.ai/",
+  "affiliateUrl": "https://kerox.ai/",
+  "category": "AI Video",
+  "tagline": "Access image and video models through one Studio and API",
+  "description": "Kerox offers a browser Studio and a developer API for image and video generation. Charges depend on the model and settings. Download generated assets for long-term storage.",
+  "pricing": "Pay-as-you-go prepaid credits from US$10; no subscription.",
+  "pricingType": "paid",
+  "logo": "#d46234",
+  "logoInitials": "KX",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Browser Studio and one developer API for multiple models"
+  ],
+  "cons": [
+    "Prepaid credits and limited hosted output retention"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/kerox.webp"
+},
+{
+  "slug": "wordcraft-online",
+  "name": "WordCraft Online",
+  "websiteUrl": "https://wordcraftai.ai/",
+  "affiliateUrl": "https://wordcraftai.ai/",
+  "category": "Productivity",
+  "tagline": "Edit DOCX files in a browser and export them as PDFs",
+  "description": "WordCraft Online edits DOCX files, formats text and tables, and exports documents as PDFs. Its optional AI writing assistant uses credits.",
+  "pricing": "Free browser editor; optional AI writing help uses credits.",
+  "pricingType": "free",
+  "logo": "#286bd1",
+  "logoInitials": "WC",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Browser-based DOCX editing and PDF export"
+  ],
+  "cons": [
+    "Alpha editor; check formatting on complex files after export"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/wordcraft-online.webp"
+},
+{
+  "slug": "anyshare",
+  "name": "AnyShare",
+  "websiteUrl": "https://anyshare.ai/",
+  "affiliateUrl": "https://anyshare.ai/",
+  "category": "Developer Tools",
+  "tagline": "Turn files, folders, or ZIP archives into shareable web pages",
+  "description": "AnyShare publishes uploaded PDFs, Markdown, static sites, media, and other files as shareable pages. Users can create a temporary link without an account. Developers can publish from compatible AI coding tools through the AnyShare integration.",
+  "pricing": "Free quick shares with file and expiration limits; free account links can last longer.",
+  "pricingType": "freemium",
+  "logo": "#312e81",
+  "logoInitials": "AS",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Browser previews for different file types"
+  ],
+  "cons": [
+    "Anonymous links expire after one hour"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/anyshare.webp"
+},
+{
+  "slug": "couple-video",
+  "name": "couple.video",
+  "websiteUrl": "https://couple.video/",
+  "affiliateUrl": "https://couple.video/",
+  "category": "AI Video",
+  "tagline": "Turn a couple’s story into an animated short film",
+  "description": "couple.video creates a personalized animated short from answers about how a couple met and moments from their story. Users can preview the characters and poster before deciding whether to pay for the film.",
+  "pricing": "Free character and poster preview; finished films start at US$49.90 as a one-time purchase.",
+  "pricingType": "paid",
+  "logo": "#e45d76",
+  "logoInitials": "CV",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Character and poster preview before purchase"
+  ],
+  "cons": [
+    "The finished film is paid"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/couple-video.webp"
+},
+{
+  "slug": "cleanyourtv-ai",
+  "name": "CleanYourTV.AI",
+  "websiteUrl": "https://cleanyourtv.ai/",
+  "affiliateUrl": "https://cleanyourtv.ai/",
+  "category": "Other",
+  "tagline": "Inspect installed apps and review settings on a compatible TV",
+  "description": "CleanYourTV.AI is an independent companion for supported Android TV and Google TV devices. It shows installed apps, offers guided setup help, and lets users review proposed changes. Plus can apply supported cleanup and home-screen changes.",
+  "pricing": "Free inspection and limited setup help; Plus adds compatible cleanup and customization.",
+  "pricingType": "freemium",
+  "logo": "#145143",
+  "logoInitials": "CT",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "App inspection before making changes"
+  ],
+  "cons": [
+    "Compatibility varies by device; does not remove in-video ads"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/cleanyourtv-ai.webp"
+},
+{
+  "slug": "ai-hairstyle-changer",
+  "name": "AI Hairstyle Changer",
+  "websiteUrl": "https://aihairstylechanger.ai/",
+  "affiliateUrl": "https://aihairstylechanger.ai/",
+  "category": "AI Image",
+  "tagline": "Preview haircuts and colors on a portrait",
+  "description": "AI Hairstyle Changer applies hairstyle and color presets to a photo so users can compare looks. It also supports using a reference photo. The result is a visual simulation, not a prediction of a real salon outcome.",
+  "pricing": "One free guest preview; further generations use credits or a paid plan.",
+  "pricingType": "freemium",
+  "logo": "#8b5cf6",
+  "logoInitials": "AH",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Hairstyle and color presets with reference-photo support"
+  ],
+  "cons": [
+    "Requires uploading a portrait"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/ai-hairstyle-changer.webp"
+},
+{
+  "slug": "colorz",
+  "name": "Colorz",
+  "websiteUrl": "https://www.colorz.ai/",
+  "affiliateUrl": "https://www.colorz.ai/",
+  "category": "AI Image",
+  "tagline": "Turn a prompt or photo into printable coloring pages",
+  "description": "Colorz creates coloring pages from descriptions or photos and can assemble themed books. It offers printable PNG and PDF exports. Publishing and commercial-use options depend on the plan.",
+  "pricing": "Limited free page credits; paid plans add capacity and publishing features.",
+  "pricingType": "freemium",
+  "logo": "#a54aed",
+  "logoInitials": "CZ",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Prompt-to-page and photo-to-page workflows"
+  ],
+  "cons": [
+    "Some publishing features require a paid plan"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/colorz.webp"
+},
+{
+  "slug": "raphael-ai",
+  "name": "Raphael AI",
+  "websiteUrl": "https://raphael.app/",
+  "affiliateUrl": "https://raphael.app/",
+  "category": "AI Image",
+  "tagline": "Generate images from prompts in your browser",
+  "description": "Raphael AI offers basic image generation without a login and a selection of models and styles. Paid tiers add premium models and processing options. The free experience does not include every model.",
+  "pricing": "Basic generation is free without a login; premium tools require a paid plan or credits.",
+  "pricingType": "freemium",
+  "logo": "#222222",
+  "logoInitials": "RA",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Basic generation without an account"
+  ],
+  "cons": [
+    "Premium models have separate access limits"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.308Z",
+  "logoUrl": "/tool-logos/raphael-ai.webp"
+},
+{
+  "slug": "otobiz",
+  "name": "Otobiz",
+  "websiteUrl": "https://otobiz.ai/",
+  "affiliateUrl": "https://otobiz.ai/",
+  "category": "Marketing",
+  "tagline": "Schedule social posts and manage conversations in one inbox",
+  "description": "Otobiz brings connected social accounts, post scheduling, and conversations into one workspace. Teams can plan posts in the app or work from a compatible AI assistant. Supported actions and permissions depend on the platform.",
+  "pricing": "Introductory credits for 30 days, then prepaid pricing by connection and usage.",
+  "pricingType": "paid",
+  "logo": "#221c49",
+  "logoInitials": "OT",
+  "rating": null,
+  "featured": false,
+  "pros": [
+    "Social scheduling and shared inbox"
+  ],
+  "cons": [
+    "Requires connecting social accounts"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-17T05:37:12.307Z",
+  "logoUrl": "/tool-logos/otobiz.webp"
+},
+
+{
   "slug": "neko-arcade",
   "name": "Neko Arcade",
   "websiteUrl": "https://nekoarcade.com/",
