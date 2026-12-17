@@ -7,7 +7,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 316)
+  assert.equal(SUBMITTED_TOOLS.length, 317)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -125,6 +125,12 @@ test('December submissions remain standard, private-contact-free and pricing-qua
 
 test('editorial scores apply to reviewed directory entries only', () => {
   for (const [slug, score] of [
+    ['wordcraft-online', 4.1],
+    ['sprites', 4.5],
+    ['mytattoo', 4.1],
+    ['rapvideogenerator-io', 4.2],
+    ['seedance-ai', 4.4],
+    ['vamireverse', 4.6],
     ['kitline', 4], ['emaildj', 4.2], ['notfair', 4.3], ['jevjob', 4.1],
     ['photo-background-changer', 4], ['coloringpage-ai', 4], ['hum-to-search', 4],
     ['topkaroge', 4.1], ['solveacross', 4.1], ['mojisuu', null],
@@ -249,7 +255,7 @@ test('December 17 reviews add standard unsponsored listings with local logos', (
   for (const slug of slugs) {
     const item = TOOLS.find(tool => tool.slug === slug)
     assert.ok(item, slug)
-    assert.equal(item.rating, null)
+    assert.equal(item.rating, slug === 'wordcraft-online' ? 4.1 : null)
     assert.equal(item.featured, false)
     assert.equal(item.logoUrl, '/tool-logos/' + slug + '.webp')
     assert.equal(readFileSync('public' + item.logoUrl).subarray(8, 12).toString(), 'WEBP')

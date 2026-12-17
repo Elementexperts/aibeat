@@ -1321,6 +1321,7 @@
   },
   {
     "slug": "mingle",
+    "logoUrl": "/tool-logos/mingle.png",
     "name": "Mingle",
     "tagline": "Real-time browser-based voice translator for conversations and video meetings",
     "description": "Mingle.Fit is a real-time voice translation web app that works in modern browsers without extra software or dedicated hardware. It enables two or more people to speak their own languages face to face or across video meetings, providing live captions and natural text-to-speech playback in more than 60 languages. Features include split-screen viewing, earbud routing, session sharing via QR code or link, and searchable conversation transcripts.",

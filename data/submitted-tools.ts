@@ -5,6 +5,31 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "qalam",
+  "name": "Qalam",
+  "websiteUrl": "https://www.apnaqalam.com/",
+  "affiliateUrl": "https://www.apnaqalam.com/",
+  "category": "Writing",
+  "tagline": "Dictate Urdu or convert Roman Urdu into Urdu script",
+  "description": "Qalam is an Urdu keyboard for iPhone and Android. Users can dictate messages, type with a phonetic keyboard or convert Roman Urdu into Urdu script directly in messaging, email and notes apps. Voice typing and live translation use credits.",
+  "pricing": "Free keyboard with 20 introductory voice credits and optional paid plans",
+  "pricingType": "freemium",
+  "logo": "#FACC15",
+  "logoInitials": "Q",
+  "logoUrl": "/tool-logos/qalam.png",
+  "directoryPublishedAt": "2026-12-17T11:51:18.481Z",
+  "pros": [
+    "Phonetic typing and Roman Urdu conversion",
+    "Dictation across apps"
+  ],
+  "cons": [
+    "Voice typing and translation use credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "sprites",
   "name": "Sprites",
   "websiteUrl": "https://sprites.ai",

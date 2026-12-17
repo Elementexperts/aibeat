@@ -2095,6 +2095,12 @@ const CURATED_TOOLS: Tool[] = [
 // ============================================================
 // Editorial AIBeat scores are assigned after review, never by submission automation.
 const editorialScores = new Map<string, number>([
+  ['wordcraft-online', 4.1],
+  ['sprites', 4.5],
+  ['mytattoo', 4.1],
+  ['rapvideogenerator-io', 4.2],
+  ['seedance-ai', 4.4],
+  ['vamireverse', 4.6],
   ['kitline', 4],
   ['emaildj', 4.2],
   ['tenmiki', 4],
