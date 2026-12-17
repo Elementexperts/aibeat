@@ -5,6 +5,126 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "sprites",
+  "name": "Sprites",
+  "websiteUrl": "https://sprites.ai",
+  "affiliateUrl": "https://sprites.ai",
+  "category": "Marketing",
+  "tagline": "Build and manage ad campaigns with an AI agent",
+  "description": "Sprites helps marketing teams research competitor ads and create image and video campaigns. Teams can review proposed changes before the agent applies them across connected advertising accounts.",
+  "pricing": "Paid plans with a paid seven-day trial",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/sprites.png",
+  "directoryPublishedAt": "2026-12-17T10:27:03.471Z",
+  "pros": [
+    "Campaign approvals across channels"
+  ],
+  "cons": [
+    "Requires connected ad accounts"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mytattoo",
+  "name": "MyTattoo",
+  "websiteUrl": "https://www.mytattoo.ai/",
+  "affiliateUrl": "https://www.mytattoo.ai/",
+  "category": "AI Design",
+  "tagline": "Preview tattoo ideas and prepare a stencil",
+  "description": "MyTattoo turns a written idea into a design that users can preview on skin. Compare styles and placements, then bring the image and stencil to a tattoo artist to discuss sizing and line work.",
+  "pricing": "Free plan and paid tiers",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mytattoo.png",
+  "directoryPublishedAt": "2026-12-17T10:27:03.495Z",
+  "pros": [
+    "Placement previews"
+  ],
+  "cons": [
+    "An artist should review the stencil"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "rapvideogenerator-io",
+  "name": "AI Rap Video Generator",
+  "websiteUrl": "https://rapvideogenerator.io/",
+  "affiliateUrl": "https://rapvideogenerator.io/",
+  "category": "AI Video",
+  "tagline": "Animate a portrait with four lines of rap lyrics",
+  "description": "AI Rap Video Generator on RapVideoGenerator.io turns a portrait and four lines of English lyrics into a 12-second performance with vocals and a beat. Creators should use a photo they have permission to animate.",
+  "pricing": "Free writing tool with credit-based video rendering",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/rapvideogenerator-io.png",
+  "directoryPublishedAt": "2026-12-17T10:27:03.495Z",
+  "pros": [
+    "Short lyric prompts"
+  ],
+  "cons": [
+    "Video generation requires sign-in and credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "seedance-ai",
+  "name": "Seedance AI",
+  "websiteUrl": "https://seedanceai.dev/",
+  "affiliateUrl": "https://seedanceai.dev/",
+  "category": "AI Video",
+  "tagline": "Plan short clips from prompts and reference photos",
+  "description": "Seedance AI is an independent video workspace for turning a shot idea or a pair of photos into a short clip. Creators can inspect sample footage, reuse prompts and check credit costs before rendering.",
+  "pricing": "Trial credits for eligible accounts and paid renders",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/seedance-ai.png",
+  "directoryPublishedAt": "2026-12-17T10:27:03.495Z",
+  "pros": [
+    "Reusable shot settings"
+  ],
+  "cons": [
+    "Trial output is limited"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vamireverse",
+  "name": "VamiReverse",
+  "websiteUrl": "https://vamireverse.com/",
+  "affiliateUrl": "https://vamireverse.com/",
+  "category": "Developer Tools",
+  "tagline": "Review evidence behind suspicious file reports",
+  "description": "VamiReverse helps security teams assess suspicious files using AI agents. Reports link findings to supporting evidence, flag gaps in the analysis and export to PDF, HTML or Markdown.",
+  "pricing": "Pricing by request",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vamireverse.png",
+  "directoryPublishedAt": "2026-12-17T10:27:03.495Z",
+  "pros": [
+    "Evidence linked to findings"
+  ],
+  "cons": [
+    "Analysts must review coverage gaps"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "kerox",
   "name": "Kerox",
   "websiteUrl": "https://kerox.ai/",
