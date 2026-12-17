@@ -50,9 +50,32 @@ test('Clemta has one separately keyed sponsored issue with untracked links', () 
     }
     assert.equal(n.selectedTools.length, 8)
   }
-  const next = buildWeeklyToolsNewsletter({ tools, now: new Date('2026-12-18T16:00:00Z') })
+  const next = buildWeeklyToolsNewsletter({ tools, now: new Date('2026-12-15T16:00:00Z') })
   assert.match(next.subject, /Pictory discount/)
   assert.notEqual(next.key, prior.key)
+})
+
+test('the eight-tool Packt issue switches back to Pictory at workshop start', () => {
+  const slugs = ['lansy-desk', 'maxrouter', 'mp4tosrt', 'openpond', 'coworking-price-index', 'vidbreak', 'free-ai-image-editor', 'merchant-interview-system']
+  const before = buildWeeklyToolsNewsletter({ slugs, now: new Date('2026-12-16T15:59:59.999Z') })
+  assert.ok(before.html.includes(PICTORY_PARTNER_HTML))
+  for (const date of ['2026-12-16T16:00:00Z', '2026-12-18T16:00:00Z', '2026-12-19T14:29:59.999Z']) {
+    const issue = buildWeeklyToolsNewsletter({ now: new Date(date) })
+    assert.match(issue.subject, /a Packt workshop$/)
+    assert.deepEqual(issue.selectedTools.map(tool => tool.slug), slugs)
+    assert.equal(issue.key, before.key, 'regenerating the same batch updates the draft')
+    assert.match(issue.html, /aff=aibeat&amp;discount=AIBEAT20/)
+    assert.match(issue.plainText, /aff=aibeat&discount=AIBEAT20/)
+    for (const body of [issue.html, issue.plainText]) {
+      assert.match(body, /Affiliate partner feature · Packt/)
+      assert.match(body, /AIBeat may earn a commission/)
+      assert.doesNotMatch(body, /Pictory|Clemta|Delibora/)
+    }
+  }
+  const after = buildWeeklyToolsNewsletter({ slugs, now: new Date('2026-12-19T14:30:00Z') })
+  assert.ok(after.html.includes(PICTORY_PARTNER_HTML))
+  assert.match(after.subject, /Pictory discount$/)
+  assert.doesNotMatch(after.html + after.plainText, /Packt|AIBEAT20/)
 })
 
 test('weekly tools draft contains exactly eight current tools and preserves Pictory promotion verbatim', () => {

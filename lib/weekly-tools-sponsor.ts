@@ -30,3 +30,28 @@ ${clemtaHeadline}
 ${clemtaSummary}
 Explore Clemta on AIBeat: ${clemtaUrl}`
 export const CLEMTA_SPONSOR_HTML = `<div style="margin:0 20px 24px;border:2px solid #111;background:#fff7e8;padding:24px"><div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#d12f2f;font-weight:800">Sponsored partner spotlight</div><img src="https://www.aibeat.dev/images/partners/clemta/icon-blue.png" width="52" height="52" alt="Clemta logo" style="display:block;margin:14px 0;border-radius:10px;background:#fff"><div style="font-family:Georgia,serif;font-size:25px;font-weight:700;line-height:1.2">${clemtaHeadline}</div><p style="font-size:14px;line-height:1.6;color:#444">${clemtaSummary}</p><a href="${clemtaUrl}" style="display:inline-block;background:#a71e1e;color:#fff;text-decoration:none;padding:13px 20px;font-size:14px;font-weight:700" target="_blank">Explore Clemta on AIBeat →</a></div>`
+
+
+export const PACKT_WEEKLY_TOOL_SLUGS = [
+  'lansy-desk', 'maxrouter', 'mp4tosrt', 'openpond', 'coworking-price-index',
+  'vidbreak', 'free-ai-image-editor', 'merchant-interview-system',
+] as const
+
+const packtStart = Date.parse('2026-12-16T21:00:00+05:00')
+const packtWorkshopStart = Date.parse('2026-12-19T14:30:00Z')
+
+export function isPacktNewsletterWindow(now: Date): boolean {
+  const time = now.getTime()
+  return time >= packtStart && time < packtWorkshopStart
+}
+
+const packtUrl = 'https://www.eventbrite.co.uk/e/build-ai-research-agents-with-langgraph-react-planning-and-memory-tickets-2003503477835?aff=aibeat&discount=AIBEAT20'
+const packtTitle = 'Build AI Research Agents with LangGraph, ReAct, Planning and Memory'
+const packtDetails = 'Saturday, December 19 · 14:30–17:30 UTC (19:30–22:30 Tashkent). Use AIBEAT20 for 20% off an eligible ticket.'
+export const PACKT_DISCLOSURE = 'Affiliate disclosure: AIBeat may earn a commission on eligible registrations.'
+export const PACKT_SPONSOR_TEXT = `Affiliate partner feature · Packt
+${packtTitle}
+${packtDetails}
+View tickets on Eventbrite: ${packtUrl}
+${PACKT_DISCLOSURE}`
+export const PACKT_SPONSOR_HTML = `<div style="margin:0 20px 24px;border:2px solid #111;background:#fff7e8;padding:24px"><div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#d12f2f;font-weight:800">Affiliate partner feature · Packt</div><img src="https://www.aibeat.dev/campaigns/packt-langgraph-dec19.webp" width="160" height="160" alt="Official Packt workshop poster" style="display:block;margin:14px 0;max-width:100%;height:auto"><div style="font-family:Georgia,serif;font-size:24px;font-weight:700">${packtTitle}</div><p style="font-size:14px;line-height:1.6">${packtDetails}</p><p><a href="${packtUrl.replace('&', '&amp;')}" rel="sponsored noopener" target="_blank" style="color:#a82a2a;font-weight:700">View tickets on Eventbrite</a></p><p style="font-size:12px;color:#555">${PACKT_DISCLOSURE}</p></div>`
