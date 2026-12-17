@@ -237,7 +237,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
       {/* SUBMIT CTA */}
       <div className="px-6 py-8 text-center border-t-2 border-ink">
         <div className="font-mono text-[10px] text-ink-4 uppercase tracking-widest mb-2">Missing a tool?</div>
-        <h2 className="font-serif text-2xl font-bold text-ink mb-2">We review 10–15 new tools every month</h2>
+        <h2 className="font-serif text-2xl font-bold text-ink mb-2">We review 100+ new tools every month</h2>
         <p className="text-sm text-ink-3 mb-5 max-w-md mx-auto">
           Submit your tool for consideration. Free, no strings attached.
         </p>
