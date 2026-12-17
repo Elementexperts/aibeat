@@ -5,6 +5,56 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "turnshift",
+  "name": "TurnShift",
+  "websiteUrl": "https://turnshift.app/",
+  "affiliateUrl": "https://turnshift.app/",
+  "category": "Productivity",
+  "tagline": "Plan shifts and recurring rotations on a shared team calendar",
+  "description": "TurnShift brings team schedules together on one calendar. People can book days, take turns on a weekly rotation or request cover for a shift. Slack and Microsoft Teams integrations send reminders so teammates can see who is on duty.",
+  "pricing": "Free for up to five people, with paid plans for larger teams",
+  "pricingType": "freemium",
+  "logo": "#1554FF",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/turnshift.png",
+  "directoryPublishedAt": "2026-12-17T12:15:12.971Z",
+  "pros": [
+    "Recurring rotations and shift swaps",
+    "Slack and Microsoft Teams reminders"
+  ],
+  "cons": [
+    "Free plan limited to five people"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mindlyflow",
+  "name": "MindlyFlow",
+  "websiteUrl": "https://mindlyflow.com/",
+  "affiliateUrl": "https://mindlyflow.com/",
+  "category": "AI Image",
+  "tagline": "Create portraits and animated clips from a selfie",
+  "description": "MindlyFlow is a browser-based studio for creating portraits and animating photos. Choose a preset scene to try different outfits and lighting without writing a prompt. The studio also offers music generation and voiceovers. Use only photos and voices you have permission to use.",
+  "pricing": "Free trial tokens with paid token packs",
+  "pricingType": "freemium",
+  "logo": "#F4C3AE",
+  "logoInitials": "MF",
+  "logoUrl": "/tool-logos/mindlyflow.png",
+  "directoryPublishedAt": "2026-12-17T12:07:27.896Z",
+  "pros": [
+    "Preset scenes for portraits",
+    "Photo, video and audio tools in one workspace"
+  ],
+  "cons": [
+    "Token costs vary by generation type"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "qalam",
   "name": "Qalam",
   "websiteUrl": "https://www.apnaqalam.com/",
