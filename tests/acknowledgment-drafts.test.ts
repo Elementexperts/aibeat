@@ -166,3 +166,40 @@ test('the direct checkout flag is passed from Actions without enabling sends', (
   assert.match(workflow, /ACK_DIRECT_STRIPE_LINKS: \$\{\{ vars\.ACK_DIRECT_STRIPE_LINKS \|\| 'true' \}\}/)
   assert.match(worker, /const directCheckout = process\.env\.ACK_DIRECT_STRIPE_LINKS === 'true'/)
 })
+
+test('a newsletter backlog cannot consume any of the 12 tool receipt slots by default', async () => {
+  const since = new Date('2026-12-17T00:00:00Z')
+  const olderNewsletters = Array.from({ length: 12 }, (_, i) => ({ ...rows[2], email: `signup${i}@example.com` }))
+  const tools = Array.from({ length: 13 }, (_, i) => ({
+    ...rows[0], id: `00000000-0000-0000-0000-${String(i + 10).padStart(12, '0')}`,
+  }))
+  const env = { SUBMISSIONS_SUPABASE_URL: 'https://fixture.supabase.co', SUBMISSIONS_SUPABASE_KEY: 'fixture' }
+  const disabled = createReceiptSources(env, async input => {
+    const query = new URL(String(input)).searchParams
+    assert.equal(query.get('kind'), 'eq.tool_submission')
+    assert.equal(query.get('status'), 'in.(NEW,IN_REVIEW)')
+    assert.equal(query.get('created_at'), `gte.${since.toISOString()}`)
+    return Response.json(tools)
+  })
+  const counts = await processAcknowledgments({
+    rows: await disabled.newReceipts(since), ledger: {}, secret: 'fixture',
+    suppression: permitted, evidence: { complete: false, avoidOffer: new Set() },
+    limit: 12, dryRun: true,
+    save: async () => assert.fail('dry run cannot save'),
+    create: async () => assert.fail('dry run cannot create drafts'),
+  })
+  assert.equal(counts.eligible, 12)
+  assert.equal(counts.toolAcknowledgments, 12)
+  assert.equal(counts.newsletter, 0)
+
+  const enabled = createReceiptSources({ ...env, ACK_NEWSLETTER_DRAFTS: 'true' }, async input => {
+    const query = new URL(String(input)).searchParams
+    assert.equal(query.get('kind'), 'in.(tool_submission,newsletter)')
+    assert.equal(query.get('status'), 'in.(NEW,IN_REVIEW,COMPLETED)')
+    return Response.json([...olderNewsletters, ...tools])
+  })
+  assert.equal((await enabled.newReceipts(since)).filter(row => row.kind === 'newsletter').length, 12)
+
+  const workflow = readFileSync('.github/workflows/form-acknowledgment-drafts.yml', 'utf8')
+  assert.ok(workflow.includes("ACK_NEWSLETTER_DRAFTS: ${{ vars.ACK_NEWSLETTER_DRAFTS || 'false' }}"))
+})
