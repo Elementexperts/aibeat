@@ -131,6 +131,10 @@ test('editorial scores apply to reviewed directory entries only', () => {
     ['rapvideogenerator-io', 4.2],
     ['seedance-ai', 4.4],
     ['vamireverse', 4.6],
+    ['mingle', 4.5],
+    ['qalam', 4.2],
+    ['mindlyflow', 4.6],
+    ['turnshift', 4.4],
     ['kitline', 4], ['emaildj', 4.2], ['notfair', 4.3], ['jevjob', 4.1],
     ['photo-background-changer', 4], ['coloringpage-ai', 4], ['hum-to-search', 4],
     ['topkaroge', 4.1], ['solveacross', 4.1], ['mojisuu', null],
@@ -226,11 +230,11 @@ test('listing-only editorial scores preserve overview titles and website markup'
 
 
 test('late December 16 batch adds three standard listings without duplicating Multifate', () => {
-  for (const slug of ['asmrhooklab', 'orzoni', 'lumi']) {
+  for (const [slug, score] of [['asmrhooklab', 4.1], ['orzoni', 4.4], ['lumi', 4.3]] as const) {
     const tool = TOOLS.find(t => t.slug === slug)
     assert.ok(tool, slug)
     assert.equal(tool.featured, false)
-    assert.equal(tool.rating, null)
+    assert.equal(tool.rating, score)
     assert.equal(tool.logoUrl, `/tool-logos/${slug}.webp`)
   }
   assert.equal(TOOLS.find(t => t.slug === 'asmrhooklab')?.pricingType, 'paid')
@@ -238,24 +242,33 @@ test('late December 16 batch adds three standard listings without duplicating Mu
   assert.equal(TOOLS.find(t => t.slug === 'multifate')?.rating, 4)
 })
 
-test('Neko Arcade is a free, unscored website resource', () => {
+test('Neko Arcade is a free website resource', () => {
   const tool = TOOLS.find(t => t.slug === 'neko-arcade')
   assert.ok(tool)
   assert.equal(tool.websiteUrl, 'https://nekoarcade.com/')
   assert.equal(tool.listingType, 'website')
   assert.equal(tool.pricingType, 'free')
-  assert.equal(tool.rating, null)
+  assert.equal(tool.rating, 4)
   assert.equal(tool.featured, false)
   assert.equal(tool.logoUrl, '/tool-logos/neko-arcade.webp')
 })
 
 
 test('December 17 reviews add standard unsponsored listings with local logos', () => {
-  const slugs = ["otobiz", "raphael-ai", "colorz", "ai-hairstyle-changer", "cleanyourtv-ai", "couple-video", "anyshare", "wordcraft-online", "kerox"]
-  for (const slug of slugs) {
+  for (const [slug, score] of [
+    ['kerox', 4.5],
+    ['otobiz', 4.3],
+    ['raphael-ai', 4.3],
+    ['colorz', 4.2],
+    ['ai-hairstyle-changer', 4.1],
+    ['cleanyourtv-ai', 4.5],
+    ['couple-video', 4],
+    ['anyshare', 4.2],
+    ['wordcraft-online', 4.1],
+  ] as const) {
     const item = TOOLS.find(tool => tool.slug === slug)
     assert.ok(item, slug)
-    assert.equal(item.rating, slug === 'wordcraft-online' ? 4.1 : null)
+    assert.equal(item.rating, score)
     assert.equal(item.featured, false)
     assert.equal(item.logoUrl, '/tool-logos/' + slug + '.webp')
     assert.equal(readFileSync('public' + item.logoUrl).subarray(8, 12).toString(), 'WEBP')
