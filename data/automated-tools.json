@@ -1318,5 +1318,31 @@
     "logoInitials": "PB",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-14T20:16:16.813Z"
+  },
+  {
+    "slug": "mingle",
+    "name": "Mingle",
+    "tagline": "Real-time browser-based voice translator for conversations and video meetings",
+    "description": "Mingle.Fit is a real-time voice translation web app that works in modern browsers without extra software or dedicated hardware. It enables two or more people to speak their own languages face to face or across video meetings, providing live captions and natural text-to-speech playback in more than 60 languages. Features include split-screen viewing, earbud routing, session sharing via QR code or link, and searchable conversation transcripts.",
+    "category": "AI Audio",
+    "pricing": "Free plan includes up to 10 live sessions (5 minutes each) without a credit card. Paid plans start from $4/month with 10% off annual billing.",
+    "pricingType": "freemium",
+    "pros": [
+      "Operates entirely in web browsers on iOS, Android, and desktop without app installation",
+      "Supports live spoken audio routing to any wired or Bluetooth earbuds",
+      "Enables two-way conversations and remote video meetings across 60+ languages"
+    ],
+    "cons": [
+      "Free guest sessions are limited to 5 minutes each",
+      "Requires an internet connection for real-time streaming speech recognition and translation"
+    ],
+    "websiteUrl": "https://mingle.fit/",
+    "affiliateUrl": "https://mingle.fit/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "M",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-17T10:44:49.809Z"
   }
 ]
