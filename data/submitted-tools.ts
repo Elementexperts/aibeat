@@ -5,6 +5,659 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "video-ai-maker",
+  "name": "Video AI Maker",
+  "websiteUrl": "https://videoaimaker.app/",
+  "affiliateUrl": "https://videoaimaker.app/",
+  "category": "AI Video",
+  "tagline": "Turn one photo into a five-second clip",
+  "description": "Video AI Maker animates a still image in a browser. Creators can try a short motion test before buying credits for more renders.",
+  "pricing": "Free first Fast clip and paid credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/video-ai-maker.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.237Z",
+  "pros": [
+    "No account for the first test"
+  ],
+  "cons": [
+    "Short clip duration"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "imagetoimageai-dev",
+  "name": "ImageToImageAI.dev",
+  "websiteUrl": "https://imagetoimageai.dev/",
+  "affiliateUrl": "https://imagetoimageai.dev/",
+  "category": "AI Image",
+  "tagline": "Edit a reference photo with text instructions",
+  "description": "ImageToImageAI.dev lets users describe a change to a source photo. It can restyle a scene, replace a background or adjust details while using the original composition as a guide.",
+  "pricing": "Free trial and credit packs",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/imagetoimageai-dev.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Reference-based editing"
+  ],
+  "cons": [
+    "Fine details may change"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "daily-guess-games",
+  "name": "Daily Guess Games",
+  "websiteUrl": "https://dailyguessgames.com/",
+  "affiliateUrl": "https://dailyguessgames.com/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Find daily trivia and rare-answer games",
+  "description": "Daily Guess Games collects short quizzes and daily guessing games. Players can try unusual answers to trivia questions or browse a curated directory for their next puzzle.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "D",
+  "logoUrl": "/tool-logos/daily-guess-games.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Curated game links"
+  ],
+  "cons": [
+    "Daily puzzles have a fixed schedule"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "floorplan-chat",
+  "name": "floorplan.chat",
+  "websiteUrl": "https://floorplan.chat",
+  "affiliateUrl": "https://floorplan.chat",
+  "category": "Design",
+  "tagline": "Draft a floor plan and edit walls in 2D or 3D",
+  "description": "floorplan.chat turns room descriptions into editable layouts. Users can adjust walls, doors and rooms manually and switch views to check the arrangement before sharing a plan.",
+  "pricing": "Free editing and optional paid generation",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "f",
+  "logoUrl": "/tool-logos/floorplan-chat.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Editable room geometry"
+  ],
+  "cons": [
+    "Verify dimensions before building"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ai-panel",
+  "name": "AI Panel",
+  "websiteUrl": "https://ai.dtok.io",
+  "affiliateUrl": "https://ai.dtok.io",
+  "category": "Developer Tools",
+  "tagline": "Manage model API access and prepaid usage",
+  "description": "AI Panel is a self-hosted gateway for applications using OpenAI or Anthropic API formats. Administrators can manage keys, assign usage limits and track balances across upstream providers.",
+  "pricing": "Open-source software with separate hosting and provider costs",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-panel.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Usage controls"
+  ],
+  "cons": [
+    "Requires server administration"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mybotmart",
+  "name": "MyBotMart",
+  "websiteUrl": "https://mybotmart.com",
+  "affiliateUrl": "https://mybotmart.com",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Compare robot specifications and availability",
+  "description": "MyBotMart lets buyers compare home, companion and service robots alongside humanoid models. Product pages collect published prices and availability for research before contacting a seller.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mybotmart.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Multiple robot categories"
+  ],
+  "cons": [
+    "Purchases happen elsewhere"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "blockposter-ai",
+  "name": "BlockPoster.ai",
+  "websiteUrl": "https://blockposter.ai/",
+  "affiliateUrl": "https://blockposter.ai/",
+  "category": "Design",
+  "tagline": "Split an image or PDF across printable sheets",
+  "description": "BlockPoster.ai turns artwork into a tiled PDF for home printers. Users can create artwork with an optional AI tool or bring their own image and assemble the printed sheets into a larger poster.",
+  "pricing": "Free basic PDF export with optional AI tools",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/blockposter-ai.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Works with home printers"
+  ],
+  "cons": [
+    "Large prints require manual assembly"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "muse-image-2",
+  "name": "Muse Image 2",
+  "websiteUrl": "https://museimage2.io/",
+  "affiliateUrl": "https://museimage2.io/",
+  "category": "AI Image",
+  "tagline": "Generate artwork and separate transparent layers",
+  "description": "Muse Image 2 is an independent image workspace for creating compositions from references. Designers can separate subjects, backgrounds and lettering into layers for further editing.",
+  "pricing": "Paid credit packs",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/muse-image-2.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Layer export"
+  ],
+  "cons": [
+    "Complex edges may need cleanup"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "skydive-ai",
+  "name": "Skydive AI",
+  "websiteUrl": "https://skydiveai.app/",
+  "affiliateUrl": "https://skydiveai.app/",
+  "category": "AI Agents",
+  "tagline": "Review a desktop task before letting an assistant act",
+  "description": "Skydive AI lets users describe a desktop task by voice and review the proposed steps. Its web workspace also supports chat and image or video generation.",
+  "pricing": "Starter credits and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/skydive-ai.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Step review"
+  ],
+  "cons": [
+    "Desktop actions require device permissions"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "omnibarta",
+  "name": "OmniBarta",
+  "websiteUrl": "https://omnibarta.digitrixlabs.io/",
+  "affiliateUrl": "https://omnibarta.digitrixlabs.io/",
+  "category": "Business",
+  "tagline": "Manage social commerce messages and orders together",
+  "description": "OmniBarta brings customer conversations, order tracking and point-of-sale records into a shared workspace. Retail teams can also manage staff attendance and payroll alongside sales activity.",
+  "pricing": "Paid plans with a free trial",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/omnibarta.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Shared commerce inbox"
+  ],
+  "cons": [
+    "Setup depends on connected channels"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "hproxy-mcp",
+  "name": "HProxy MCP",
+  "websiteUrl": "https://hproxy.com/proxies-for-ai-agents",
+  "affiliateUrl": "https://hproxy.com/proxies-for-ai-agents",
+  "category": "Developer Tools",
+  "tagline": "Connect AI assistants to proxy and IP utilities",
+  "description": "HProxy MCP provides a hosted connection for assistants that need proxy checks and IP information. Teams can use basic lookup tools without adding credentials for paid services.",
+  "pricing": "Free basic checks and paid proxy services",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/hproxy-mcp.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Hosted MCP connection"
+  ],
+  "cons": [
+    "Some functions require an API key"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "sam-3d",
+  "name": "SAM 3D",
+  "websiteUrl": "https://sam-3d.com/",
+  "affiliateUrl": "https://sam-3d.com/",
+  "category": "Design",
+  "tagline": "Create a 3D draft from a single image",
+  "description": "SAM 3D is a browser workspace for reconstructing objects and scenes from reference images. Designers can inspect the resulting geometry before deciding which parts need manual refinement.",
+  "pricing": "Free starter tier and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/sam-3d.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Browser-based previews"
+  ],
+  "cons": [
+    "Hidden surfaces are estimated"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "spritemo",
+  "name": "Spritemo",
+  "websiteUrl": "https://spritemo.com/",
+  "affiliateUrl": "https://spritemo.com/",
+  "category": "Design",
+  "tagline": "Generate character sprite sheets for 2D games",
+  "description": "Spritemo helps game artists create animation frames from a character design. Preview a sequence and compare poses before using the resulting sheet in a game project.",
+  "pricing": "Free starter tier and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/spritemo.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Frame previews"
+  ],
+  "cons": [
+    "Character details can drift between poses"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vamiguard",
+  "name": "VamiGuard",
+  "websiteUrl": "https://vamiguard.com/",
+  "affiliateUrl": "https://vamiguard.com/",
+  "category": "Productivity",
+  "tagline": "Check prompts for sensitive information before sharing",
+  "description": "VamiGuard flags potentially sensitive text in prompts for AI assistants. Users can choose which matches to mask and restore original details locally when reviewing a response.",
+  "pricing": "Free browser option and managed plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vamiguard.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "User-controlled masking"
+  ],
+  "cons": [
+    "Detection needs manual review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "kenoodl",
+  "name": "kenoodl",
+  "websiteUrl": "https://kenoodl.com",
+  "affiliateUrl": "https://kenoodl.com",
+  "category": "Developer Tools",
+  "tagline": "Connect AI agents through a calling service",
+  "description": "kenoodl gives agents a line for exchanging calls over MCP or HTTPS. Developers can use it to connect separate assistants without building a custom integration for each pair.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "k",
+  "logoUrl": "/tool-logos/kenoodl.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Two connection options"
+  ],
+  "cons": [
+    "Both endpoints must support the service"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ai-minecraft-skin-creator",
+  "name": "AI Minecraft Skin Creator",
+  "websiteUrl": "https://aiminecraftskincreator.com/",
+  "affiliateUrl": "https://aiminecraftskincreator.com/",
+  "category": "Design",
+  "tagline": "Create and preview a Minecraft skin in 3D",
+  "description": "AI Minecraft Skin Creator turns a text description or reference image into a character skin. Users can inspect the design on a 3D model before spending a credit on the download.",
+  "pricing": "Free watermarked preview and paid downloads",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-minecraft-skin-creator.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "3D preview"
+  ],
+  "cons": [
+    "Sign-in required"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "shorts-creator-kit",
+  "name": "YouTube Shorts Analytics Tracker",
+  "websiteUrl": "https://keizokoo.gumroad.com/l/shorts-creator-kit",
+  "affiliateUrl": "https://keizokoo.gumroad.com/l/shorts-creator-kit",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Track how a Short performs over its first week",
+  "description": "The Shorts Creator Kit pairs a spreadsheet with a PDF guide for reviewing YouTube Shorts. Creators record performance after one, three and seven days and use a checklist to review claims before publishing.",
+  "pricing": "Paid one-time download",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "Y",
+  "logoUrl": "/tool-logos/shorts-creator-kit.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Works in Excel and Google Sheets"
+  ],
+  "cons": [
+    "Manual data entry"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "nano-banana-net",
+  "name": "Nano Banana (nanobanana.net)",
+  "websiteUrl": "https://nanobanana.net",
+  "affiliateUrl": "https://nanobanana.net",
+  "category": "AI Image",
+  "tagline": "Try product photo edits and virtual outfits",
+  "description": "Nano Banana on nanobanana.net provides browser tools for product photography, virtual try-ons and avatar creation. Users can choose a preset or remove a background before refining an image.",
+  "pricing": "Paid plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/nano-banana-net.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Task-specific presets"
+  ],
+  "cons": [
+    "Generated details need review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "shuffle-ai",
+  "name": "Shuffle AI",
+  "websiteUrl": "https://www.textshuffle.com/",
+  "affiliateUrl": "https://www.textshuffle.com/",
+  "category": "Marketing",
+  "tagline": "Turn project photos into social video posts",
+  "description": "Shuffle AI makes short videos from photos and can publish them to connected social accounts. Teams can also supply finished media and manage posts from a text conversation.",
+  "pricing": "Free posting for existing media and paid AI credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/shuffle-ai.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Cross-platform posting"
+  ],
+  "cons": [
+    "Publishing requires account permissions"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "stemtab",
+  "name": "StemTab",
+  "websiteUrl": "https://www.stemtab.app/en/app",
+  "affiliateUrl": "https://www.stemtab.app/en/app",
+  "category": "AI Audio",
+  "tagline": "Separate instruments and draft editable sheet music",
+  "description": "StemTab splits a recording into parts and transcribes selected instruments into a score. Musicians can review the draft against the recording and correct individual notes before export.",
+  "pricing": "Preview available with paid exports",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/stemtab.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Editable notation"
+  ],
+  "cons": [
+    "Transcription can miss notes"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "max-video-ai",
+  "name": "Max Video AI",
+  "websiteUrl": "https://maxvideo.si/ai-video-generator/",
+  "affiliateUrl": "https://maxvideo.si/ai-video-generator/",
+  "category": "AI Video",
+  "tagline": "Create short video drafts from prompts or images",
+  "description": "Max Video AI lets creators start a clip with a text description or a reference image. Teams can try variations of a product demonstration or social post before selecting a take.",
+  "pricing": "Free access with paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/max-video-ai.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
+  "pros": [
+    "Text and image inputs"
+  ],
+  "cons": [
+    "Results vary between renders"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "haiper-ai",
+  "name": "Haiper AI",
+  "websiteUrl": "https://haiperai.org/",
+  "affiliateUrl": "https://haiperai.org/",
+  "category": "AI Video",
+  "tagline": "Turn storyboard ideas into short video clips",
+  "description": "Haiper AI at haiperai.org offers a browser editor for text and image prompts. Creators can test a shot for a storyboard or ad before using credits for more versions.",
+  "pricing": "Free signed-in generation and paid credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/haiper-ai.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.258Z",
+  "pros": [
+    "Quick concept previews"
+  ],
+  "cons": [
+    "Free generation requires sign-in"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "tesla-wrap-gallery",
+  "name": "Tesla Wrap Gallery",
+  "websiteUrl": "https://teslawrap.io/design",
+  "affiliateUrl": "https://teslawrap.io/design",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Browse digital wraps by Tesla model",
+  "description": "Tesla Wrap Gallery lets drivers explore community designs and customize a digital vehicle appearance for Tesla Paint Shop. Choose a compatible model before transferring a design to the car.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/tesla-wrap-gallery.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.258Z",
+  "pros": [
+    "Model-specific designs"
+  ],
+  "cons": [
+    "Digital previews only"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "wav-ai",
+  "name": "WAV AI",
+  "websiteUrl": "https://www.wav.ai/",
+  "affiliateUrl": "https://www.wav.ai/",
+  "category": "AI Audio",
+  "tagline": "Generate music and refine a track in the browser",
+  "description": "WAV AI combines song generation with lyric writing and audio editing. Musicians can extend a draft, separate parts or try a different mix before mastering a track.",
+  "pricing": "Free and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "W",
+  "logoUrl": "/tool-logos/wav-ai.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.258Z",
+  "pros": [
+    "Multiple audio tools"
+  ],
+  "cons": [
+    "Generated arrangements may need editing"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "arteontools-mcp",
+  "name": "ArteonTools MCP",
+  "websiteUrl": "https://arteontools.com/ai-assistants",
+  "affiliateUrl": "https://arteontools.com/ai-assistants",
+  "category": "Developer Tools",
+  "tagline": "Give AI assistants access to calculators and converters",
+  "description": "ArteonTools MCP connects assistants to calculators for unit conversions, colours, contrast and text. Results link back to the matching calculator so users can check the inputs and output.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/arteontools-mcp.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.258Z",
+  "pros": [
+    "Source calculator links"
+  ],
+  "cons": [
+    "Requires an MCP client"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "replyless",
+  "name": "Replyless",
+  "websiteUrl": "https://www.replyless.ai",
+  "affiliateUrl": "https://www.replyless.ai",
+  "category": "Productivity",
+  "tagline": "Sort email and summarize long conversations",
+  "description": "Replyless helps users prioritize messages across Gmail and Outlook accounts. Its inbox groups messages by urgency and summarizes longer threads so readers can decide where to start.",
+  "pricing": "Free download with paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/replyless.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.258Z",
+  "pros": [
+    "Unified inbox"
+  ],
+  "cons": [
+    "Requires mailbox permissions"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "china-care-atlas",
+  "name": "China Care Atlas",
+  "websiteUrl": "https://chinacareatlas.com",
+  "affiliateUrl": "https://chinacareatlas.com",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Research hospitals and treatment costs in China",
+  "description": "China Care Atlas is an independent directory of hospitals and medical specialties in China. Visitors can compare published cost estimates and prepare questions for providers. Confirm current fees and care options directly with a qualified clinician.",
+  "pricing": "Free research tools",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/china-care-atlas.png",
+  "directoryPublishedAt": "2026-12-18T14:48:35.258Z",
+  "pros": [
+    "Hospital profiles"
+  ],
+  "cons": [
+    "Estimates are not individual quotes"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "turnshift",
   "name": "TurnShift",
   "websiteUrl": "https://turnshift.app/",

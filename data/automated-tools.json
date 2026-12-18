@@ -1348,6 +1348,7 @@
   },
   {
     "slug": "coding-tools-mcp",
+    "logoUrl": "/tool-logos/coding-tools-mcp.png",
     "name": "Coding Tools MCP",
     "tagline": "An open-source MCP coding runtime that connects AI agents and chat apps safely to your codebase.",
     "description": "Coding Tools MCP is an open-source, model-neutral coding runtime served over the Model Context Protocol (MCP). It equips AI assistants and custom agents—such as Claude Desktop, VS Code, Cursor, and Cline—with file search, multi-file patching, command execution, and git capabilities within a workspace-confined safety boundary.",
