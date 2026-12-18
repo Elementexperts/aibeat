@@ -1345,5 +1345,31 @@
     "logoInitials": "M",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-17T10:44:49.809Z"
+  },
+  {
+    "slug": "coding-tools-mcp",
+    "name": "Coding Tools MCP",
+    "tagline": "An open-source MCP coding runtime that connects AI agents and chat apps safely to your codebase.",
+    "description": "Coding Tools MCP is an open-source, model-neutral coding runtime served over the Model Context Protocol (MCP). It equips AI assistants and custom agents—such as Claude Desktop, VS Code, Cursor, and Cline—with file search, multi-file patching, command execution, and git capabilities within a workspace-confined safety boundary.",
+    "category": "Developer Tools",
+    "pricing": "Free and open source under the Apache-2.0 license.",
+    "pricingType": "free",
+    "pros": [
+      "Provides 18+ tools covering file operations, patching, git commands, and shell execution",
+      "Works across any MCP client via standard stdio or streamable HTTP transports",
+      "Enforces path confinement and granular permission modes to limit destructive actions"
+    ],
+    "cons": [
+      "Requires manual configuration and a local Python or Node environment to run",
+      "Does not provide full OS-level sandboxing on non-Linux platforms without using Docker"
+    ],
+    "websiteUrl": "https://github.com/xyTom/coding-tools-mcp",
+    "affiliateUrl": "https://github.com/xyTom/coding-tools-mcp",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "CT",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-18T10:14:51.981Z"
   }
 ]
