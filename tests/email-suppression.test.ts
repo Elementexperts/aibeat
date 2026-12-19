@@ -187,3 +187,15 @@ test('unsubscribe endpoint has uniform response, immediate block and no resubscr
     assert.ok(db.requests.every(r => ['record_email_unsubscribe', 'check_marketing_recipients'].includes(r.name)))
   } finally { process.env = originalEnv; globalThis.fetch = originalFetch }
 })
+
+test('public unsubscribe rejects only the published internal mailboxes before storage', async () => {
+  for (const email of [' HELLO@AIBeat.dev ', 'INFO@aibeat.dev', 'privacy@aibeat.dev']) {
+    const response = await unsubscribe(new NextRequest('https://example.org/api/unsubscribe', {
+      method: 'POST', body: JSON.stringify({ email }),
+    }))
+    assert.equal(response.status, 400)
+    assert.match((await response.json()).error, /AIBeat contact address/)
+  }
+  const db = database(['hello@aibeat.dev'])
+  await assert.rejects(db.service.assertAllowed(['hello@aibeat.dev']), RecipientSuppressedError)
+})

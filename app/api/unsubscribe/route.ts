@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { recordPublicFormSubmission } from '@/lib/public-form-submissions'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const INTERNAL_MAILBOXES = new Set(['hello@aibeat.dev', 'info@aibeat.dev', 'privacy@aibeat.dev'])
 const MAX_REASON_LENGTH = 600
 
 function getString(body: unknown, key: string): string | undefined {
@@ -25,6 +26,10 @@ export async function POST(req: NextRequest) {
 
   if (!normalizedEmail || !EMAIL_RE.test(normalizedEmail)) {
     return NextResponse.json({ error: 'Enter a valid email address' }, { status: 400 })
+  }
+
+  if (INTERNAL_MAILBOXES.has(normalizedEmail)) {
+    return NextResponse.json({ error: 'That is an AIBeat contact address. Enter the email address where you receive the newsletter.' }, { status: 400 })
   }
 
   try {
