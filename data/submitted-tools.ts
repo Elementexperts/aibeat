@@ -5,6 +5,296 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "vamiredteam",
+  "name": "VamiRedteam",
+  "websiteUrl": "https://vamiredteam.com/",
+  "affiliateUrl": "https://vamiredteam.com/",
+  "category": "Developer Tools",
+  "tagline": "Review approvals and findings from authorized security assessments",
+  "description": "VamiRedteam helps security teams document the scope of an assessment and share findings with developers. Its supervised mode records human approvals, and reports pair evidence with suggested fixes. A public tour uses fictional project data.",
+  "pricing": "Paid annual licences with a limited pilot",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vamiredteam.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.544Z",
+  "pros": [
+    "Evidence linked to findings"
+  ],
+  "cons": [
+    "Pilot scope is limited"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vyera",
+  "name": "Vyera",
+  "websiteUrl": "https://vyera.ai",
+  "affiliateUrl": "https://vyera.ai",
+  "category": "Marketing",
+  "tagline": "Find gaps in how buyers discover a product",
+  "description": "Vyera helps founders review how their business appears in search and AI answers. Its agents suggest marketing tasks and link recommendations to sources so teams can check the reasoning before acting.",
+  "pricing": "Free to start with paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vyera.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "Links to supporting sources"
+  ],
+  "cons": [
+    "Recommendations need editorial review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "remix-motion",
+  "name": "Remix Motion",
+  "websiteUrl": "https://remixmotion.com",
+  "affiliateUrl": "https://remixmotion.com",
+  "category": "AI Video",
+  "tagline": "Make short vertical videos from photos and templates",
+  "description": "Remix Motion turns still photos into short clips based on social video formats. Choose a template, add the required images and export the result as an MP4 file.",
+  "pricing": "Credit-based generation with daily bonuses",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/remix-motion.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "Template previews"
+  ],
+  "cons": [
+    "Templates limit control over motion"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "web2labs-studio",
+  "name": "Web2Labs Studio",
+  "websiteUrl": "https://www.web2labs.com/studio",
+  "affiliateUrl": "https://www.web2labs.com/studio",
+  "category": "AI Video",
+  "tagline": "Cut a product demo into captioned walkthroughs",
+  "description": "Web2Labs Studio helps teams turn a long screen recording into short tutorials. Select the part that answers a customer question, review the captions and export a focused walkthrough.",
+  "pricing": "Free demo and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "W",
+  "logoUrl": "/tool-logos/web2labs-studio.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "Reusable clips from one recording"
+  ],
+  "cons": [
+    "Full-length editing is in beta"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "trippi",
+  "name": "Trippi",
+  "websiteUrl": "https://gettrippi.app/",
+  "affiliateUrl": "https://gettrippi.app/",
+  "category": "Productivity",
+  "tagline": "Follow multilingual meetings with live subtitles",
+  "description": "Trippi displays translated captions during Google Meet, Zoom and Microsoft Teams calls. A browser extension shows subtitles during web meetings, while desktop users can follow along in a separate window.",
+  "pricing": "Free access and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/trippi.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "Works across meeting platforms"
+  ],
+  "cons": [
+    "Translation quality depends on audio clarity"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vamiblue",
+  "name": "VamiBlue",
+  "websiteUrl": "https://www.vamiblue.com/",
+  "affiliateUrl": "https://www.vamiblue.com/",
+  "category": "Developer Tools",
+  "tagline": "Trace incident reports back to cloud and endpoint evidence",
+  "description": "VamiBlue brings security alerts and supporting records into one investigation. Analysts can check AI assessments against event logs and request a second review before completing a report. The interactive tour uses simulated alerts.",
+  "pricing": "Paid plans after a three-month trial",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vamiblue.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "Evidence review across sources"
+  ],
+  "cons": [
+    "Pricing requires a quote"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "skalix-ai",
+  "name": "Skalix.ai",
+  "websiteUrl": "https://www.skalix.ai/",
+  "affiliateUrl": "https://www.skalix.ai/",
+  "category": "Business",
+  "tagline": "Handle customer calls in multiple languages",
+  "description": "Skalix.ai helps sales, admissions and support teams answer inbound calls and follow up on missed enquiries. Teams can review conversations and connect customer records to their CRM.",
+  "pricing": "Free web chat and commercial calling plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/skalix-ai.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "Multilingual phone support"
+  ],
+  "cons": [
+    "Voice service is separate from free chat"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "perpmeter",
+  "name": "PerpMeter",
+  "websiteUrl": "https://perpmeter.com",
+  "affiliateUrl": "https://perpmeter.com",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Compare long and short positions across perpetual futures venues",
+  "description": "PerpMeter summarizes positions held by selected traders on venues including Hyperliquid and Jupiter. The dashboard shows a snapshot of market positioning. Its sample does not represent the whole market or predict future returns.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/perpmeter.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "No account required"
+  ],
+  "cons": [
+    "Coverage depends on the tracked accounts"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "canvas-prints-edmonton-studio",
+  "name": "Creator Studio by Canvas Prints Edmonton",
+  "websiteUrl": "https://www.canvasprintsedmonton.com/editor-image",
+  "affiliateUrl": "https://www.canvasprintsedmonton.com/editor-image",
+  "category": "AI Image",
+  "tagline": "Restore a scan or prepare artwork for a canvas print",
+  "description": "Creator Studio by Canvas Prints Edmonton lets users restore photos, edit selected areas and arrange images into a collage. Compare edits with the original before deciding whether to order a physical print.",
+  "pricing": "Limited free image generation with optional paid prints",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/canvas-prints-edmonton-studio.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.563Z",
+  "pros": [
+    "Before-and-after comparison"
+  ],
+  "cons": [
+    "Guest generation limits apply"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "viewmax-studio",
+  "name": "ViewMax Studio",
+  "websiteUrl": "https://viewmax.studio/",
+  "affiliateUrl": "https://viewmax.studio/",
+  "category": "AI Video",
+  "tagline": "Plan video scenes in a chat and compare generation models",
+  "description": "ViewMax Studio helps creators turn a conversation into a video project. Users can try a scene with different models and compare clips before assembling a longer edit.",
+  "pricing": "Starter credits and paid generation",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/viewmax-studio.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.565Z",
+  "pros": [
+    "Multiple models in one workspace"
+  ],
+  "cons": [
+    "Credit costs vary by model"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "cut-ai-studio",
+  "name": "Cut AI Studio",
+  "websiteUrl": "https://cutai.ai/cutai-studio",
+  "affiliateUrl": "https://cutai.ai/cutai-studio",
+  "category": "AI Video",
+  "tagline": "Plan a multi-scene video from a creative brief",
+  "description": "Cut AI Studio turns a brief into a sequence of shots with dialogue and sound. Creators can review the scene plan and reuse character references across shots to help maintain continuity.",
+  "pricing": "Free signup credits and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/cut-ai-studio.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.565Z",
+  "pros": [
+    "Scene planning before rendering"
+  ],
+  "cons": [
+    "Character details can vary between shots"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "indiedirs",
+  "name": "IndieDirs",
+  "websiteUrl": "https://indiedirs.com",
+  "affiliateUrl": "https://indiedirs.com",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Find startup directories and organize a product launch",
+  "description": "IndieDirs helps founders compare directories for submitting a product. A free table covers a selection of sites, while an optional launch kit provides a larger list and tools for tracking submissions.",
+  "pricing": "Free directory table and paid launch services",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/indiedirs.png",
+  "directoryPublishedAt": "2026-12-19T07:18:44.565Z",
+  "pros": [
+    "Searchable directory list"
+  ],
+  "cons": [
+    "Each directory sets its own acceptance rules"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "video-ai-maker",
   "name": "Video AI Maker",
   "websiteUrl": "https://videoaimaker.app/",
