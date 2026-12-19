@@ -32,10 +32,21 @@ export async function createGmailNewsletterDraft(input: { newsletter: LatestNews
 }
 
 export async function createGmailDraft(input: { message: GmailDraftMessage; config: GmailDraftConfig; suppression?: SuppressionGuard; fetchImpl?: typeof fetch; updateExisting?: boolean; lookupOnly?: boolean; beforeCreate?: () => Promise<void> }) {
-  const fetchImpl = input.fetchImpl ?? fetch
   validateWeeklyReviewRecipient(input.message.to)
-  const suppression = input.suppression ?? new EmailSuppressionService({ fetchImpl })
-  await suppression.assertAllowed([input.message.to])
+  return saveDraft(input, false)
+}
+
+// The editorial path always constructs an empty envelope, even with legacy environment variables.
+export async function createUnaddressedNewsletterDraft(message: Omit<GmailDraftMessage, 'to'>, env: Readonly<Record<string, string | undefined>> = process.env, fetchImpl: typeof fetch = fetch) {
+  if (!message.key.startsWith('aibeat-weekly-')) throw new Error('Expected a weekly newsletter key.')
+  const config = readDraftConfig(env, true)
+  return saveDraft({ message: { ...message, to: '' }, config, fetchImpl, updateExisting: message.key.startsWith('aibeat-weekly-tools-') }, true)
+}
+
+async function saveDraft(input: Parameters<typeof createGmailDraft>[0], editorial: boolean) {
+  const fetchImpl = input.fetchImpl ?? fetch
+  const suppression = editorial ? undefined : input.suppression ?? new EmailSuppressionService({ fetchImpl })
+  await suppression?.assertAllowed([input.message.to])
   const accessToken = await refreshGmailAccessToken(input.config, fetchImpl)
   const existingDraftId = await findExistingDraft(accessToken, input.message.key, fetchImpl, input.updateExisting, input.message.to)
   if (existingDraftId && !input.updateExisting) return { created: false as const, draftId: existingDraftId, duplicate: true as const }
@@ -44,7 +55,7 @@ export async function createGmailDraft(input: { message: GmailDraftMessage; conf
   const raw = buildGenericMimeMessage(input.message, input.config)
   const draftUrl = 'https://gmail.googleapis.com/gmail/v1/users/me/drafts'
   await input.beforeCreate?.()
-  await suppression.assertAllowed([input.message.to])
+  await suppression?.assertAllowed([input.message.to])
   const response = await fetchImpl(existingDraftId ? `${draftUrl}/${encodeURIComponent(existingDraftId)}` : draftUrl, {
     method: existingDraftId ? 'PUT' : 'POST',
     headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -57,15 +68,19 @@ export async function createGmailDraft(input: { message: GmailDraftMessage; conf
 }
 
 export function getGmailDraftConfig(env: Readonly<Record<string, string | undefined>> = process.env): GmailDraftConfig {
+  return readDraftConfig(env, false)
+}
+
+function readDraftConfig(env: Readonly<Record<string, string | undefined>>, editorial: boolean) {
   const config = {
     clientId: env.GMAIL_CLIENT_ID?.trim() ?? '',
     clientSecret: env.GMAIL_CLIENT_SECRET?.trim() ?? '',
     refreshToken: env.GMAIL_REFRESH_TOKEN?.trim() ?? '',
-    to: env.GMAIL_DRAFT_TO?.trim() ?? '',
+    to: editorial ? '' : env.GMAIL_DRAFT_TO?.trim() ?? '',
     fromName: env.GMAIL_FROM_NAME?.trim() || 'AIBeat',
     fromEmail: env.GMAIL_FROM_EMAIL?.trim() ?? '',
   }
-  const missing = Object.entries(config).filter(([key, value]) => key !== 'fromName' && !value).map(([key]) => key)
+  const missing = Object.entries(config).filter(([key, value]) => key !== 'fromName' && !(editorial && key === 'to') && !value).map(([key]) => key)
   if (missing.length) throw new Error(`Missing Gmail draft configuration: ${missing.join(', ')}`)
   return config
 }
@@ -81,7 +96,7 @@ export function buildMimeMessage(newsletter: LatestNewsNewsletter, config: Pick<
 export function buildGenericMimeMessage(message: GmailDraftMessage, config: Pick<GmailDraftConfig, 'fromName' | 'fromEmail'>) {
   const boundary = `aibeat_${randomUUID()}`
   return [
-    `To: ${sanitizeHeader(message.to)}`,
+    ...(message.to ? [`To: ${sanitizeHeader(message.to)}`] : []),
     `From: ${encodeMimeHeader(config.fromName || 'AIBeat')} <${sanitizeHeader(config.fromEmail)}>`,
     `Subject: ${encodeMimeHeader(message.subject)}`,
     `Date: ${new Date().toUTCString()}`,
@@ -125,11 +140,14 @@ async function findExistingDraft(accessToken: string, newsletterKey: string, fet
     const listed = await list.json() as { drafts?: Array<{ id?: string }>; nextPageToken?: string }
     for (const draft of listed.drafts ?? []) {
       if (!draft.id) continue
-      const response = await fetchImpl(`https://gmail.googleapis.com/gmail/v1/users/me/drafts/${encodeURIComponent(draft.id)}?format=metadata&metadataHeaders=X-AIBeat-Newsletter-Key&metadataHeaders=To`, { headers: { Authorization: `Bearer ${accessToken}` } })
+      const response = await fetchImpl(`https://gmail.googleapis.com/gmail/v1/users/me/drafts/${encodeURIComponent(draft.id)}?format=metadata&metadataHeaders=X-AIBeat-Newsletter-Key&metadataHeaders=To&metadataHeaders=Cc&metadataHeaders=Bcc`, { headers: { Authorization: `Bearer ${accessToken}` } })
       if (response.status === 404) continue // A draft can be deleted while scanning.
       if (!response.ok) throw new Error(`Gmail draft inspection failed (${response.status}).`)
       const detail = await response.json() as { message?: { payload?: { headers?: Array<{ name?: string; value?: string }> } } }
       const match = detail.message?.payload?.headers?.some((header) => header.name?.toLowerCase() === 'x-aibeat-newsletter-key' && (header.value === newsletterKey || (matchLegacySuffix && !newsletterKey.startsWith('aibeat-weekly-tools-') && header.value?.startsWith(`${newsletterKey}-`))))
+      if (match && !recipient && detail.message?.payload?.headers?.some(h => /^(to|cc|bcc)$/i.test(h.name ?? '') && h.value?.trim())) {
+        throw new Error('Matching draft already has recipients. Review it in Gmail before regenerating. No draft changed.')
+      }
       if (match) return draft.id
       // Migrate earlier weekly outreach drafts without creating another message.
       const headers = detail.message?.payload?.headers || []

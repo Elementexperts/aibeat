@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { parseDailyManualLeads } from '../lib/daily-manual-outreach-leads'
-import { buildGenericMimeMessage, createGmailDraft, validateWeeklyReviewRecipient } from '../lib/gmail-newsletter-draft'
+import { buildGenericMimeMessage, createUnaddressedNewsletterDraft, createGmailDraft, validateWeeklyReviewRecipient } from '../lib/gmail-newsletter-draft'
 import { buildOutreachDraft } from '../lib/gmail-outreach-drafts'
 import { buildWeeklyToolsNewsletter, PICTORY_PARTNER_HTML, selectWeeklyTools } from '../lib/weekly-tools-newsletter'
 import { TOOLS, type Tool } from '../lib/data'
@@ -246,4 +246,33 @@ test('minimal or unsafe daily lead fields still produce a short, clean introduct
   })
   assert.match(untrusted.plainText, /Hi,\s+I wanted to share our Spotlight options with your team\./)
   assert.doesNotMatch(untrusted.html, /onerror|other\.example/)
+})
+
+test('news and tool drafts omit recipients and preserve manually addressed drafts', async () => {
+  const env = { GMAIL_CLIENT_ID: 'mock', GMAIL_CLIENT_SECRET: 'mock', GMAIL_REFRESH_TOKEN: 'mock', GMAIL_FROM_EMAIL: 'editor@example.org', GMAIL_DRAFT_TO: 'blocked@example.org' }
+  for (const key of ['aibeat-weekly-news', 'aibeat-weekly-tools-batch']) {
+    const message = { subject: 'Preview', key, html: '<p>News</p>', plainText: 'News' }
+    for (const header of ['', 'To', 'Cc', 'Bcc']) {
+      let writes = 0
+      const mock: typeof fetch = async (url, init) => {
+        if (String(url).endsWith('/token')) return Response.json({ access_token: 'mock' })
+        if (String(url).includes('/drafts?')) return Response.json({ drafts: header ? [{ id: 'item' }] : [] })
+        if (String(url).includes('/drafts/item?')) {
+          assert.ok(String(url).includes('metadataHeaders=' + header))
+          return Response.json({ message: { payload: { headers: [{ name: 'X-AIBeat-Newsletter-Key', value: key }, { name: header, value: 'manual@example.org' }] } } })
+        }
+        assert.ok(String(url).endsWith('/drafts'))
+        assert.equal(init?.method, 'POST')
+        const raw = Buffer.from(JSON.parse(String(init.body)).message.raw, 'base64url').toString()
+        assert.doesNotMatch(raw, /^(To|Cc|Bcc):|blocked@example.org/im)
+        assert.ok(raw.includes('X-AIBeat-Newsletter-Key: ' + key))
+        writes++
+        return Response.json({ id: 'new' })
+      }
+      const result = createUnaddressedNewsletterDraft(message, env, mock)
+      if (header) await assert.rejects(result, /already has recipients/)
+      else assert.ok((await result).created)
+      assert.equal(writes, header ? 0 : 1)
+    }
+  }
 })

@@ -1,5 +1,5 @@
 import { config as loadEnv } from 'dotenv'
-import { createGmailNewsletterDraft, getGmailDraftConfig } from '../lib/gmail-newsletter-draft'
+import { createUnaddressedNewsletterDraft, newsletterDraftKey } from '../lib/gmail-newsletter-draft'
 import { buildLatestNewsNewsletter } from '../lib/latest-news-newsletter'
 
 loadEnv({ path: '.env.local', quiet: true })
@@ -10,7 +10,7 @@ async function main() {
     return
   }
   const newsletter = buildLatestNewsNewsletter()
-  const result = await createGmailNewsletterDraft({ newsletter, config: getGmailDraftConfig() })
+  const result = await createUnaddressedNewsletterDraft({ subject: newsletter.subject, plainText: newsletter.plainText, html: newsletter.html, key: newsletterDraftKey(newsletter) })
   console.log(result.created ? `Created Gmail newsletter draft: ${result.draftId}` : `Skipped duplicate Gmail newsletter draft: ${result.draftId}`)
 }
 

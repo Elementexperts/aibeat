@@ -1,12 +1,12 @@
 # Friday weekly tools draft
 
-The workflow runs Fridays at 16:00 UTC (21:00 Asia/Tashkent). GitHub schedules can start later. Keep `GMAIL_WEEKLY_TOOLS_DRAFT_ENABLED=true` in repository variables; the Gmail credentials remain repository secrets. The default sender is hello@aibeat.dev, and `GMAIL_DRAFT_TO` identifies the draft recipient.
+The workflow runs Fridays at 16:00 UTC (21:00 Asia/Tashkent). GitHub schedules can start later. Keep `GMAIL_WEEKLY_TOOLS_DRAFT_ENABLED=true` in repository variables; the Gmail credentials remain repository secrets. The default sender is hello@aibeat.dev.
 
 Scheduled runs select the first eight unique featured tools from the current directory. `lib/data.ts` prepends `data/submitted-tools.ts`, whose editorial additions are maintained newest first. There is no tool publication timestamp, so the email does not claim every tool launched within ten days. Add new reviewed featured listings at the beginning of that list.
 
 `WEEKLY_TOOL_SLUGS` is no longer read from a persistent repository variable. To override one run, use the optional `tool_slugs` input under Run workflow, with exactly eight different valid slugs. The workflow summary prints the actual selected names and slugs.
 
-Rerunning during the same ISO week replaces that week's existing unsent draft with the current selection and content. This also replaces manual edits in that generated draft. Previous weeks and other newsletter/outreach drafts are left alone. Legacy weekly keys with tool-slug suffixes are recognized. Draft discovery follows all result pages, so Monday outreach drafts cannot hide the weekly draft beyond the first 50 results. The job never sends the newsletter.
+A rerun updates the same week and tool batch only while the draft has no recipients. Save any manual content edits before regenerating. A matching draft with To, Cc or Bcc entries stops the run for review. Draft discovery follows all result pages, so Monday outreach drafts cannot hide the weekly draft beyond the first 50 results. The job never sends the newsletter.
 
 Tool logo paths become absolute site URLs for Gmail. The Delibora slot remains through December 8 (Tashkent). The December 11 issue uses a separate Clemta draft key from December 9 through December 13, with its official icon and an untracked AIBeat listing link. This leaves the current Delibora draft intact. Pictory returns afterward. No referral code is included.
 
@@ -14,7 +14,7 @@ Validation includes prepended featured selection, exclusion of nonfeatured entri
 
 ## Deliverability review
 
-Set `GMAIL_WEEKLY_TOOLS_REVIEW_TO` to one internal reviewer address (falls back to `GMAIL_DRAFT_TO`). Lists and display-name syntax are rejected. The job creates an unsent editorial draft, not a subscriber campaign. Tests run before Gmail is contacted. The generated message now includes a visible unsubscribe link in HTML and plain text, a factual discount subject, Date and Message-ID headers, folded UTF-8 headers, and MIME base64 lines limited to 76 characters.
+Wednesday and Friday create unsent Gmail drafts without To, Cc or Bcc. Legacy reviewer variables are ignored. Manually select the latest confirmed audience after removing current suppressions and bounces. Gmail cannot apply AIBeat suppression checks to recipients added by hand. Tests run before Gmail is contacted. The generated message now includes a visible unsubscribe link in HTML and plain text, a factual discount subject, Date and Message-ID headers, folded UTF-8 headers, and MIME base64 lines limited to 76 characters.
 
 Before sending:
 - Send only to confirmed subscribers. Tool submissions, public contact addresses, and outreach leads do not establish newsletter consent.
