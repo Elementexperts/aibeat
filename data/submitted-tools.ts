@@ -5,6 +5,174 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "ai-pet-portrait",
+  "name": "AI Pet Portrait",
+  "websiteUrl": "https://aipetportrait.app/",
+  "affiliateUrl": "https://aipetportrait.app/",
+  "category": "AI Image",
+  "tagline": "Turn a pet photo into a watercolor or oil portrait",
+  "description": "AI Pet Portrait creates stylized portraits from photos of pets and their owners. Preview different looks, from watercolor paintings to royal portraits, before choosing a print kit with files sized for framing.",
+  "pricing": "Free daily previews and paid print kits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-pet-portrait.png",
+  "directoryPublishedAt": "2026-12-19T18:16:50.536Z",
+  "pros": [
+    "Multiple print sizes"
+  ],
+  "cons": [
+    "Unwatermarked exports require payment"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "coda-one",
+  "name": "Coda One",
+  "websiteUrl": "https://www.codaone.ai/",
+  "affiliateUrl": "https://www.codaone.ai/",
+  "category": "Writing",
+  "tagline": "Review sentence-level AI flags and revise a draft",
+  "description": "Coda One highlights sentences that its detector classifies as potentially AI-generated. Writers can review the wording, check grammar and try different tones in a browser or Chrome extension. Detection scores cannot establish authorship.",
+  "pricing": "Free tools with optional paid features",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/coda-one.png",
+  "directoryPublishedAt": "2026-12-19T18:16:50.574Z",
+  "pros": [
+    "Sentence-level feedback"
+  ],
+  "cons": [
+    "Detection can produce false positives"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "oc-sheet",
+  "name": "OC Sheet",
+  "websiteUrl": "https://ocsheet.com",
+  "affiliateUrl": "https://ocsheet.com",
+  "category": "Design",
+  "tagline": "Build visual character profiles for stories and games",
+  "description": "OC Sheet helps writers, artists and roleplayers organize original characters with templates, charts and relationship maps. Users can generate names and personality ideas, then use the profile to guide an AI illustration.",
+  "pricing": "Free sheet editor with optional paid features",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/oc-sheet.png",
+  "directoryPublishedAt": "2026-12-19T18:16:50.574Z",
+  "pros": [
+    "Visual character relationships"
+  ],
+  "cons": [
+    "Generated art may need refinement"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "maketrend",
+  "name": "MakeTrend",
+  "websiteUrl": "https://maketrend.video/",
+  "affiliateUrl": "https://maketrend.video/",
+  "category": "AI Video",
+  "tagline": "Create short videos from photos using preset scenes",
+  "description": "MakeTrend turns photos into downloadable MP4 clips using templates such as Talking Pet. Select a scene, upload images you have permission to use and check the per-clip price before rendering.",
+  "pricing": "Paid per clip with optional credit packs and subscriptions",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/maketrend.png",
+  "directoryPublishedAt": "2026-12-19T18:16:50.574Z",
+  "pros": [
+    "Per-clip pricing"
+  ],
+  "cons": [
+    "Templates limit scene control"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "kling-4-5-preview",
+  "name": "Kling 4.5 Preview",
+  "websiteUrl": "https://ai-image-editor.com/kling-4-5",
+  "affiliateUrl": "https://ai-image-editor.com/kling-4-5",
+  "category": "AI Video",
+  "tagline": "Guide a video with reference images and sound",
+  "description": "Kling 4.5 Preview on AI-Image-Editor.com lets creators guide video generation with text, reference images or opening and closing frames. The editor supports dialogue, ambient sound and effects alongside the visuals.",
+  "pricing": "Trial generation for new accounts and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "K",
+  "logoUrl": "/tool-logos/kling-4-5-preview.png",
+  "directoryPublishedAt": "2026-12-19T18:16:50.574Z",
+  "pros": [
+    "Multiple visual references"
+  ],
+  "cons": [
+    "Trial resolution and duration are limited"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "bladecp",
+  "name": "BladeCP",
+  "websiteUrl": "https://bladecp.com/",
+  "affiliateUrl": "https://bladecp.com/",
+  "category": "AI Infrastructure",
+  "tagline": "Manage GPU rentals and model API costs together",
+  "description": "BladeCP lets developers rent a GPU by the minute or access AI models through an API. Both services draw from one prepaid balance, so a team can track compute and model usage together.",
+  "pricing": "Paid usage from a prepaid balance",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/bladecp.png",
+  "directoryPublishedAt": "2026-12-19T18:16:50.574Z",
+  "pros": [
+    "Shared budget for compute and inference"
+  ],
+  "cons": [
+    "Requires a funded balance"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "qstudy-ai",
+  "name": "Qstudy AI",
+  "websiteUrl": "https://qstudy.ai",
+  "affiliateUrl": "https://qstudy.ai",
+  "category": "Education",
+  "tagline": "Turn lecture materials into quizzes and flashcards",
+  "description": "Qstudy AI turns course notes, slides and PDFs into practice questions and flashcards. Students can revisit a topic through an explainer video or a study song and compare generated material with their original notes.",
+  "pricing": "Free first generation with paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "Q",
+  "logoUrl": "/tool-logos/qstudy-ai.png",
+  "directoryPublishedAt": "2026-12-19T18:16:50.574Z",
+  "pros": [
+    "Several study formats from one upload"
+  ],
+  "cons": [
+    "Generated answers need checking"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "vamiredteam",
   "name": "VamiRedteam",
   "websiteUrl": "https://vamiredteam.com/",
