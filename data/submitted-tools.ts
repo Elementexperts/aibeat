@@ -5,6 +5,54 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "vocalremover-one-drum-isolator",
+  "name": "VocalRemover.one – Drum Isolator",
+  "websiteUrl": "https://vocalremover.one/drums-only-ai",
+  "affiliateUrl": "https://vocalremover.one/drums-only-ai",
+  "category": "AI Audio",
+  "tagline": "Hear the drum kit separately from the rest of a song",
+  "description": "Drum Isolator separates the drum kit from a recording so you can compare a fill with the original mix. Use the browser preview to hear how the kick, snare and hi-hats fit together before exporting the full track.",
+  "pricing": "Free 60-second preview with paid full-length exports",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vocalremover-one-drum-isolator.png",
+  "directoryPublishedAt": "2026-12-20T11:37:33.115Z",
+  "pros": [
+    "Compare drums with the original mix"
+  ],
+  "cons": [
+    "Some bass may remain in the drum track"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "muse-video-2",
+  "name": "Muse Video 2",
+  "websiteUrl": "https://musevideo-2.io/",
+  "affiliateUrl": "https://musevideo-2.io/",
+  "category": "AI Video",
+  "tagline": "Create short videos with dialogue, music and sound effects",
+  "description": "Muse Video 2 turns prompts and reference images into clips up to 30 seconds long with synchronized sound. Start with a gallery example, then adjust the camera movement, dialogue and opening image.",
+  "pricing": "Credit-based plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/muse-video-2.png",
+  "directoryPublishedAt": "2026-12-20T11:37:33.485Z",
+  "pros": [
+    "Reference images and synchronized audio"
+  ],
+  "cons": [
+    "Clips are limited to 30 seconds"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "head-bop-animation",
   "name": "Head Bop Animation",
   "websiteUrl": "https://headbop-animation.online/",
