@@ -1375,6 +1375,7 @@
   },
   {
     "slug": "postisy",
+    "logoUrl": "/tool-logos/postisy.png",
     "name": "Postisy",
     "tagline": "Social media automation, bulk scheduling, and video publishing workspace.",
     "description": "Postisy helps creators and teams organize, schedule, and automate video and social posts across multiple networks, including YouTube, TikTok, Instagram, and Facebook. It features a visual planning calendar, a centralized media vault for vertical and widescreen clips, bulk queue management, and an AI copilot.",
@@ -1401,6 +1402,7 @@
   },
   {
     "slug": "autodub",
+    "logoUrl": "/tool-logos/autodub.png",
     "name": "AutoDub",
     "tagline": "AI dubbing and bilingual translation browser extension for YouTube",
     "description": "AutoDub is a browser extension for Chrome, Firefox, and Chromium-based browsers that translates and dubs foreign-language YouTube videos and Shorts into 42 languages using over 90 natural AI voices. It operates directly inside the YouTube video player, generating bilingual subtitles and synchronized AI audio dubs without requiring an account or API key.",

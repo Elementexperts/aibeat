@@ -5,6 +5,515 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "head-bop-animation",
+  "name": "Head Bop Animation",
+  "websiteUrl": "https://headbop-animation.online/",
+  "affiliateUrl": "https://headbop-animation.online/",
+  "category": "AI Video",
+  "tagline": "Animate a portrait to the beat of a song",
+  "description": "Head Bop Animation separates a face from its background and moves it in time with music. Choose a motion pattern and set the first beat, then export a silent GIF or a video with sound in supported browsers.",
+  "pricing": "Free samples and paid personal photo credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/head-bop-animation.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.733Z",
+  "pros": [
+    "Adjustable beat timing"
+  ],
+  "cons": [
+    "Video export depends on browser support"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "avifjpeg",
+  "name": "Avifjpeg",
+  "websiteUrl": "https://avifjpeg.com/",
+  "affiliateUrl": "https://avifjpeg.com/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Convert AVIF images to JPEG in batches",
+  "description": "Avifjpeg converts AVIF files to JPEG in the browser. Adjust the quality setting and download individual photos or collect a batch in a ZIP archive.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/avifjpeg.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Batch ZIP downloads"
+  ],
+  "cons": [
+    "JPEG conversion loses transparency"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "printableway",
+  "name": "Printableway",
+  "websiteUrl": "https://printableway.com/",
+  "affiliateUrl": "https://printableway.com/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Print a monthly calendar without creating an account",
+  "description": "Printableway creates monthly calendars as printable PDFs. Pick a month and prepare a calendar for a desk or noticeboard without uploading a file.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/printableway.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "No account needed"
+  ],
+  "cons": [
+    "Designed for print planning"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "stego-tools",
+  "name": "Stego Tools",
+  "websiteUrl": "https://stego.tools/",
+  "affiliateUrl": "https://stego.tools/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Explore image steganography in the browser",
+  "description": "Stego Tools offers a browser workspace for experimenting with text stored in images. It includes an encoder and decoder for learning how pixel changes can represent information.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/stego-tools.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Local image processing"
+  ],
+  "cons": [
+    "Image conversion may destroy stored data"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vamiappsec",
+  "name": "VamiAppSec",
+  "websiteUrl": "https://vamiappsec.com/",
+  "affiliateUrl": "https://vamiappsec.com/",
+  "category": "Developer Tools",
+  "tagline": "Review code findings and suggested fixes in CI workflows",
+  "description": "VamiAppSec helps software teams review code checks alongside suggested corrections. Teams can track software components and identify which releases need follow-up when a dependency changes.",
+  "pricing": "Paid plans by quotation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vamiappsec.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Component inventory"
+  ],
+  "cons": [
+    "Integration setup required"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "replypick",
+  "name": "ReplyPick",
+  "websiteUrl": "https://replypick.com/",
+  "affiliateUrl": "https://replypick.com/",
+  "category": "Writing",
+  "tagline": "Compare three responses to a chat message",
+  "description": "ReplyPick turns a pasted message or chat screenshot into three editable responses. Describe the goal in one language and request suggestions in another before copying a reply into the conversation.",
+  "pricing": "Free daily allowance with packs and subscriptions",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/replypick.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Editable alternatives"
+  ],
+  "cons": [
+    "Review sensitive details before uploading"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "shapepeek",
+  "name": "ShapePeek",
+  "websiteUrl": "https://shapepeek.com/",
+  "affiliateUrl": "https://shapepeek.com/",
+  "listingType": "website",
+  "category": "Useful Websites",
+  "tagline": "Compare adult proportions in two and three dimensions",
+  "description": "ShapePeek displays adult body proportions using adjustable visual models. Users can compare silhouettes and explore clothing previews. These illustrations are estimates and do not determine health or garment fit.",
+  "pricing": "Free comparison tools",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/shapepeek.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Side-by-side views"
+  ],
+  "cons": [
+    "Approximate visualizations"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mocks",
+  "name": "Mocks",
+  "websiteUrl": "https://www.mocks.ai/",
+  "affiliateUrl": "https://www.mocks.ai/",
+  "category": "Design",
+  "tagline": "Preview artwork on packaging and clothing",
+  "description": "Mocks places artwork on virtual boxes, bottles, cans, bags and shirts. Designers can compare how a label or graphic sits on different products before sharing a mockup.",
+  "pricing": "Free",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mocks.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Browser-based product previews"
+  ],
+  "cons": [
+    "Mockups cannot confirm physical print colours"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "afterlead",
+  "name": "AfterLead",
+  "websiteUrl": "https://afterlead.ai",
+  "affiliateUrl": "https://afterlead.ai",
+  "category": "Sales",
+  "tagline": "Qualify inbound enquiries and schedule meetings by phone",
+  "description": "AfterLead builds voice agents that follow up with prospective customers. Teams configure qualifying questions, service areas and calendar availability before connecting an agent to their enquiry process.",
+  "pricing": "Paid service with custom pricing",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/afterlead.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Calendar integration"
+  ],
+  "cons": [
+    "Requires setup and calling permissions"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "sseedance",
+  "name": "SSeedance",
+  "websiteUrl": "https://sseedance.com/",
+  "affiliateUrl": "https://sseedance.com/",
+  "category": "AI Video",
+  "tagline": "Draft cinematic clips from prompts and reference images",
+  "description": "SSeedance is an independent video creation workspace for testing shot ideas. Creators can revise a prompt and compare short clips before spending credits on a final version.",
+  "pricing": "Trial credits and one-time packs",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/sseedance.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "No recurring plan required"
+  ],
+  "cons": [
+    "Generation consumes credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "gpt-image-2-gptimge",
+  "name": "GPT Image 2 (gptimge.com)",
+  "websiteUrl": "https://gptimge.com/",
+  "affiliateUrl": "https://gptimge.com/",
+  "category": "AI Image",
+  "tagline": "Create product visuals for online shops",
+  "description": "GPT Image 2 on gptimge.com helps sellers draft product photos and marketing images. The independent service offers a browser editor and API access for repeated generation tasks.",
+  "pricing": "Paid credit packs",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/gpt-image-2-gptimge.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Browser and API access"
+  ],
+  "cons": [
+    "Product details need visual review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mcskintools-image-to-skin",
+  "name": "MCSkinTools Image to Minecraft Skin",
+  "websiteUrl": "https://mcskintools.com/image-to-minecraft-skin",
+  "affiliateUrl": "https://mcskintools.com/image-to-minecraft-skin",
+  "category": "Design",
+  "tagline": "Preview a Minecraft skin made from a picture",
+  "description": "MCSkinTools Image to Minecraft Skin turns a photo or drawing into a character skin. Check the result on a rotating model before purchasing the downloadable PNG.",
+  "pricing": "Free preview with paid export",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mcskintools-image-to-skin.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "3D inspection"
+  ],
+  "cons": [
+    "PNG download costs extra"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "santa-in-house",
+  "name": "Santa in House",
+  "websiteUrl": "https://santainhouse.com",
+  "affiliateUrl": "https://santainhouse.com",
+  "category": "AI Video",
+  "tagline": "Create a personalized Santa visit from a room photo",
+  "description": "Santa in House turns a photo of an empty room or doorway into a holiday scene. Families can preview the result before choosing a watermark-free export.",
+  "pricing": "Free preview and paid exports",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/santa-in-house.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "No subscription required"
+  ],
+  "cons": [
+    "Requires a suitable room photo"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "genius-pr",
+  "name": "Genius PR",
+  "websiteUrl": "https://geniuspr.com/",
+  "affiliateUrl": "https://geniuspr.com/",
+  "listingType": "service",
+  "category": "Business",
+  "tagline": "Plan media outreach for AI and crypto companies",
+  "description": "Genius PR is a communications agency for founders in technology and digital assets. It helps teams develop a public narrative, prepare for interviews and pitch stories to relevant publications.",
+  "pricing": "Paid services by quotation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/genius-pr.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.772Z",
+  "pros": [
+    "Founder communications support"
+  ],
+  "cons": [
+    "Media coverage depends on editorial decisions"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vamigrc",
+  "name": "VamiGRC",
+  "websiteUrl": "https://vamigrc.com/?lang=en",
+  "affiliateUrl": "https://vamigrc.com/?lang=en",
+  "category": "Business",
+  "tagline": "Connect risks to controls and audit evidence",
+  "description": "VamiGRC helps teams organize risk assessments, map controls to supporting records and identify gaps before an audit. Reviewers can check suggested actions before approving them.",
+  "pricing": "Paid plans with an introductory trial",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vamigrc.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.773Z",
+  "pros": [
+    "Evidence mapping"
+  ],
+  "cons": [
+    "Requires human compliance review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "remynd",
+  "name": "ReMynd",
+  "websiteUrl": "https://remyndai.com",
+  "affiliateUrl": "https://remyndai.com",
+  "category": "Productivity",
+  "tagline": "Search a local history of work on a Mac",
+  "description": "ReMynd helps Mac users revisit earlier screen activity and recover context from past tasks. Users can choose what to capture and connect a compatible AI assistant to their local history.",
+  "pricing": "Free plan with optional paid features",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/remynd.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.773Z",
+  "pros": [
+    "Local history search"
+  ],
+  "cons": [
+    "Screen capture requires careful privacy settings"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "videoremove",
+  "name": "VideoRemove",
+  "websiteUrl": "https://videoremove.com/",
+  "affiliateUrl": "https://videoremove.com/",
+  "category": "AI Video",
+  "tagline": "Clean up unwanted overlays in your own footage",
+  "description": "VideoRemove helps creators edit text, logos and other overlays in videos they own or have permission to modify. Preview the reconstructed area before exporting a clip.",
+  "pricing": "Free trial and paid exports",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/videoremove.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.773Z",
+  "pros": [
+    "Preview before download"
+  ],
+  "cons": [
+    "Complex movement can leave artifacts"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "charterops",
+  "name": "CharterOps by Launch Automation",
+  "websiteUrl": "https://launchautomation.ai/ai-command-center/charterops",
+  "affiliateUrl": "https://launchautomation.ai/ai-command-center/charterops",
+  "category": "Business",
+  "tagline": "Check charter bookings and waivers before departure",
+  "description": "CharterOps by Launch Automation helps boat charter teams review upcoming trips. A briefing flags missing waivers and booking issues so a coordinator can approve follow-up tasks before departure.",
+  "pricing": "Paid service by quotation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/charterops.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.773Z",
+  "pros": [
+    "Trip-specific task review"
+  ],
+  "cons": [
+    "Depends on complete booking records"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "restorationops",
+  "name": "RestorationOps by Launch Automation",
+  "websiteUrl": "https://launchautomation.ai/ai-command-center/restorationops",
+  "affiliateUrl": "https://launchautomation.ai/ai-command-center/restorationops",
+  "category": "Business",
+  "tagline": "Review new restoration jobs and outstanding approvals",
+  "description": "RestorationOps by Launch Automation summarizes job records for restoration coordinators. Teams can check scope approvals and review suggested customer follow-ups before taking action.",
+  "pricing": "Paid service by quotation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/restorationops.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.773Z",
+  "pros": [
+    "Job-level briefings"
+  ],
+  "cons": [
+    "Requires current project records"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "creditops",
+  "name": "CreditOps by Launch Automation",
+  "websiteUrl": "https://launchautomation.ai/ai-command-center/creditops",
+  "affiliateUrl": "https://launchautomation.ai/ai-command-center/creditops",
+  "category": "Business",
+  "tagline": "Review dispute records alongside client history",
+  "description": "CreditOps by Launch Automation organizes credit repair case records for staff review. Teams can trace a suggested task to the underlying document and check previous correspondence before deciding what to do next.",
+  "pricing": "Paid service by quotation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/creditops.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.773Z",
+  "pros": [
+    "Links to supporting records"
+  ],
+  "cons": [
+    "Requires staff verification"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vamithreat",
+  "name": "VamiThreat",
+  "websiteUrl": "https://vamithreat.com/",
+  "affiliateUrl": "https://vamithreat.com/",
+  "category": "Developer Tools",
+  "tagline": "Document threats and controls during software design",
+  "description": "VamiThreat helps teams model software and AI systems using STRIDE and MAESTRO. Reviewers can organize potential risks and document proposed controls alongside architecture decisions.",
+  "pricing": "Paid software by quotation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vamithreat.png",
+  "directoryPublishedAt": "2026-12-20T10:06:24.773Z",
+  "pros": [
+    "Structured design reviews"
+  ],
+  "cons": [
+    "Requires accurate architecture information"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "ai-pet-portrait",
   "name": "AI Pet Portrait",
   "websiteUrl": "https://aipetportrait.app/",
