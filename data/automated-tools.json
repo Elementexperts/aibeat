@@ -1372,5 +1372,57 @@
     "logoInitials": "CT",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-18T10:14:51.981Z"
+  },
+  {
+    "slug": "postisy",
+    "name": "Postisy",
+    "tagline": "Social media automation, bulk scheduling, and video publishing workspace.",
+    "description": "Postisy helps creators and teams organize, schedule, and automate video and social posts across multiple networks, including YouTube, TikTok, Instagram, and Facebook. It features a visual planning calendar, a centralized media vault for vertical and widescreen clips, bulk queue management, and an AI copilot.",
+    "category": "Marketing",
+    "pricing": "7-day free trial available via Stripe; paid plans start at $9.99/month for Standard (5 channels) and $29.99/month for Pro (30 channels).",
+    "pricingType": "paid",
+    "pros": [
+      "Supports multi-platform scheduling across networks like Instagram, TikTok, YouTube, and Facebook",
+      "Centralized media library supporting both vertical (9:16) and widescreen (16:9) formats",
+      "Includes automation features such as AI copilot, Smart Agent, API access, and webhooks"
+    ],
+    "cons": [
+      "Lacks a permanent free tier after the 7-day trial",
+      "Trial access is restricted to a single connected channel"
+    ],
+    "websiteUrl": "https://postisy.com/",
+    "affiliateUrl": "https://postisy.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "P",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-20T09:54:55.651Z"
+  },
+  {
+    "slug": "autodub",
+    "name": "AutoDub",
+    "tagline": "AI dubbing and bilingual translation browser extension for YouTube",
+    "description": "AutoDub is a browser extension for Chrome, Firefox, and Chromium-based browsers that translates and dubs foreign-language YouTube videos and Shorts into 42 languages using over 90 natural AI voices. It operates directly inside the YouTube video player, generating bilingual subtitles and synchronized AI audio dubs without requiring an account or API key.",
+    "category": "AI Audio",
+    "pricing": "Free for personal use with no usage limits",
+    "pricingType": "free",
+    "pros": [
+      "Operates directly in the YouTube player with no sign-up or API key needed",
+      "Supports 42 dubbing languages and over 90 AI voices with bilingual subtitle display",
+      "Includes controls to adjust dubbing playback speed and mix original audio volume"
+    ],
+    "cons": [
+      "Built specifically for YouTube and does not support other video streaming platforms",
+      "Requires an active internet connection to process and stream AI translations"
+    ],
+    "websiteUrl": "https://autodub.net/",
+    "affiliateUrl": "https://autodub.net/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "A",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-20T09:54:55.651Z"
   }
 ]
