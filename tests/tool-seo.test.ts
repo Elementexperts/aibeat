@@ -104,3 +104,14 @@ test('Intelligenz Welt is an unpaid website, searchable without software markup'
   assert.equal('applicationCategory' in schema, false)
   assert.match(String(toolMetadata(site).title), /AI News & Resources/)
 })
+
+
+test('previous long-name outliers keep product identity within the title budget', () => {
+  for (const slug of ['gmb-briefcase-ai-website-builder', 'a2o-lite-neon-ai-dance-generator']) {
+    const tool = TOOLS.find(item => item.slug === slug)!
+    assert.ok(tool)
+    const title = String(toolMetadata(tool).title) + ' | AIBeat.dev'
+    assert.ok(title.length <= 65, slug)
+    assert.ok(title.includes(tool.name), slug)
+  }
+})

@@ -7,7 +7,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 388)
+  assert.equal(SUBMITTED_TOOLS.length, 431)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -82,7 +82,7 @@ test('December 9 review adds four standard tools and updates Math AI without a d
     assert.equal(SUBMITTED_TOOLS.find(t => t.slug === slug)?.rating, null)
     assert.equal(tool.logoUrl, '/tool-logos/' + slug + '.png')
   }
-  assert.deepEqual(TOOLS.filter(t => ['mathai.io', 'math-gpt.ai'].includes(new URL(t.websiteUrl).hostname)).map(t => t.slug), ['homework-helper'])
+  assert.deepEqual(TOOLS.filter(t => ['mathai.io', 'math-gpt.ai'].includes(productIdentity(t.websiteUrl))).map(t => t.slug), ['homework-helper'])
   assert.equal(TOOLS.find(t => t.slug === 'homework-helper')?.websiteUrl, 'https://mathai.io/')
 })
 
@@ -302,4 +302,77 @@ test('December 17 reviews add standard unsponsored listings with local logos', (
     assert.equal(readFileSync('public' + item.logoUrl).subarray(8, 12).toString(), 'WEBP')
     assert.ok(item.directoryPublishedAt)
   }
+})
+
+
+test('December 21 batch keeps distinct products, paid custom services and private contacts separate', () => {
+  const slugs = [
+  "outdoorops",
+  "capitalops",
+  "healthops",
+  "fundingops",
+  "learncircle",
+  "coachcircle",
+  "buildcircle",
+  "legalcircle",
+  "protectcircle",
+  "estatecircle",
+  "creatorcircle",
+  "creditcircle",
+  "mortgagecircle",
+  "advisorycircle",
+  "fundingcircle",
+  "retailcircle",
+  "portrait-to-skin",
+  "video-grid",
+  "creatememe",
+  "bits-and-bobbers",
+  "tudo",
+  "tempboxy",
+  "agenthivex",
+  "nova-flex",
+  "metar-ws-weather-data-api",
+  "facia",
+  "memeboing",
+  "sheru-bhai-photo-generator",
+  "cursive-signature",
+  "feutex-mcp",
+  "raprap",
+  "pixzoo",
+  "dentalcircle",
+  "fitnesscircle",
+  "propertycircle",
+  "hospitalitycircle",
+  "wellnesscircle",
+  "taxcircle",
+  "healthcircle",
+  "wealthcircle",
+  "insurance-agency-crm-launch-automation",
+  "kixps",
+  "physics-ai"
+]
+  const added = SUBMITTED_TOOLS.filter(tool => slugs.includes(tool.slug))
+  assert.equal(added.length, 43)
+  assert.equal(new Set(added.map(tool => productIdentity(tool.websiteUrl))).size, added.length)
+  assert.equal(new Set(added.map(tool => tool.name.toLowerCase())).size, added.length)
+  for (const tool of added) {
+    assert.equal(tool.rating, null)
+    assert.equal(tool.featured, false)
+    assert.equal(tool.affiliateUrl, tool.websiteUrl)
+    assert.equal(JSON.stringify(tool).includes('@'), false)
+    assert.equal('submissionId' in tool, false)
+    assert.equal(TOOLS.filter(other => productIdentity(other.websiteUrl) === productIdentity(tool.websiteUrl)).length, 1)
+  }
+  const services = added.filter(tool => new URL(tool.websiteUrl).hostname === 'launchautomation.ai')
+  assert.equal(services.length, 25)
+  for (const tool of services) {
+    assert.equal(tool.listingType, 'service')
+    assert.equal(tool.pricingType, 'paid')
+    assert.match(tool.pricing, /quote|scope/i)
+    assert.match(tool.description, /sample data|demonstrations/i)
+  }
+  for (const slug of ['raprap', 'creatememe', 'memeboing', 'sheru-bhai-photo-generator']) {
+    assert.equal(added.find(tool => tool.slug === slug)?.pricingType, 'paid')
+  }
+  assert.ok(!SUBMITTED_TOOLS.some(tool => new URL(tool.websiteUrl).hostname.endsWith('16688.com.cn')))
 })

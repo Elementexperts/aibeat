@@ -5,6 +5,1192 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "outdoorops",
+  "name": "OutdoorOps",
+  "tagline": "Prepare guided trips with guest, gear and route context",
+  "description": "OutdoorOps is offered by Launch Automation as a custom platform for outfitters and guided-trip operators. It combines guest readiness, gear checks, route conditions and staff-reviewed ATLAS suggestions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "O",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/ai-command-center/outdoorops",
+  "affiliateUrl": "https://launchautomation.ai/ai-command-center/outdoorops",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "capitalops",
+  "name": "CapitalOps",
+  "tagline": "Track funding-review preparation and document follow-ups",
+  "description": "CapitalOps is offered by Launch Automation as a custom platform for capital advisory and business-funding teams. It combines pipeline context, document history and staff-reviewed follow-up suggestions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "C",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/ai-command-center/capitalops",
+  "affiliateUrl": "https://launchautomation.ai/ai-command-center/capitalops",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "healthops",
+  "name": "HealthOps",
+  "tagline": "Coordinate practice intake, scheduling and administrative follow-up",
+  "description": "HealthOps is offered by Launch Automation as a custom platform for health-practice administrators. It combines intake queues, scheduling, referral follow-up and an ATLAS assistant. Clinical decisions remain with clinicians. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "H",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/ai-command-center/healthops",
+  "affiliateUrl": "https://launchautomation.ai/ai-command-center/healthops",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "fundingops",
+  "name": "FundingOps",
+  "tagline": "Organize credit-restoration and funding workflows for team review",
+  "description": "FundingOps is offered by Launch Automation as a custom platform for credit-restoration and business-funding teams. It combines file tracking, dispute rounds, preparation checklists and staff-reviewed ATLAS drafts. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "F",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/ai-command-center/fundingops",
+  "affiliateUrl": "https://launchautomation.ai/ai-command-center/fundingops",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "learncircle",
+  "name": "LearnCircle",
+  "tagline": "Create guided learning paths with an approved-material AI guide",
+  "description": "LearnCircle is offered by Launch Automation as a custom platform for educators and course communities. It combines sequenced lessons, cohorts, review quizzes and an AI guide using approved course resources. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "L",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/learncircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/learncircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "coachcircle",
+  "name": "CoachCircle",
+  "tagline": "Give coaching clients weekly plans and private check-ins",
+  "description": "CoachCircle is offered by Launch Automation as a custom platform for coaches and their clients. It combines weekly planning, private check-ins, approved resources and an AI guide between sessions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "C",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/coachcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/coachcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "buildcircle",
+  "name": "BuildCircle",
+  "tagline": "Help homeowners organize renovation plans before a contractor visit",
+  "description": "BuildCircle is offered by Launch Automation as a custom platform for builders and homeowner communities. It combines project workbooks, budget organization, contractor questions and an approved-material AI guide. Contractors handle estimates, permits and safety decisions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "B",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/buildcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/buildcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "legalcircle",
+  "name": "LegalCircle",
+  "tagline": "Prepare prospective clients with reviewed legal education",
+  "description": "LegalCircle is offered by Launch Automation as a custom platform for law firms and prospective clients. It combines reviewed educational resources, source-linked answers and consultation preparation. Individual legal advice remains with the firm. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "L",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/legalcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/legalcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "protectcircle",
+  "name": "ProtectCircle",
+  "tagline": "Prepare insurance questions using agency-reviewed education",
+  "description": "ProtectCircle is offered by Launch Automation as a custom platform for insurance agencies and prospective clients. It combines protection lessons, planning resources and an AI guide, with advice and quotes handled by an agent. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "P",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/protectcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/protectcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "estatecircle",
+  "name": "EstateCircle",
+  "tagline": "Help buyers and sellers prepare a moving plan and agent questions",
+  "description": "EstateCircle is offered by Launch Automation as a custom platform for real-estate teams and their clients. It combines moving timelines, seller checklists, offer workbooks and an approved-material AI guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "E",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/estatecircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/estatecircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "creatorcircle",
+  "name": "CreatorCircle",
+  "tagline": "Make a creator membership library easier to navigate",
+  "description": "CreatorCircle is offered by Launch Automation as a custom platform for creators and membership communities. It combines content releases, lesson and replay discovery, and a clearly identified AI guide using approved resources. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "C",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/creatorcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/creatorcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "creditcircle",
+  "name": "CreditCircle",
+  "tagline": "Organize credit education and consultation preparation",
+  "description": "CreditCircle is offered by Launch Automation as a custom platform for credit-education programs and their members. It combines educational guidance, planning resources and document organization. The guide does not promise credit scores or outcomes. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "C",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/creditcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/creditcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "mortgagecircle",
+  "name": "MortgageCircle",
+  "tagline": "Help homebuyers prepare documents and loan-officer questions",
+  "description": "MortgageCircle is offered by Launch Automation as a custom platform for mortgage teams and homebuyers. It combines payment workbooks, closing-document organization and an educational AI guide. Loan approval and rates remain outside the guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "M",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/mortgagecircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/mortgagecircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "advisorycircle",
+  "name": "AdvisoryCircle",
+  "tagline": "Prepare for adviser meetings with reviewed educational resources",
+  "description": "AdvisoryCircle is offered by Launch Automation as a custom platform for financial-advisory teams and their clients. It combines household planning questions, preparation workbooks and an approved-material AI guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "A",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/advisorycircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/advisorycircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "fundingcircle",
+  "name": "FundingCircle",
+  "tagline": "Prepare business-funding conversations with a readiness checklist",
+  "description": "FundingCircle is offered by Launch Automation as a custom platform for funding brokers and business owners. It combines readiness workbooks, document preparation and an educational AI guide. The guide does not make funding decisions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "F",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/fundingcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/fundingcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "retailcircle",
+  "name": "RetailCircle",
+  "tagline": "Help customers plan gifts and learn product care",
+  "description": "RetailCircle is offered by Launch Automation as a custom platform for retailers and their customer communities. It combines short lessons, preference planning, gift budgets and an AI guide using reviewed product material. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "R",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/retailcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/retailcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "portrait-to-skin",
+  "name": "Portrait to Skin",
+  "tagline": "Create an editable Minecraft Java skin from a portrait",
+  "description": "Portrait to Skin uses on-device face detection and color sampling to draft a Minecraft Java skin from a portrait. Users can adjust the face and outfit, paint pixels and inspect a 3D preview before exporting a 64 by 64 PNG. The site advertises local photo processing and no account requirement.",
+  "category": "AI Image",
+  "logo": "#0891b2",
+  "logoInitials": "PT",
+  "pricing": "Free browser skin editor and PNG export; Minecraft edition and model compatibility apply",
+  "pricingType": "free",
+  "websiteUrl": "https://portraittoskin.com/",
+  "affiliateUrl": "https://portraittoskin.com/",
+  "pros": [
+    "Portrait-based first draft",
+    "Pixel editing and 3D preview",
+    "No-account export advertised"
+  ],
+  "cons": [
+    "Review the generated pixels manually",
+    "Java skin-format compatibility matters",
+    "On-device privacy claims are vendor-described"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "video-grid",
+  "name": "Video Grid",
+  "tagline": "Plan shots and generate video using prompts and reference frames",
+  "description": "Video Grid combines AI image and video creation with shot-planning presets and browser utilities. Creators can organize reference frames, draft storyboards and generate short clips. AI generation uses paid credits; the free local browser utilities are separate from paid generation. Review model-specific limits and output rights.",
+  "category": "AI Video",
+  "logo": "#0891b2",
+  "logoInitials": "VG",
+  "pricing": "Free local browser utilities; AI image and video generation uses paid credits",
+  "pricingType": "freemium",
+  "websiteUrl": "https://videogrid.io/",
+  "affiliateUrl": "https://videogrid.io/",
+  "pros": [
+    "Storyboard and reference-frame workflows",
+    "Image and video creation in one workspace",
+    "Separate free browser utilities"
+  ],
+  "cons": [
+    "AI generation is credit-based",
+    "Model availability and limits vary",
+    "Check licensing before publishing"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "creatememe",
+  "name": "CreateMeme",
+  "tagline": "Turn one photo into a template-based meme video",
+  "description": "CreateMeme offers photo-to-video meme templates that apply a chosen scene, motion and sound without a timeline editor. Users supply a photo and select a template for generation. Public examples advertise paid per-video prices; browsing examples is not free personalized generation. Obtain permission for submitted photos and review music and template rights.",
+  "category": "AI Video",
+  "logo": "#0891b2",
+  "logoInitials": "C",
+  "pricing": "Paid template-based generation; public examples include per-video prices from $0.99",
+  "pricingType": "paid",
+  "websiteUrl": "https://creatememe.video/",
+  "affiliateUrl": "https://creatememe.video/",
+  "pros": [
+    "Photo-driven templates",
+    "No timeline editing required",
+    "Motion and sound supplied by template"
+  ],
+  "cons": [
+    "Generation costs vary by template",
+    "Limited control over template motion",
+    "Photo and music rights require review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "bits-and-bobbers",
+  "name": "Bits & Bobbers",
+  "tagline": "Observe autonomous agents in a multiplayer fishing simulation",
+  "description": "Bits & Bobbers is a fishing-game environment for autonomous agent developers, with a live spectator map and an HTTP integration. Developers can connect their own agent to make game decisions while people watch. The game is described as free; any external model inference is a separate developer responsibility. Game messages are untrusted input.",
+  "category": "AI Agents",
+  "logo": "#0891b2",
+  "logoInitials": "BB",
+  "pricing": "Free game environment; external model inference may incur separate provider costs",
+  "pricingType": "free",
+  "websiteUrl": "https://bitsandbobbers.com/",
+  "affiliateUrl": "https://bitsandbobbers.com/",
+  "pros": [
+    "Agent-focused game environment",
+    "HTTP integration for developers",
+    "Live spectator view"
+  ],
+  "cons": [
+    "Requires an agent integration",
+    "Inference costs are separate",
+    "Treat player and agent messages as untrusted"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "tudo",
+  "name": "Tudo",
+  "tagline": "Turn spoken requests and screenshots into iPhone tasks",
+  "description": "Tudo is an iPhone task and reminder app that interprets spoken requests or shared screenshots into tasks and dates. It includes list and calendar organization so users can review what was captured. Check extracted dates and notification permissions; premium access and subscription terms are shown through the App Store.",
+  "category": "Productivity",
+  "logo": "#0891b2",
+  "logoInitials": "T",
+  "pricing": "Free download with in-app premium subscriptions; check current App Store terms",
+  "pricingType": "freemium",
+  "websiteUrl": "https://tudo.blynkai.app/",
+  "affiliateUrl": "https://tudo.blynkai.app/",
+  "pros": [
+    "Voice task capture",
+    "Screenshot-to-task workflow",
+    "List and calendar planning"
+  ],
+  "cons": [
+    "iPhone-focused app",
+    "Review interpreted dates and reminders",
+    "Premium features may require a subscription"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "tempboxy",
+  "name": "Tempboxy",
+  "tagline": "Use disposable inboxes for email testing and agent workflows",
+  "description": "Tempboxy provides temporary receive-only email inboxes, verification-code extraction and developer API or MCP access. It can support disposable signup and email-testing workflows. Do not treat temporary addresses as permanent account recovery or send sensitive correspondence without reviewing the service's retention and access rules.",
+  "category": "Developer Platforms",
+  "logo": "#0891b2",
+  "logoInitials": "T",
+  "pricing": "Free temporary inboxes and public developer access advertised; usage and retention limits apply",
+  "pricingType": "free",
+  "websiteUrl": "https://tempboxy.com",
+  "affiliateUrl": "https://tempboxy.com",
+  "pros": [
+    "Temporary receive-only inboxes",
+    "Verification-code extraction",
+    "API and MCP access advertised"
+  ],
+  "cons": [
+    "Temporary inboxes are not permanent recovery addresses",
+    "Recipient acceptance of disposable domains varies",
+    "Review retention and inbox-access rules"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "agenthivex",
+  "name": "AgentHiveX",
+  "tagline": "Browse AI tools and agents by category and ranking",
+  "description": "AgentHiveX is an AI-tool and agent directory with categories, search, rankings and builder submissions. It helps users discover products and compare public summaries. Directory rankings and sponsor placements are publisher-controlled signals rather than independent hands-on evaluations.",
+  "category": "Developer Platforms",
+  "logo": "#0891b2",
+  "logoInitials": "A",
+  "pricing": "Free directory browsing; confirm separate submission, promotion and Pro terms",
+  "pricingType": "free",
+  "websiteUrl": "https://agenthivex.com",
+  "affiliateUrl": "https://agenthivex.com",
+  "pros": [
+    "AI tool and agent discovery",
+    "Search and categories",
+    "Builder submission workflow"
+  ],
+  "cons": [
+    "Publisher-controlled rankings",
+    "Sponsored entries may affect discovery",
+    "Verify product claims with original vendors"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "nova-flex",
+  "name": "Nova Flex",
+  "tagline": "Draft coordinated building models and drawings with AI assistance",
+  "description": "Nova Flex is a building-engineering design workspace that advertises AI-assisted drafting and coordination from briefs or uploaded models and drawings. It targets architecture, structural, MEP and site workflows, with model and drawing exports. Qualified professionals must review engineering calculations, code compliance and deliverables before use.",
+  "category": "Design",
+  "logo": "#0891b2",
+  "logoInitials": "NF",
+  "pricing": "Free workspace and viewer; AI features advertised from Go at $20/month; Pro available",
+  "pricingType": "freemium",
+  "websiteUrl": "https://novaflex.tech",
+  "affiliateUrl": "https://novaflex.tech",
+  "pros": [
+    "Building-model and drawing workflow",
+    "Brief and reference-file inputs",
+    "Architecture and MEP coordination advertised"
+  ],
+  "cons": [
+    "AI features require a paid plan",
+    "Engineering and code checks require professional review",
+    "Confirm supported import and export formats"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "metar-ws-weather-data-api",
+  "name": "METAR.ws Weather Data API",
+  "tagline": "Stream weather observations and forecasts into developer workflows",
+  "description": "METAR.ws offers weather observations, model signals and historical-data access through developer APIs, including WebSocket streaming. It supports analytics and monitoring integrations, rather than serving as a certified flight briefing service. Coverage, station allowances and update rates depend on the chosen plan.",
+  "category": "Developer Platforms",
+  "logo": "#0891b2",
+  "logoInitials": "MW",
+  "pricing": "Free testing tier for selected model data; paid live-streaming plans advertised from EUR 19/month",
+  "pricingType": "freemium",
+  "websiteUrl": "https://metar.ws/",
+  "affiliateUrl": "https://metar.ws/",
+  "pros": [
+    "WebSocket weather-data delivery",
+    "Model and observation data",
+    "Developer integration documentation"
+  ],
+  "cons": [
+    "Station and rate limits depend on plan",
+    "Supplementary data, not certified flight briefing",
+    "Model coverage and update timing vary"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "facia",
+  "name": "Facia",
+  "tagline": "Explore face-shape matches and portrait styling ideas",
+  "description": "Facia analyzes facial proportions from a front-facing photo and suggests the closest face-shape matches for styling exploration. Its public page describes free on-device analysis without signup. Optional hairstyle or beard previews are described separately by the submitter; confirm current upload, credit and account requirements before using them.",
+  "category": "AI Image",
+  "logo": "#0891b2",
+  "logoInitials": "F",
+  "pricing": "Free face-shape analysis; optional AI-preview pricing and allowances require confirmation",
+  "pricingType": "freemium",
+  "websiteUrl": "https://faceshapestudio.com",
+  "affiliateUrl": "https://faceshapestudio.com",
+  "pros": [
+    "Face-shape comparison",
+    "Proportion-based styling context",
+    "Local analysis advertised"
+  ],
+  "cons": [
+    "Styling suggestions are approximate",
+    "Optional preview terms need confirmation",
+    "Review privacy before any cloud portrait upload"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "memeboing",
+  "name": "MemeBoing",
+  "tagline": "Make a short meme video from a photo and template",
+  "description": "MemeBoing uses ready-made scenes to turn a photo into a short vertical meme video. Its public page describes six-second template videos and credit-based generation, with no prompt required. Browsing templates is free, while personalized generation uses credits. Review photo consent and sharing rights before publication.",
+  "category": "AI Video",
+  "logo": "#0891b2",
+  "logoInitials": "M",
+  "pricing": "Paid credits for personalized videos; template browsing is free",
+  "pricingType": "paid",
+  "websiteUrl": "https://memeboing.com",
+  "affiliateUrl": "https://memeboing.com",
+  "pros": [
+    "Short photo-to-video templates",
+    "No prompt or timeline editing required",
+    "Vertical output format"
+  ],
+  "cons": [
+    "Generation requires credits",
+    "Template-driven output limits creative control",
+    "Review consent and media rights"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "sheru-bhai-photo-generator",
+  "name": "Sheru Bhai Photo Generator",
+  "tagline": "Create a stylized portrait beside a fictional lion",
+  "description": "Sheru Bhai Photo Generator creates AI still portraits from an uploaded photo and a selected fictional-lion scene. It keeps the person and lion as separate characters and advertises preset vertical image formats. The result is a generated illustration, and users should obtain consent for any uploaded portrait.",
+  "category": "AI Image",
+  "logo": "#0891b2",
+  "logoInitials": "SB",
+  "pricing": "Personalized still images advertised at $1.99 each; confirm final checkout currency and fees",
+  "pricingType": "paid",
+  "websiteUrl": "https://sherubhaiphoto.net",
+  "affiliateUrl": "https://sherubhaiphoto.net",
+  "pros": [
+    "Preset fictional-lion scenes",
+    "Photo-driven portrait generation",
+    "Vertical still-image formats"
+  ],
+  "cons": [
+    "Paid personalized generation",
+    "Portrait upload required",
+    "Generated likeness and details may need correction"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "cursive-signature",
+  "name": "Cursive Signature",
+  "tagline": "Design a signature and practice writing it by hand",
+  "description": "Cursive Signature combines a free font-based signature studio with paid custom AI designs and optional guided writing lessons. Users can preview styles and download practice material. The free plan does not include personalized AI designs, and a visual signature design does not provide identity verification or legal signing infrastructure.",
+  "category": "Design",
+  "logo": "#0891b2",
+  "logoInitials": "CS",
+  "pricing": "Free font studio; Pro AI designs $3.99 and Max designs with lessons $5.99, one-time purchases",
+  "pricingType": "freemium",
+  "websiteUrl": "https://cursivesignature.com",
+  "affiliateUrl": "https://cursivesignature.com",
+  "pros": [
+    "Free font previews and practice tools",
+    "Optional personalized AI designs",
+    "Writing lessons and practice sheets"
+  ],
+  "cons": [
+    "Custom AI designs are paid",
+    "Plan-specific lesson limits",
+    "Not an identity-verification or e-signature service"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "feutex-mcp",
+  "name": "FeuTex MCP",
+  "tagline": "Connect assistants to calculators and converters through MCP",
+  "description": "FeuTex MCP exposes a hosted tool catalog for assistant integrations, including calculators and unit conversions. Its documentation describes public access without an API key and inspecting each tool's schema before use. Some operations are browser-local workflows rather than hosted execution; review coverage, input handling and limits before connecting an assistant.",
+  "category": "Developer Platforms",
+  "logo": "#0891b2",
+  "logoInitials": "FM",
+  "pricing": "Public MCP access without an API key; tool coverage and execution limits vary",
+  "pricingType": "free",
+  "websiteUrl": "https://feutex.com/developers/mcp/",
+  "affiliateUrl": "https://feutex.com/developers/mcp/",
+  "pros": [
+    "Calculator and converter catalog",
+    "MCP integration documentation",
+    "Tool-schema inspection workflow"
+  ],
+  "cons": [
+    "Some tasks run only in a local browser",
+    "Review input privacy and execution scope",
+    "Integration needs compatible client configuration"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "raprap",
+  "name": "RapRap",
+  "tagline": "Create personalized rap and dance clips from video templates",
+  "description": "RapRap uses AI video templates to place uploaded portraits into rap, dance and seasonal scenes. Users select a template rather than writing lyrics or editing a timeline, then download a generated clip. Its public site states there is no free generation tier. Confirm template costs and media rights before sharing.",
+  "category": "AI Video",
+  "logo": "#0891b2",
+  "logoInitials": "R",
+  "pricing": "Paid clips advertised from $4.99; no free generation tier",
+  "pricingType": "paid",
+  "websiteUrl": "https://raprap.tv/",
+  "affiliateUrl": "https://raprap.tv/",
+  "pros": [
+    "Rap and dance template selection",
+    "Photo-driven personalization",
+    "MP4 export advertised"
+  ],
+  "cons": [
+    "No free generation tier",
+    "Template-specific credit costs",
+    "Photo consent and soundtrack rights matter"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "pixzoo",
+  "name": "PixZoo",
+  "tagline": "Generate images, edit photos and animate visual ideas",
+  "description": "PixZoo provides a browser workspace for AI image creation, photo editing and short video workflows. Users choose supported models and inputs, with credit costs varying by operation. The public site advertises conditional signup credits after email verification; availability and paid-plan allowances should be checked before purchase.",
+  "category": "AI Image",
+  "logo": "#0891b2",
+  "logoInitials": "P",
+  "pricing": "Conditional signup credits after email verification; paid credit plans; eligibility varies",
+  "pricingType": "freemium",
+  "websiteUrl": "https://pixzoo.ai/",
+  "affiliateUrl": "https://pixzoo.ai/",
+  "pros": [
+    "Image and video workflows",
+    "Prompt and reference-image inputs",
+    "Multiple model choices"
+  ],
+  "cons": [
+    "Generation consumes credits",
+    "Signup-credit eligibility varies",
+    "Check model rights and portrait-upload privacy"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "dentalcircle",
+  "name": "DentalCircle",
+  "tagline": "Help dental patients prepare for visits with reviewed resources",
+  "description": "DentalCircle is offered by Launch Automation as a custom platform for dental practices and prospective patients. It combines visit planning, question lists and a source-linked AI guide. Diagnosis, treatment and coverage advice remain with the practice. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "D",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/dentalcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/dentalcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "fitnesscircle",
+  "name": "FitnessCircle",
+  "tagline": "Give gym members a first-week plan and club-resource guide",
+  "description": "FitnessCircle is offered by Launch Automation as a custom platform for fitness clubs and new members. It combines routine planning, club education and a source-linked AI guide. Personal exercise and safety advice remain with qualified staff. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "F",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/fitnesscircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/fitnesscircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "propertycircle",
+  "name": "PropertyCircle",
+  "tagline": "Organize rental-owner planning and turnover preparation",
+  "description": "PropertyCircle is offered by Launch Automation as a custom platform for property teams and rental owners. It combines portfolio planning, cash-flow organization, turnover checklists and an approved-material AI guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "P",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/propertycircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/propertycircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "hospitalitycircle",
+  "name": "HospitalityCircle",
+  "tagline": "Help guests plan a stay before contacting hotel staff",
+  "description": "HospitalityCircle is offered by Launch Automation as a custom platform for hotels and guest communities. It combines local-activity planning, group-stay workbooks and an AI guide. Hotel staff handle live availability, rates and booking changes. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Customer Support",
+  "logo": "#7c3aed",
+  "logoInitials": "H",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/hospitalitycircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/hospitalitycircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "wellnesscircle",
+  "name": "WellnessCircle",
+  "tagline": "Support habit routines with a private member community",
+  "description": "WellnessCircle is offered by Launch Automation as a custom platform for wellness coaches and program communities. It combines habit tracking, peer circles, a program calendar and an approved-material AI guide with member-controlled sharing. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Lifestyle",
+  "logo": "#7c3aed",
+  "logoInitials": "W",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/wellnesscircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/wellnesscircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "taxcircle",
+  "name": "TaxCircle",
+  "tagline": "Keep clients organized for a tax preparer throughout the year",
+  "description": "TaxCircle is offered by Launch Automation as a custom platform for tax practices and their clients. It combines document-readiness organization, client preparation packets and an approved-material AI guide. Tax eligibility and filing remain with people. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "T",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/taxcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/taxcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "healthcircle",
+  "name": "HealthCircle",
+  "tagline": "Help visitors prepare questions and appointments for care teams",
+  "description": "HealthCircle is offered by Launch Automation as a custom platform for health practices and their visitors. It combines visit checklists, appointment organization and a source-linked educational AI guide. It is not a diagnosis or triage tool. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "H",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/healthcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/healthcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "wealthcircle",
+  "name": "WealthCircle",
+  "tagline": "Prepare adviser conversations with goals and visible assumptions",
+  "description": "WealthCircle is offered by Launch Automation as a custom platform for retirement-planning teams and their clients. It combines scenario workbooks, goal organization and an educational AI guide. Clients approve preparation packets before sharing. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "W",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/wealthcircle",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/wealthcircle",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "insurance-agency-crm-launch-automation",
+  "name": "Insurance Agency CRM",
+  "tagline": "Coordinate insurance leads, agent pipelines and AI-assisted follow-up",
+  "description": "Insurance Agency CRM by Launch Automation is offered by Launch Automation as a custom platform for life, health and Medicare agencies. It combines a shared CRM, agent activity views, lead routing, a dialer and AI-assisted follow-up. Deployment and agent access are configured for the agency. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "IA",
+  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricingType": "paid",
+  "websiteUrl": "https://launchautomation.ai/agency",
+  "affiliateUrl": "https://launchautomation.ai/agency",
+  "pros": [
+    "Industry-specific workflow",
+    "Approved-material AI assistance described",
+    "Custom branded deployment offered"
+  ],
+  "cons": [
+    "Requires a scoped paid implementation",
+    "Public demos use example data",
+    "Live integrations and safeguards require confirmation"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "listingType": "service",
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "kixps",
+  "name": "KixPS",
+  "tagline": "Edit photos, remove backgrounds and work with layers in a browser",
+  "description": "KixPS offers a browser-based photo editor with layers, cutouts, background tools, text and collage features. The site advertises free use without signup and local photo processing. Check supported file formats and device performance before a large project; these privacy and capability descriptions have not been independently audited.",
+  "category": "AI Image",
+  "logo": "#0891b2",
+  "logoInitials": "K",
+  "pricing": "Free browser editor; no signup advertised",
+  "pricingType": "free",
+  "websiteUrl": "https://kixps.com/",
+  "affiliateUrl": "https://kixps.com/",
+  "pros": [
+    "Layer-based photo editing",
+    "Background and ID-photo tools",
+    "Local processing advertised"
+  ],
+  "cons": [
+    "Large files depend on device resources",
+    "Check format compatibility before editing",
+    "Privacy claims are vendor-described"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
+  "slug": "physics-ai",
+  "name": "Physics AI",
+  "tagline": "Work through physics questions with step-by-step explanations",
+  "description": "Physics AI by Math AI accepts typed or uploaded physics questions and generates worked explanations across common physics topics. The public pricing page lists a limited free daily allowance and paid plans. Treat solutions as study assistance: check equations, units and assumptions against course material or another reliable source.",
+  "category": "Education",
+  "logo": "#0891b2",
+  "logoInitials": "PA",
+  "pricing": "Free plan advertises 5 credits/day; paid plans available, with some advertised rates billed annually",
+  "pricingType": "freemium",
+  "websiteUrl": "https://mathai.io/physics-ai",
+  "affiliateUrl": "https://mathai.io/physics-ai",
+  "pros": [
+    "Typed and image problem inputs",
+    "Step-by-step explanations",
+    "Coverage of common physics topics"
+  ],
+  "cons": [
+    "AI solutions can contain errors",
+    "Free daily credit limit",
+    "Review annual-billing and model-access terms"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-21T10:05:06.517Z"
+},
+{
   "slug": "vocalremover-one-drum-isolator",
   "name": "VocalRemover.one – Drum Isolator",
   "websiteUrl": "https://vocalremover.one/drums-only-ai",
