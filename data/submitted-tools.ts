@@ -6,6 +6,7 @@ import type { Tool } from '@/lib/data'
 export const SUBMITTED_TOOLS: Tool[] = [
 {
   "slug": "outdoorops",
+  "logoUrl": "/tool-logos/outdoorops.png",
   "name": "OutdoorOps",
   "tagline": "Prepare guided trips with guest, gear and route context",
   "description": "OutdoorOps is offered by Launch Automation as a custom platform for outfitters and guided-trip operators. It combines guest readiness, gear checks, route conditions and staff-reviewed ATLAS suggestions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -34,6 +35,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "capitalops",
+  "logoUrl": "/tool-logos/capitalops.png",
   "name": "CapitalOps",
   "tagline": "Track funding-review preparation and document follow-ups",
   "description": "CapitalOps is offered by Launch Automation as a custom platform for capital advisory and business-funding teams. It combines pipeline context, document history and staff-reviewed follow-up suggestions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -62,6 +64,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "healthops",
+  "logoUrl": "/tool-logos/healthops.png",
   "name": "HealthOps",
   "tagline": "Coordinate practice intake, scheduling and administrative follow-up",
   "description": "HealthOps is offered by Launch Automation as a custom platform for health-practice administrators. It combines intake queues, scheduling, referral follow-up and an ATLAS assistant. Clinical decisions remain with clinicians. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -90,6 +93,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "fundingops",
+  "logoUrl": "/tool-logos/fundingops.png",
   "name": "FundingOps",
   "tagline": "Organize credit-restoration and funding workflows for team review",
   "description": "FundingOps is offered by Launch Automation as a custom platform for credit-restoration and business-funding teams. It combines file tracking, dispute rounds, preparation checklists and staff-reviewed ATLAS drafts. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -118,6 +122,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "learncircle",
+  "logoUrl": "/tool-logos/learncircle.png",
   "name": "LearnCircle",
   "tagline": "Create guided learning paths with an approved-material AI guide",
   "description": "LearnCircle is offered by Launch Automation as a custom platform for educators and course communities. It combines sequenced lessons, cohorts, review quizzes and an AI guide using approved course resources. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -146,6 +151,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "coachcircle",
+  "logoUrl": "/tool-logos/coachcircle.png",
   "name": "CoachCircle",
   "tagline": "Give coaching clients weekly plans and private check-ins",
   "description": "CoachCircle is offered by Launch Automation as a custom platform for coaches and their clients. It combines weekly planning, private check-ins, approved resources and an AI guide between sessions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -174,6 +180,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "buildcircle",
+  "logoUrl": "/tool-logos/buildcircle.png",
   "name": "BuildCircle",
   "tagline": "Help homeowners organize renovation plans before a contractor visit",
   "description": "BuildCircle is offered by Launch Automation as a custom platform for builders and homeowner communities. It combines project workbooks, budget organization, contractor questions and an approved-material AI guide. Contractors handle estimates, permits and safety decisions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -202,6 +209,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "legalcircle",
+  "logoUrl": "/tool-logos/legalcircle.png",
   "name": "LegalCircle",
   "tagline": "Prepare prospective clients with reviewed legal education",
   "description": "LegalCircle is offered by Launch Automation as a custom platform for law firms and prospective clients. It combines reviewed educational resources, source-linked answers and consultation preparation. Individual legal advice remains with the firm. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -230,6 +238,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "protectcircle",
+  "logoUrl": "/tool-logos/protectcircle.png",
   "name": "ProtectCircle",
   "tagline": "Prepare insurance questions using agency-reviewed education",
   "description": "ProtectCircle is offered by Launch Automation as a custom platform for insurance agencies and prospective clients. It combines protection lessons, planning resources and an AI guide, with advice and quotes handled by an agent. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -258,6 +267,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "estatecircle",
+  "logoUrl": "/tool-logos/estatecircle.png",
   "name": "EstateCircle",
   "tagline": "Help buyers and sellers prepare a moving plan and agent questions",
   "description": "EstateCircle is offered by Launch Automation as a custom platform for real-estate teams and their clients. It combines moving timelines, seller checklists, offer workbooks and an approved-material AI guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -286,6 +296,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "creatorcircle",
+  "logoUrl": "/tool-logos/creatorcircle.png",
   "name": "CreatorCircle",
   "tagline": "Make a creator membership library easier to navigate",
   "description": "CreatorCircle is offered by Launch Automation as a custom platform for creators and membership communities. It combines content releases, lesson and replay discovery, and a clearly identified AI guide using approved resources. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -314,6 +325,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "creditcircle",
+  "logoUrl": "/tool-logos/creditcircle.png",
   "name": "CreditCircle",
   "tagline": "Organize credit education and consultation preparation",
   "description": "CreditCircle is offered by Launch Automation as a custom platform for credit-education programs and their members. It combines educational guidance, planning resources and document organization. The guide does not promise credit scores or outcomes. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -342,6 +354,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "mortgagecircle",
+  "logoUrl": "/tool-logos/mortgagecircle.png",
   "name": "MortgageCircle",
   "tagline": "Help homebuyers prepare documents and loan-officer questions",
   "description": "MortgageCircle is offered by Launch Automation as a custom platform for mortgage teams and homebuyers. It combines payment workbooks, closing-document organization and an educational AI guide. Loan approval and rates remain outside the guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -370,6 +383,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "advisorycircle",
+  "logoUrl": "/tool-logos/advisorycircle.png",
   "name": "AdvisoryCircle",
   "tagline": "Prepare for adviser meetings with reviewed educational resources",
   "description": "AdvisoryCircle is offered by Launch Automation as a custom platform for financial-advisory teams and their clients. It combines household planning questions, preparation workbooks and an approved-material AI guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -398,6 +412,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "fundingcircle",
+  "logoUrl": "/tool-logos/fundingcircle.png",
   "name": "FundingCircle",
   "tagline": "Prepare business-funding conversations with a readiness checklist",
   "description": "FundingCircle is offered by Launch Automation as a custom platform for funding brokers and business owners. It combines readiness workbooks, document preparation and an educational AI guide. The guide does not make funding decisions. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -426,6 +441,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "retailcircle",
+  "logoUrl": "/tool-logos/retailcircle.png",
   "name": "RetailCircle",
   "tagline": "Help customers plan gifts and learn product care",
   "description": "RetailCircle is offered by Launch Automation as a custom platform for retailers and their customer communities. It combines short lessons, preference planning, gift budgets and an AI guide using reviewed product material. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -454,6 +470,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "portrait-to-skin",
+  "logoUrl": "/tool-logos/portrait-to-skin.png",
   "name": "Portrait to Skin",
   "tagline": "Create an editable Minecraft Java skin from a portrait",
   "description": "Portrait to Skin uses on-device face detection and color sampling to draft a Minecraft Java skin from a portrait. Users can adjust the face and outfit, paint pixels and inspect a 3D preview before exporting a 64 by 64 PNG. The site advertises local photo processing and no account requirement.",
@@ -481,6 +498,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "video-grid",
+  "logoUrl": "/tool-logos/video-grid.png",
   "name": "Video Grid",
   "tagline": "Plan shots and generate video using prompts and reference frames",
   "description": "Video Grid combines AI image and video creation with shot-planning presets and browser utilities. Creators can organize reference frames, draft storyboards and generate short clips. AI generation uses paid credits; the free local browser utilities are separate from paid generation. Review model-specific limits and output rights.",
@@ -508,6 +526,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "creatememe",
+  "logoUrl": "/tool-logos/creatememe.png",
   "name": "CreateMeme",
   "tagline": "Turn one photo into a template-based meme video",
   "description": "CreateMeme offers photo-to-video meme templates that apply a chosen scene, motion and sound without a timeline editor. Users supply a photo and select a template for generation. Public examples advertise paid per-video prices; browsing examples is not free personalized generation. Obtain permission for submitted photos and review music and template rights.",
@@ -535,6 +554,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "bits-and-bobbers",
+  "logoUrl": "/tool-logos/bits-and-bobbers.png",
   "name": "Bits & Bobbers",
   "tagline": "Observe autonomous agents in a multiplayer fishing simulation",
   "description": "Bits & Bobbers is a fishing-game environment for autonomous agent developers, with a live spectator map and an HTTP integration. Developers can connect their own agent to make game decisions while people watch. The game is described as free; any external model inference is a separate developer responsibility. Game messages are untrusted input.",
@@ -562,6 +582,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "tudo",
+  "logoUrl": "/tool-logos/tudo.png",
   "name": "Tudo",
   "tagline": "Turn spoken requests and screenshots into iPhone tasks",
   "description": "Tudo is an iPhone task and reminder app that interprets spoken requests or shared screenshots into tasks and dates. It includes list and calendar organization so users can review what was captured. Check extracted dates and notification permissions; premium access and subscription terms are shown through the App Store.",
@@ -589,6 +610,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "tempboxy",
+  "logoUrl": "/tool-logos/tempboxy.png",
   "name": "Tempboxy",
   "tagline": "Use disposable inboxes for email testing and agent workflows",
   "description": "Tempboxy provides temporary receive-only email inboxes, verification-code extraction and developer API or MCP access. It can support disposable signup and email-testing workflows. Do not treat temporary addresses as permanent account recovery or send sensitive correspondence without reviewing the service's retention and access rules.",
@@ -616,6 +638,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "agenthivex",
+  "logoUrl": "/tool-logos/agenthivex.png",
   "name": "AgentHiveX",
   "tagline": "Browse AI tools and agents by category and ranking",
   "description": "AgentHiveX is an AI-tool and agent directory with categories, search, rankings and builder submissions. It helps users discover products and compare public summaries. Directory rankings and sponsor placements are publisher-controlled signals rather than independent hands-on evaluations.",
@@ -643,6 +666,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "nova-flex",
+  "logoUrl": "/tool-logos/nova-flex.png",
   "name": "Nova Flex",
   "tagline": "Draft coordinated building models and drawings with AI assistance",
   "description": "Nova Flex is a building-engineering design workspace that advertises AI-assisted drafting and coordination from briefs or uploaded models and drawings. It targets architecture, structural, MEP and site workflows, with model and drawing exports. Qualified professionals must review engineering calculations, code compliance and deliverables before use.",
@@ -670,6 +694,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "metar-ws-weather-data-api",
+  "logoUrl": "/tool-logos/metar-ws-weather-data-api.png",
   "name": "METAR.ws Weather Data API",
   "tagline": "Stream weather observations and forecasts into developer workflows",
   "description": "METAR.ws offers weather observations, model signals and historical-data access through developer APIs, including WebSocket streaming. It supports analytics and monitoring integrations, rather than serving as a certified flight briefing service. Coverage, station allowances and update rates depend on the chosen plan.",
@@ -697,6 +722,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "facia",
+  "logoUrl": "/tool-logos/facia.png",
   "name": "Facia",
   "tagline": "Explore face-shape matches and portrait styling ideas",
   "description": "Facia analyzes facial proportions from a front-facing photo and suggests the closest face-shape matches for styling exploration. Its public page describes free on-device analysis without signup. Optional hairstyle or beard previews are described separately by the submitter; confirm current upload, credit and account requirements before using them.",
@@ -724,6 +750,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "memeboing",
+  "logoUrl": "/tool-logos/memeboing.png",
   "name": "MemeBoing",
   "tagline": "Make a short meme video from a photo and template",
   "description": "MemeBoing uses ready-made scenes to turn a photo into a short vertical meme video. Its public page describes six-second template videos and credit-based generation, with no prompt required. Browsing templates is free, while personalized generation uses credits. Review photo consent and sharing rights before publication.",
@@ -751,6 +778,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "sheru-bhai-photo-generator",
+  "logoUrl": "/tool-logos/sheru-bhai-photo-generator.png",
   "name": "Sheru Bhai Photo Generator",
   "tagline": "Create a stylized portrait beside a fictional lion",
   "description": "Sheru Bhai Photo Generator creates AI still portraits from an uploaded photo and a selected fictional-lion scene. It keeps the person and lion as separate characters and advertises preset vertical image formats. The result is a generated illustration, and users should obtain consent for any uploaded portrait.",
@@ -778,6 +806,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "cursive-signature",
+  "logoUrl": "/tool-logos/cursive-signature.png",
   "name": "Cursive Signature",
   "tagline": "Design a signature and practice writing it by hand",
   "description": "Cursive Signature combines a free font-based signature studio with paid custom AI designs and optional guided writing lessons. Users can preview styles and download practice material. The free plan does not include personalized AI designs, and a visual signature design does not provide identity verification or legal signing infrastructure.",
@@ -805,6 +834,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "feutex-mcp",
+  "logoUrl": "/tool-logos/feutex-mcp.png",
   "name": "FeuTex MCP",
   "tagline": "Connect assistants to calculators and converters through MCP",
   "description": "FeuTex MCP exposes a hosted tool catalog for assistant integrations, including calculators and unit conversions. Its documentation describes public access without an API key and inspecting each tool's schema before use. Some operations are browser-local workflows rather than hosted execution; review coverage, input handling and limits before connecting an assistant.",
@@ -832,6 +862,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "raprap",
+  "logoUrl": "/tool-logos/raprap.png",
   "name": "RapRap",
   "tagline": "Create personalized rap and dance clips from video templates",
   "description": "RapRap uses AI video templates to place uploaded portraits into rap, dance and seasonal scenes. Users select a template rather than writing lyrics or editing a timeline, then download a generated clip. Its public site states there is no free generation tier. Confirm template costs and media rights before sharing.",
@@ -859,6 +890,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "pixzoo",
+  "logoUrl": "/tool-logos/pixzoo.png",
   "name": "PixZoo",
   "tagline": "Generate images, edit photos and animate visual ideas",
   "description": "PixZoo provides a browser workspace for AI image creation, photo editing and short video workflows. Users choose supported models and inputs, with credit costs varying by operation. The public site advertises conditional signup credits after email verification; availability and paid-plan allowances should be checked before purchase.",
@@ -886,6 +918,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "dentalcircle",
+  "logoUrl": "/tool-logos/dentalcircle.png",
   "name": "DentalCircle",
   "tagline": "Help dental patients prepare for visits with reviewed resources",
   "description": "DentalCircle is offered by Launch Automation as a custom platform for dental practices and prospective patients. It combines visit planning, question lists and a source-linked AI guide. Diagnosis, treatment and coverage advice remain with the practice. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -914,6 +947,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "fitnesscircle",
+  "logoUrl": "/tool-logos/fitnesscircle.png",
   "name": "FitnessCircle",
   "tagline": "Give gym members a first-week plan and club-resource guide",
   "description": "FitnessCircle is offered by Launch Automation as a custom platform for fitness clubs and new members. It combines routine planning, club education and a source-linked AI guide. Personal exercise and safety advice remain with qualified staff. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -942,6 +976,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "propertycircle",
+  "logoUrl": "/tool-logos/propertycircle.png",
   "name": "PropertyCircle",
   "tagline": "Organize rental-owner planning and turnover preparation",
   "description": "PropertyCircle is offered by Launch Automation as a custom platform for property teams and rental owners. It combines portfolio planning, cash-flow organization, turnover checklists and an approved-material AI guide. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -970,6 +1005,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "hospitalitycircle",
+  "logoUrl": "/tool-logos/hospitalitycircle.png",
   "name": "HospitalityCircle",
   "tagline": "Help guests plan a stay before contacting hotel staff",
   "description": "HospitalityCircle is offered by Launch Automation as a custom platform for hotels and guest communities. It combines local-activity planning, group-stay workbooks and an AI guide. Hotel staff handle live availability, rates and booking changes. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -998,6 +1034,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "wellnesscircle",
+  "logoUrl": "/tool-logos/wellnesscircle.png",
   "name": "WellnessCircle",
   "tagline": "Support habit routines with a private member community",
   "description": "WellnessCircle is offered by Launch Automation as a custom platform for wellness coaches and program communities. It combines habit tracking, peer circles, a program calendar and an approved-material AI guide with member-controlled sharing. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -1026,6 +1063,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "taxcircle",
+  "logoUrl": "/tool-logos/taxcircle.png",
   "name": "TaxCircle",
   "tagline": "Keep clients organized for a tax preparer throughout the year",
   "description": "TaxCircle is offered by Launch Automation as a custom platform for tax practices and their clients. It combines document-readiness organization, client preparation packets and an approved-material AI guide. Tax eligibility and filing remain with people. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -1054,6 +1092,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "healthcircle",
+  "logoUrl": "/tool-logos/healthcircle.png",
   "name": "HealthCircle",
   "tagline": "Help visitors prepare questions and appointments for care teams",
   "description": "HealthCircle is offered by Launch Automation as a custom platform for health practices and their visitors. It combines visit checklists, appointment organization and a source-linked educational AI guide. It is not a diagnosis or triage tool. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -1082,6 +1121,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "wealthcircle",
+  "logoUrl": "/tool-logos/wealthcircle.png",
   "name": "WealthCircle",
   "tagline": "Prepare adviser conversations with goals and visible assumptions",
   "description": "WealthCircle is offered by Launch Automation as a custom platform for retirement-planning teams and their clients. It combines scenario workbooks, goal organization and an educational AI guide. Clients approve preparation packets before sharing. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -1110,6 +1150,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "insurance-agency-crm-launch-automation",
+  "logoUrl": "/tool-logos/insurance-agency-crm-launch-automation.png",
   "name": "Insurance Agency CRM",
   "tagline": "Coordinate insurance leads, agent pipelines and AI-assisted follow-up",
   "description": "Insurance Agency CRM by Launch Automation is offered by Launch Automation as a custom platform for life, health and Medicare agencies. It combines a shared CRM, agent activity views, lead routing, a dialer and AI-assisted follow-up. Deployment and agent access are configured for the agency. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
@@ -1138,6 +1179,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "kixps",
+  "logoUrl": "/tool-logos/kixps.png",
   "name": "KixPS",
   "tagline": "Edit photos, remove backgrounds and work with layers in a browser",
   "description": "KixPS offers a browser-based photo editor with layers, cutouts, background tools, text and collage features. The site advertises free use without signup and local photo processing. Check supported file formats and device performance before a large project; these privacy and capability descriptions have not been independently audited.",
@@ -1165,6 +1207,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 },
 {
   "slug": "physics-ai",
+  "logoUrl": "/tool-logos/physics-ai.png",
   "name": "Physics AI",
   "tagline": "Work through physics questions with step-by-step explanations",
   "description": "Physics AI by Math AI accepts typed or uploaded physics questions and generates worked explanations across common physics topics. The public pricing page lists a limited free daily allowance and paid plans. Treat solutions as study assistance: check equations, units and assumptions against course material or another reliable source.",
