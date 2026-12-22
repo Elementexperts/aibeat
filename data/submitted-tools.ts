@@ -5,6 +5,1127 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "wamanager",
+  "name": "WAManager",
+  "tagline": "Manage WhatsApp conversations in a shared team inbox",
+  "description": "WAManager brings WhatsApp Business conversations, customer records, team routing and AI reply assistance into one workspace. Support and sales teams can organize handoffs, use automation rules and review conversation summaries. Its public site describes a WhatsApp-first platform; other channels and integrations should be checked against the current plan.",
+  "category": "Customer Support",
+  "logo": "#7c3aed",
+  "logoInitials": "W",
+  "logoUrl": "/tool-logos/wamanager.png",
+  "rating": null,
+  "pricing": "Paid platform; confirm current subscription pricing and any WhatsApp/Meta usage charges with the vendor.",
+  "pricingType": "paid",
+  "websiteUrl": "https://wamanager.io",
+  "affiliateUrl": "https://wamanager.io",
+  "featured": false,
+  "pros": [
+    "Shared team inbox",
+    "CRM context and AI reply assistance"
+  ],
+  "cons": [
+    "Business API setup required",
+    "Plan and messaging charges need confirmation"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "muart-api",
+  "name": "Muart API",
+  "tagline": "Connect media-generation APIs through one developer gateway",
+  "description": "Muart API offers a third-party gateway for image, video and audio generation, with REST APIs, asynchronous job handling and an MCP connection for agent workflows. Developers can explore its published model catalog and usage pricing. Model availability, output quality and named upstream-provider relationships have not been independently tested by AIBeat.",
+  "category": "Developer Tools",
+  "logo": "#7c3aed",
+  "logoInitials": "MA",
+  "logoUrl": "/tool-logos/muart-api.png",
+  "rating": null,
+  "pricing": "Pay-as-you-go credits; limited introductory credits advertised. Credit packs start at $10; model usage rates vary.",
+  "pricingType": "paid",
+  "websiteUrl": "https://muart.ai/",
+  "affiliateUrl": "https://muart.ai/",
+  "featured": false,
+  "pros": [
+    "Unified developer integration",
+    "Published per-model usage pricing"
+  ],
+  "cons": [
+    "Introductory credits are limited",
+    "Upstream models and affiliations are vendor-described"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "daily-offer-deals-ai",
+  "name": "Daily Offer Deals AI Assistant",
+  "tagline": "Find UK offers and compare recorded product prices",
+  "description": "Daily Offer Deals combines a UK shopping directory with an AI deals assistant, price-history tools and a deal checker. Shoppers can search for a product or budget and compare recorded offers before visiting a retailer. The assistant can make mistakes, and availability, merchant prices and the final checkout terms can change.",
+  "category": "Productivity",
+  "logo": "#7c3aed",
+  "logoInitials": "DO",
+  "logoUrl": "/tool-logos/daily-offer-deals-ai.png",
+  "rating": null,
+  "pricing": "Free shopping assistant and deal-checking tools; purchases are priced separately by the linked retailers.",
+  "pricingType": "free",
+  "websiteUrl": "https://dailyofferdeals.co.uk/",
+  "affiliateUrl": "https://dailyofferdeals.co.uk/",
+  "featured": false,
+  "pros": [
+    "UK deal discovery",
+    "Price-history context"
+  ],
+  "cons": [
+    "Retailer offers can change",
+    "AI suggestions require checking"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "modelfy-3d",
+  "name": "Modelfy 3D",
+  "tagline": "Turn images or prompts into editable 3D assets",
+  "description": "Modelfy 3D offers browser-based image-to-3D and text-to-3D generation with an interactive model preview. Creators can explore meshes and textures before exporting assets for design, game or printing workflows. Model quality, available formats and export allowances depend on the selected workflow and plan; AI-generated geometry may need cleanup.",
+  "category": "Design",
+  "logo": "#7c3aed",
+  "logoInitials": "M3",
+  "logoUrl": "/tool-logos/modelfy-3d.png",
+  "rating": null,
+  "pricing": "A first-model trial is advertised; continued generation and advanced options use paid credits or plans.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://modelfy.art/",
+  "affiliateUrl": "https://modelfy.art/",
+  "featured": false,
+  "pros": [
+    "Browser 3D preview",
+    "Image and text input workflows"
+  ],
+  "cons": [
+    "Meshes may need manual cleanup",
+    "Export and generation limits vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "scribetap",
+  "name": "ScribeTap",
+  "tagline": "Review interview transcripts with timestamps and speakers",
+  "description": "ScribeTap transcribes English audio and video, adds speaker labels and timestamps, and lets users replay passages while checking a quote. It supports Word transcripts and subtitle exports. The free allowance requires sign-in, and names, terminology and attributed speech should be checked against the source recording before publication.",
+  "category": "Audio",
+  "logo": "#7c3aed",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/scribetap.png",
+  "rating": null,
+  "pricing": "10 free English transcription minutes daily after sign-in; additional usage is paid. File duration and size limits apply.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://scribetap.com/",
+  "affiliateUrl": "https://scribetap.com/",
+  "featured": false,
+  "pros": [
+    "Replay audio while reviewing text",
+    "Word and subtitle exports"
+  ],
+  "cons": [
+    "English-focused workflow",
+    "Transcription needs human verification"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "fake-review-detector",
+  "name": "Fake Review Detector",
+  "tagline": "Assess review text and website risk signals",
+  "description": "Fake Review Detector analyzes supplied reviews and website information for possible manipulation or scam signals. Its workspace presents findings and evidence for users to evaluate rather than treating an AI verdict as proof. The current public site advertises a time-limited trial and paid plans, differing from the submission's unlimited-free description.",
+  "category": "Research",
+  "logo": "#7c3aed",
+  "logoInitials": "FR",
+  "logoUrl": "/tool-logos/fake-review-detector.png",
+  "rating": null,
+  "pricing": "Seven-day trial advertised; paid plans from $3/month or $20/year. Check current allowances and terms.",
+  "pricingType": "paid",
+  "websiteUrl": "https://fakereviewdetector.org",
+  "affiliateUrl": "https://fakereviewdetector.org",
+  "featured": false,
+  "pros": [
+    "Review and website checks",
+    "Evidence-oriented findings"
+  ],
+  "cons": [
+    "Cannot prove authenticity",
+    "Trial and paid usage limits apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "kling-4-5-api-muart",
+  "name": "Kling 4.5 API by Muart",
+  "tagline": "Access Muart's Kling-labelled video generation endpoint",
+  "description": "This is Muart's third-party API offering advertised under the Kling 4.5 model label. Its public page describes text- and image-guided video generation with synchronized sound, REST integration and agent access through MCP. This listing identifies Muart as the service provider; advertised capabilities and upstream affiliation are not independently verified.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "K4",
+  "logoUrl": "/tool-logos/muart-api.png",
+  "rating": null,
+  "pricing": "Muart advertises usage from $0.0609 per second; resolution affects rates. Paid credits and limited starter-credit eligibility apply.",
+  "pricingType": "paid",
+  "websiteUrl": "https://muart.ai/models/kling-4-5",
+  "affiliateUrl": "https://muart.ai/models/kling-4-5",
+  "featured": false,
+  "pros": [
+    "REST and MCP access",
+    "Published resolution-based rates"
+  ],
+  "cons": [
+    "Third-party model offering",
+    "Generated output and duration limits vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "tideris-bazi",
+  "name": "Tideris",
+  "tagline": "Explore a Four Pillars chart and cultural interpretations",
+  "description": "Tideris provides a BaZi chart calculator with birth-time settings and English-language introductory material. Users can compare the calculated chart with optional AI commentary and paid readings. The interpretations are presented for cultural exploration and entertainment, rather than as scientific predictions or a basis for important personal decisions.",
+  "category": "Lifestyle",
+  "logo": "#7c3aed",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/tideris-bazi.png",
+  "rating": null,
+  "pricing": "Basic chart and introductory interpretation are free; detailed readings and follow-up options are paid.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://www.tideris.com/en/bazi",
+  "affiliateUrl": "https://www.tideris.com/en/bazi",
+  "featured": false,
+  "pros": [
+    "Chart and commentary separated",
+    "Birth-time adjustment options"
+  ],
+  "cons": [
+    "Interpretations are entertainment",
+    "Detailed readings cost extra"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "gemini-omni-1-2-flash-api-muart",
+  "name": "Gemini Omni 1.2 Flash API by Muart",
+  "tagline": "Use Muart's short-form video API integration",
+  "description": "Muart advertises this third-party endpoint under the Gemini Omni 1.2 Flash label for short video clips with synchronized audio. Its page describes REST and MCP integration, reference inputs and resolution-dependent usage rates. AIBeat has reviewed the public offering, not tested model performance or verified a first-party relationship with the named upstream provider.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "GO",
+  "logoUrl": "/tool-logos/muart-api.png",
+  "rating": null,
+  "pricing": "Muart advertises rates from $0.0277 per second; higher resolutions cost more. Limited starter credits and paid usage terms apply.",
+  "pricingType": "paid",
+  "websiteUrl": "https://muart.ai/models/gemini-omni-1-2-flash",
+  "affiliateUrl": "https://muart.ai/models/gemini-omni-1-2-flash",
+  "featured": false,
+  "pros": [
+    "Developer-oriented integration",
+    "Published per-second pricing"
+  ],
+  "cons": [
+    "Upstream identity is vendor-described",
+    "Resolution changes generation cost"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "truedraft-cad",
+  "name": "TrueDraft CAD",
+  "tagline": "Draft floor plans and inspect multi-story 3D layouts",
+  "description": "TrueDraft CAD is a browser floor-plan studio with precision drawing, multi-story 3D views, material takeoffs and AI-assisted tracing. It publishes an open-source project and offers drawing without signup. Export entitlements and tracing limits are separate from free access, and plans should be reviewed by a qualified professional before construction use.",
+  "category": "Design",
+  "logo": "#7c3aed",
+  "logoInitials": "TC",
+  "logoUrl": "/tool-logos/truedraft-cad.png",
+  "rating": null,
+  "pricing": "Browser drafting is free to try; selected exports use one-time paid unlocks advertised from $9. AI tracing limits apply.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://www.truedraftcad.com",
+  "affiliateUrl": "https://www.truedraftcad.com",
+  "featured": false,
+  "pros": [
+    "2D drafting and 3D inspection",
+    "Open-source project published"
+  ],
+  "cons": [
+    "Some exports require payment",
+    "Construction drawings need professional review"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "presellkit",
+  "name": "PresellKit",
+  "tagline": "Draft advertorials and listicle pre-sell pages",
+  "description": "PresellKit creates editable advertorial and listicle drafts from a product URL or manually supplied details. Ecommerce teams can revise claims, headlines and offers in an on-page editor and prepare files for their own hosting. Product claims and advertising disclosures remain the publisher's responsibility; a generated draft is not an endorsement.",
+  "category": "Marketing",
+  "logo": "#7c3aed",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/presellkit.png",
+  "rating": null,
+  "pricing": "Draft reading and editing are advertised as free; confirm paid export and purchase options before downloading a campaign.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://presellkit.com/",
+  "affiliateUrl": "https://presellkit.com/",
+  "featured": false,
+  "pros": [
+    "Contextual page editing",
+    "Self-hosted export workflow"
+  ],
+  "cons": [
+    "Marketing claims need review",
+    "Export access may require purchase"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "kix-image-tools",
+  "name": "Kix Image Tools",
+  "tagline": "Edit and convert images locally in your browser",
+  "description": "Kix Image Tools collects browser utilities for compression, conversion, resizing, cropping and other image tasks. Its public interface advertises local processing, batch support and on-device background removal without signup. Browser capabilities, model downloads and available memory can affect performance, particularly for large files or AI-assisted operations.",
+  "category": "Image",
+  "logo": "#7c3aed",
+  "logoInitials": "KI",
+  "logoUrl": "/tool-logos/kix-image-tools.png",
+  "rating": null,
+  "pricing": "Free browser tools; no signup advertised. Device and browser requirements apply to on-device AI features.",
+  "pricingType": "free",
+  "websiteUrl": "https://image.kixtools.com/",
+  "affiliateUrl": "https://image.kixtools.com/",
+  "featured": false,
+  "pros": [
+    "Local image-processing workflow",
+    "Multiple utilities and batch options"
+  ],
+  "cons": [
+    "Large files use device resources",
+    "Some features need a compatible browser"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "seedance-2-6-api-muart",
+  "name": "Seedance 2.6 API by Muart",
+  "tagline": "Integrate Muart's reference-guided video endpoint",
+  "description": "Muart advertises this third-party endpoint under the Seedance 2.6 label, with text prompts, reference frames, video output and synchronized audio. Developers can use its unified API or MCP integration for media workflows. Advertised model identity and generation quality have not been independently tested, and this is not a first-party provider listing.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "S2",
+  "logoUrl": "/tool-logos/muart-api.png",
+  "rating": null,
+  "pricing": "Muart advertises rates from $0.2904 per second at 720p; higher resolutions cost more. Paid credit packs and limited starter credits apply.",
+  "pricingType": "paid",
+  "websiteUrl": "https://muart.ai/models/seedance-2-6",
+  "affiliateUrl": "https://muart.ai/models/seedance-2-6",
+  "featured": false,
+  "pros": [
+    "Reference-input workflow",
+    "Unified API and MCP access"
+  ],
+  "cons": [
+    "Third-party model claims",
+    "Longer or higher-resolution clips cost more"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "citerepair",
+  "name": "CiteRepair",
+  "tagline": "Compare brand mentions across AI search answers",
+  "description": "CiteRepair checks how a brand and its website appear in selected AI search answers, with country and buyer-question inputs. Content and growth teams can compare cited sources and identify possible content gaps. Results describe the checked queries at a point in time and do not guarantee future citations, rankings or traffic.",
+  "category": "Marketing",
+  "logo": "#7c3aed",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/citerepair.png",
+  "rating": null,
+  "pricing": "A free site check is advertised without an account; paid plans add recurring checks and reporting capacity.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://citerepair.com/",
+  "affiliateUrl": "https://citerepair.com/",
+  "featured": false,
+  "pros": [
+    "Side-by-side answer context",
+    "Query and country selection"
+  ],
+  "cons": [
+    "Search answers change over time",
+    "Paid plans govern larger monitoring needs"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "banana-pro-ai",
+  "name": "Banana Pro AI",
+  "tagline": "Generate images and revise photos with prompts",
+  "description": "Banana Pro AI offers text-to-image generation, reference-image input and conversational photo editing in a browser workspace. Users can explore product visuals, thumbnails and coordinated image variations. The service's model names, output resolutions and consistency claims are vendor-described; advanced features and additional generations depend on credits and current plan terms.",
+  "category": "Image",
+  "logo": "#7c3aed",
+  "logoInitials": "BP",
+  "logoUrl": "/tool-logos/banana-pro-ai.png",
+  "rating": null,
+  "pricing": "Limited free use or starter credits advertised; paid credits and plans unlock additional generation. Confirm resolution entitlements.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://bananaproai.app/",
+  "affiliateUrl": "https://bananaproai.app/",
+  "featured": false,
+  "pros": [
+    "Prompt-driven editing",
+    "Reference-image workflows"
+  ],
+  "cons": [
+    "Free access has limits",
+    "Model output needs review"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "menlo-insurance-cost-calculator",
+  "name": "Menlo Insurance Cost Calculator",
+  "tagline": "Estimate business insurance costs before seeking a quote",
+  "description": "Menlo's public calculator estimates business insurance costs from details such as industry, revenue, payroll and selected coverage types. It is a planning resource for small businesses rather than an AI underwriting service. Estimates are not insurance quotes or coverage guarantees; eligibility and actual premiums require confirmation with the provider.",
+  "category": "Business",
+  "logo": "#7c3aed",
+  "logoInitials": "MI",
+  "logoUrl": "/tool-logos/menlo-insurance-cost-calculator.png",
+  "rating": null,
+  "pricing": "Free public cost calculator; any insurance purchase or professional service is separate.",
+  "pricingType": "free",
+  "websiteUrl": "https://www.menloinsurance.com/library/cost-calculator",
+  "affiliateUrl": "https://www.menloinsurance.com/library/cost-calculator",
+  "featured": false,
+  "pros": [
+    "Multiple coverage inputs",
+    "Useful preliminary cost context"
+  ],
+  "cons": [
+    "Estimates are not binding quotes",
+    "State and underwriting availability vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z",
+  "listingType": "website"
+},
+{
+  "slug": "gpt-image-2-6-api-muart",
+  "name": "GPT Image 2.6 API by Muart",
+  "tagline": "Connect Muart's image-generation endpoint to your app",
+  "description": "Muart markets this third-party endpoint under the GPT Image 2.6 label for image generation, edits and transparent-output workflows. Its documentation describes REST and MCP access, reference inputs and usage-based billing. AIBeat has not independently tested its advertised model identity, typography quality or relationship to the named upstream provider.",
+  "category": "Image",
+  "logo": "#7c3aed",
+  "logoInitials": "GI",
+  "logoUrl": "/tool-logos/muart-api.png",
+  "rating": null,
+  "pricing": "Muart advertises image generation from $0.0415 per image; quality and resolution affect cost. Limited starter credits and paid packs apply.",
+  "pricingType": "paid",
+  "websiteUrl": "https://muart.ai/models/gpt-image-2-6",
+  "affiliateUrl": "https://muart.ai/models/gpt-image-2-6",
+  "featured": false,
+  "pros": [
+    "API-based image workflows",
+    "Published usage-based pricing"
+  ],
+  "cons": [
+    "Third-party provider offering",
+    "Output quality and entitlements vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "plutomis",
+  "name": "Plutomis",
+  "tagline": "Coordinate prospecting, marketing and sales follow-up",
+  "description": "Plutomis brings prospect research, outreach, inbox handling, CRM, scheduling and marketing tools into an AI-assisted go-to-market workspace. Its public site describes human approval for proposed activity and multiple integrations. Campaign outcomes are not guaranteed, and teams should review contact permissions, message accuracy and integration access before use.",
+  "category": "Sales",
+  "logo": "#7c3aed",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/plutomis.png",
+  "rating": null,
+  "pricing": "Paid platform with a five-day trial advertised; payment details are required to start the trial. Confirm current cancellation terms.",
+  "pricingType": "paid",
+  "websiteUrl": "https://plutomis.com",
+  "affiliateUrl": "https://plutomis.com",
+  "featured": false,
+  "pros": [
+    "Shared go-to-market workspace",
+    "Human review of proposed work"
+  ],
+  "cons": [
+    "Trial requires payment details",
+    "Outreach and integrations need oversight"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "bitpont-mcp",
+  "name": "Bitpont MCP",
+  "tagline": "Explore Bitpont's documented agent integration",
+  "description": "Bitpont's public MCP guide explains how clients discover tools and inspect onchain data and transaction-related operations. It describes read-only discovery before wallet connection and separate review for transaction proposals. This directory entry covers the public integration documentation; AIBeat has not connected a wallet or executed any financial operation.",
+  "category": "Developer Tools",
+  "logo": "#7c3aed",
+  "logoInitials": "BM",
+  "logoUrl": "/tool-logos/bitpont-mcp.png",
+  "rating": null,
+  "pricing": "Public documentation is free to read; platform operations and network transactions can involve separate charges.",
+  "pricingType": "free",
+  "websiteUrl": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+  "affiliateUrl": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+  "featured": false,
+  "pros": [
+    "Documented tool discovery",
+    "Explicit transaction approval workflow"
+  ],
+  "cons": [
+    "Operational fees can vary",
+    "Wallet actions require separate authorization"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z",
+  "listingType": "website"
+},
+{
+  "slug": "headbop-maker",
+  "name": "Headbop Maker",
+  "tagline": "Animate a photo to a beat in your browser",
+  "description": "Headbop Maker creates a simple nodding-head animation from a photo and optional audio, with framing controls and vertical video export. Its public page advertises browser-local processing and no required signup for the core tool. The result is a stylized animation rather than full-body video generation; use images and audio you have permission to use.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "HM",
+  "logoUrl": "/tool-logos/headbop-maker.png",
+  "rating": null,
+  "pricing": "Core browser animation and MP4 export are advertised as free, without signup.",
+  "pricingType": "free",
+  "websiteUrl": "https://headbop-maker.net/",
+  "affiliateUrl": "https://headbop-maker.net/",
+  "featured": false,
+  "pros": [
+    "Local photo animation",
+    "Optional audio and vertical export"
+  ],
+  "cons": [
+    "Limited to the head-bop effect",
+    "Source media rights still apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "fine-voice",
+  "name": "Fine Voice",
+  "tagline": "Preview generated speech and explore voice tools",
+  "description": "Fine Voice offers a browser speech studio with text-to-speech previews, voice selection and additional voice-design or cloning workflows. The public demo has a short character limit and advertises welcome credits after sign-in. Use only authorized voices and review pronunciation and generated audio before publication; paid features have separate usage terms.",
+  "category": "Audio",
+  "logo": "#7c3aed",
+  "logoInitials": "FV",
+  "logoUrl": "/tool-logos/fine-voice.png",
+  "rating": null,
+  "pricing": "Short public demo with a 120-character limit; welcome credits after sign-in and paid plans for larger usage.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://finevoice.org/",
+  "affiliateUrl": "https://finevoice.org/",
+  "featured": false,
+  "pros": [
+    "Browser speech preview",
+    "Multiple voice workflows"
+  ],
+  "cons": [
+    "Preview length is restricted",
+    "Voice use requires appropriate permission"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "seedream-5-5-api-muart",
+  "name": "Seedream 5.5 API by Muart",
+  "tagline": "Use Muart's reference-based image API offering",
+  "description": "Muart advertises this third-party image endpoint under the Seedream 5.5 label for prompts, reference-guided edits and transparent images. Its published page includes REST and MCP access and resolution-dependent rates. The listing describes Muart's offering without independently validating model provenance, output fidelity or upstream-provider affiliation.",
+  "category": "Image",
+  "logo": "#7c3aed",
+  "logoInitials": "S5",
+  "logoUrl": "/tool-logos/muart-api.png",
+  "rating": null,
+  "pricing": "Muart advertises usage from $0.0249 per image; output settings affect the rate. Paid packs start at $10 with limited starter-credit eligibility.",
+  "pricingType": "paid",
+  "websiteUrl": "https://muart.ai/models/seedream-5-5",
+  "affiliateUrl": "https://muart.ai/models/seedream-5-5",
+  "featured": false,
+  "pros": [
+    "Reference-input API workflow",
+    "Published image pricing"
+  ],
+  "cons": [
+    "Third-party model identity",
+    "Credit use varies with output settings"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "offr",
+  "name": "offr",
+  "tagline": "Practice interview answers with contextual prompts",
+  "description": "offr suggests interview-answer drafts using a resume, role details and notes, with desktop and mobile access. Its public site describes live question detection and paid interview time. Use it for practice or assistance where the interview's rules permit it, and check suggested answers against your actual experience before sharing them.",
+  "category": "Productivity",
+  "logo": "#7c3aed",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/offr.png",
+  "rating": null,
+  "pricing": "15 introductory minutes are advertised; additional interview time is paid, with a one-hour pack advertised at $2.99.",
+  "pricingType": "paid",
+  "websiteUrl": "https://offr.now",
+  "affiliateUrl": "https://offr.now",
+  "featured": false,
+  "pros": [
+    "Resume and role context",
+    "Time-based access options"
+  ],
+  "cons": [
+    "Live assistance may be restricted by interview rules",
+    "Suggested answers need fact-checking"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "tatany",
+  "name": "Tatany",
+  "tagline": "Explore tattoo concepts and placement references",
+  "description": "Tatany turns text prompts and reference ideas into tattoo concepts, line-art designs and placement previews. Users can explore styles and prepare references for a tattoo artist. Generated artwork and previews are planning aids rather than a guarantee of a suitable finished stencil or a professional assessment of placement and skin considerations.",
+  "category": "Design",
+  "logo": "#7c3aed",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/tatany.png",
+  "rating": null,
+  "pricing": "A free first design is advertised; additional generation and advanced features use paid access.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://tatany.app/",
+  "affiliateUrl": "https://tatany.app/",
+  "featured": false,
+  "pros": [
+    "Style exploration",
+    "Placement and stencil-oriented previews"
+  ],
+  "cons": [
+    "Artist review remains necessary",
+    "Further generation may cost extra"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "advent-with-friends",
+  "name": "Advent With Friends",
+  "tagline": "Collect sealed notes in a shared advent calendar",
+  "description": "Advent With Friends lets a group create an online calendar and fill sealed envelopes with personal notes. Recipients open the notes across the December countdown. It is a social web resource rather than an AI generation tool; the workflow depends on sharing the correct invitation link and the calendar's date-based opening rules.",
+  "category": "Lifestyle",
+  "logo": "#7c3aed",
+  "logoInitials": "AW",
+  "logoUrl": "/tool-logos/advent-with-friends.png",
+  "rating": null,
+  "pricing": "Free online calendar creation and participation are advertised; no purchase is required for the described core workflow.",
+  "pricingType": "free",
+  "websiteUrl": "https://adventwithfriends.gift/",
+  "affiliateUrl": "https://adventwithfriends.gift/",
+  "featured": false,
+  "pros": [
+    "Shared personal-note calendar",
+    "No app installation needed"
+  ],
+  "cons": [
+    "Seasonal date-based workflow",
+    "Invitation links need careful sharing"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z",
+  "listingType": "website"
+},
+{
+  "slug": "poseloop",
+  "name": "PoseLoop",
+  "tagline": "Create character clips from reference motion",
+  "description": "PoseLoop offers photo-based video generation and motion-template workflows for social clips. A reference video or template guides the action while a character photo provides the subject. Image starter credits do not necessarily cover video generation: the public site separates introductory image credits from paid video and trend access.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/poseloop.png",
+  "rating": null,
+  "pricing": "15 introductory image credits are advertised; video and trend generation require a paid plan or credit pack.",
+  "pricingType": "paid",
+  "websiteUrl": "https://poseloop.app/",
+  "affiliateUrl": "https://poseloop.app/",
+  "featured": false,
+  "pros": [
+    "Motion-guided character clips",
+    "Template-based workflow"
+  ],
+  "cons": [
+    "Video is separate from image starter credits",
+    "Use authorized source media"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "sharespeak",
+  "name": "ShareSpeak",
+  "tagline": "Read presentation scripts with voice-guided scrolling",
+  "description": "ShareSpeak is a desktop teleprompter for Mac and Windows, with voice-follow scrolling, script organization and presentation controls. Its public page describes an overlay that can be excluded from screen sharing, plus optional local speech processing. It is designed for prepared speaking and recording; respect the rules of any assessed or confidential session.",
+  "category": "Productivity",
+  "logo": "#7c3aed",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/sharespeak.png",
+  "rating": null,
+  "pricing": "One-time lifetime license advertised at $14.99 during the reviewed offer; future pricing and device limits can change.",
+  "pricingType": "paid",
+  "websiteUrl": "https://sharespeak.co",
+  "affiliateUrl": "https://sharespeak.co",
+  "featured": false,
+  "pros": [
+    "Voice-follow scrolling",
+    "Script and presentation controls"
+  ],
+  "cons": [
+    "Desktop compatibility varies",
+    "License and speech-model requirements apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "freeupscaler",
+  "name": "FreeUpscaler",
+  "tagline": "Upscale images and short videos on your device",
+  "description": "FreeUpscaler offers browser-based image and video enlargement using on-device processing. Its public interface advertises 2x or 4x image upscaling and video workflows subject to duration and resolution limits. Files are described as remaining on the device, but compatible graphics hardware, browser support and available memory affect processing speed and capacity.",
+  "category": "Image",
+  "logo": "#7c3aed",
+  "logoInitials": "F",
+  "logoUrl": "/tool-logos/freeupscaler.png",
+  "rating": null,
+  "pricing": "Free, ad-supported browser tools without signup advertised; device and media-size limits apply.",
+  "pricingType": "free",
+  "websiteUrl": "https://freeupscaler.app",
+  "affiliateUrl": "https://freeupscaler.app",
+  "featured": false,
+  "pros": [
+    "On-device processing",
+    "Image and video workflows"
+  ],
+  "cons": [
+    "Requires compatible browser hardware",
+    "Large media can be slow"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "thumbspawn",
+  "name": "ThumbSpawn",
+  "tagline": "Check Roblox thumbnails at mobile display sizes",
+  "description": "ThumbSpawn combines a local thumbnail inspector with AI artwork generation for Roblox creators. Users can compare small-screen previews, safe-zone overlays and focal-point visibility before exporting artwork. Local inspection is distinct from its account-based render allowance, and generated artwork still needs checks against platform rules and any source-asset rights.",
+  "category": "Design",
+  "logo": "#7c3aed",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/thumbspawn.png",
+  "rating": null,
+  "pricing": "Local thumbnail inspection is free; a free account advertises three AI renders. Additional rendering terms may change.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://thumbspawn.com/",
+  "affiliateUrl": "https://thumbspawn.com/",
+  "featured": false,
+  "pros": [
+    "Mobile-size preview checks",
+    "Matching thumbnail and icon workflow"
+  ],
+  "cons": [
+    "AI render allowance is limited",
+    "Platform artwork rules still apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "mate-archerlab",
+  "name": "Mate by ArcherLab",
+  "tagline": "Talk with fictional AI companions in a browser",
+  "description": "Mate by ArcherLab presents fictional conversational characters for casual check-ins and roleplay. Its current interface includes counselor-style fictional personas and a character-selection workflow. This is an AI companion experience, not professional mental-health care or a verified clinical service; users should review the provider's current privacy and access terms.",
+  "category": "AI Assistants",
+  "logo": "#7c3aed",
+  "logoInitials": "MB",
+  "logoUrl": "/tool-logos/mate-archerlab.png",
+  "rating": null,
+  "pricing": "Public browser access is advertised as free; confirm any optional balance features and current usage terms with ArcherLab.",
+  "pricingType": "free",
+  "websiteUrl": "https://chatbot.archerlab.dev/index-en",
+  "affiliateUrl": "https://chatbot.archerlab.dev/index-en",
+  "featured": false,
+  "pros": [
+    "Browser companion interface",
+    "Choice of fictional personas"
+  ],
+  "cons": [
+    "Not professional care",
+    "Character and usage terms can change"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "karma-archerlab",
+  "name": "Karma by ArcherLab",
+  "tagline": "Explore Korean astrology and conversational readings",
+  "description": "Karma by ArcherLab offers Saju or BaZi-style readings, horoscope and compatibility experiences through a browser interface. The service presents AI interpretations for cultural exploration and entertainment. These readings are not evidence-based predictions, and users should consider privacy terms before providing birth information or optional images.",
+  "category": "Lifestyle",
+  "logo": "#7c3aed",
+  "logoInitials": "KB",
+  "logoUrl": "/tool-logos/karma-archerlab.png",
+  "rating": null,
+  "pricing": "Free browser access is advertised; check current terms for any optional features or usage limits.",
+  "pricingType": "free",
+  "websiteUrl": "https://karma.archerlab.dev/index-en",
+  "affiliateUrl": "https://karma.archerlab.dev/index-en",
+  "featured": false,
+  "pros": [
+    "Multiple astrology-style experiences",
+    "Browser access without an app"
+  ],
+  "cons": [
+    "Entertainment rather than prediction",
+    "Personal inputs require privacy consideration"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "reelflock",
+  "name": "ReelFlock",
+  "tagline": "Prepare batches of product-marketing videos",
+  "description": "ReelFlock turns product information into scripts and video variations for ecommerce marketing. Its public workflow covers product import, batch creation, review and campaign feedback, with user approval before publication. Subscriptions govern shops, connected accounts, team members and generation credits; the published performance examples are vendor case studies, not guaranteed outcomes.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/reelflock.png",
+  "rating": null,
+  "pricing": "Solo subscription advertised at $59/month, with annual billing and larger plans available; credit and account limits apply.",
+  "pricingType": "paid",
+  "websiteUrl": "https://reelflock.com",
+  "affiliateUrl": "https://reelflock.com",
+  "featured": false,
+  "pros": [
+    "Product-to-video workflow",
+    "Review before publishing"
+  ],
+  "cons": [
+    "Subscription and credit limits",
+    "Marketing results are not guaranteed"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "vgenflow",
+  "name": "VGenFlow",
+  "tagline": "Build narrated storyboard videos from a script",
+  "description": "VGenFlow helps creators turn scripts, captions or voice notes into narrated storyboard-style videos with selected art styles, character references and synchronized captions. Its public site offers a browser studio and starter access. Longer projects, output quality, included voice options and export capacity depend on the current plan and credit allowance.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vgenflow.png",
+  "rating": null,
+  "pricing": "Free starter access advertised; continued generation and higher-capacity plans are paid. Check current credit and export allowances.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://vgenflow.com",
+  "affiliateUrl": "https://vgenflow.com",
+  "featured": false,
+  "pros": [
+    "Script-to-storyboard workflow",
+    "Voiceover and caption options"
+  ],
+  "cons": [
+    "Long projects use more credits",
+    "Character consistency needs review"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "lyricviz",
+  "name": "LyricViz",
+  "tagline": "Create lyric videos and audio-reactive visualizers",
+  "description": "LyricViz combines lyric timing, scene choices and audio-reactive visuals in a browser editor. Users can import a song or try the built-in demo and export a full-song video. The free export tier is 720p at 30 fps with a watermark; higher resolutions and watermark-free exports have separate entitlement requirements.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/lyricviz.png",
+  "rating": null,
+  "pricing": "Free 720p/30 fps exports with a watermark and no signup; 1080p/4K and watermark-free access require paid entitlements.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://lyricviz.com/",
+  "affiliateUrl": "https://lyricviz.com/",
+  "featured": false,
+  "pros": [
+    "Lyric and instrumental workflows",
+    "Multiple video aspect ratios"
+  ],
+  "cons": [
+    "Free exports include a watermark",
+    "Browser and file-size limits apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "luvvoice",
+  "name": "Luvvoice",
+  "tagline": "Turn written content into spoken audio",
+  "description": "Luvvoice provides browser text-to-speech with a catalog of voices and languages, plus additional narration and voice-related tools. Creators can prepare scripts and listen to generated speech before using it in a project. Pronunciation, voice availability, document limits and commercial-use permissions should be checked for the selected workflow and plan.",
+  "category": "Audio",
+  "logo": "#7c3aed",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/luvvoice.png",
+  "rating": null,
+  "pricing": "Free text-to-speech is available; paid plans cover additional capacity or advanced features. Check current limits.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://luvvoice.com/",
+  "affiliateUrl": "https://luvvoice.com/",
+  "featured": false,
+  "pros": [
+    "Broad voice and language selection",
+    "Browser narration workflow"
+  ],
+  "cons": [
+    "Pronunciation needs review",
+    "Advanced features and limits vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "cvder",
+  "name": "CVder",
+  "tagline": "Tailor application drafts to a job description",
+  "description": "CVder compares a resume with a job description and helps draft a tailored CV, cover letter and recruiter email. Its described workflow asks before adding unsupported skills, while the applicant reviews and sends the finished material. Users remain responsible for factual accuracy and should not treat vendor interview-success claims as guaranteed outcomes.",
+  "category": "Productivity",
+  "logo": "#7c3aed",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/cvder.png",
+  "rating": null,
+  "pricing": "A first application pack is advertised as free; further usage and packs are paid under current terms.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://cvder.app",
+  "affiliateUrl": "https://cvder.app",
+  "featured": false,
+  "pros": [
+    "Job-specific application drafts",
+    "Applicant review before sending"
+  ],
+  "cons": [
+    "Resume facts need verification",
+    "No hiring outcome is guaranteed"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "wispim",
+  "name": "Wispim",
+  "tagline": "Follow your speaking pace while reading a script",
+  "description": "Wispim is a teleprompter with voice-follow, sound-triggered and fixed-speed scrolling options across supported devices. Its public site describes floating script views, recording controls and voice commands for selected platforms. Device and operating-system support vary, and the introductory take allowance is separate from continued paid access.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "W",
+  "logoUrl": "/tool-logos/wispim.png",
+  "rating": null,
+  "pricing": "Six free takes are advertised; continued use and platform-specific unlocks may be paid. Check current device terms.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://wispim.com",
+  "affiliateUrl": "https://wispim.com",
+  "featured": false,
+  "pros": [
+    "Multiple scrolling modes",
+    "Cross-device teleprompter options"
+  ],
+  "cons": [
+    "Platform features differ",
+    "Free take allowance is limited"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "rapvideo-ai",
+  "name": "RapVideo AI",
+  "tagline": "Make a lip-synced rap clip from photos",
+  "description": "RapVideo AI prepares short rap-style videos from one or two photos, with generated lyrics, music, vocals and a rendered performance. Creators can choose a supported trend and review the result before sharing it. It is a paid generation service, and photo consent, likeness rights and music permissions remain important to the intended use.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "RA",
+  "logoUrl": "/tool-logos/rapvideo-ai.png",
+  "rating": null,
+  "pricing": "Single-video purchase advertised at $9.99, with subscription options; this is not an unlimited-free video tool.",
+  "pricingType": "paid",
+  "websiteUrl": "https://rapvideoai.com/",
+  "affiliateUrl": "https://rapvideoai.com/",
+  "featured": false,
+  "pros": [
+    "Photo-driven rap workflow",
+    "Lyrics and audio included in the described pipeline"
+  ],
+  "cons": [
+    "Paid generation",
+    "Likeness and media permissions apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "whisper-web",
+  "name": "Whisper Web",
+  "tagline": "Create transcripts and subtitles through a browser studio",
+  "description": "Whisper Web offers speech-to-text and subtitle workflows through a browser interface, with audio input and downloadable text or caption formats described on its public site. It is a third-party service rather than a first-party model distribution. Language support, upload limits and processing arrangements should be checked before using sensitive recordings.",
+  "category": "Audio",
+  "logo": "#7c3aed",
+  "logoInitials": "WW",
+  "logoUrl": "/tool-logos/whisper-web.png",
+  "rating": null,
+  "pricing": "Free starter access advertised; paid plans and credits apply to additional usage. Confirm upload and export limits.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://whisperweb.art/",
+  "affiliateUrl": "https://whisperweb.art/",
+  "featured": false,
+  "pros": [
+    "Transcript and subtitle workflows",
+    "No desktop installation needed"
+  ],
+  "cons": [
+    "Accuracy needs source-audio checks",
+    "Service limits and data handling vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "online-vocal-remover",
+  "name": "Online Vocal Remover",
+  "tagline": "Preview vocal and instrumental stems from a song",
+  "description": "Online Vocal Remover separates a supplied track into vocal and instrumental previews for karaoke, practice or editing. Its public workflow supports common audio formats and provides download access after sign-in. Stem quality depends on the mix, and users should check track rights and current export entitlements before publishing a derived result.",
+  "category": "Audio",
+  "logo": "#7c3aed",
+  "logoInitials": "OV",
+  "logoUrl": "/tool-logos/online-vocal-remover.png",
+  "rating": null,
+  "pricing": "Free stem previews; sign-in required for downloads. Paid plans add credits and batch/export capacity.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://onlinevocalremover.com/",
+  "affiliateUrl": "https://onlinevocalremover.com/",
+  "featured": false,
+  "pros": [
+    "Vocal and instrumental preview",
+    "Common audio formats"
+  ],
+  "cons": [
+    "Separation artifacts can remain",
+    "Download and batch terms vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "fish-voice",
+  "name": "Fish Voice",
+  "tagline": "Generate spoken audio with expressive voice controls",
+  "description": "Fish Voice at fishvoices.com offers a browser text-to-speech and voice-cloning studio with selectable voices and delivery controls. Its public demo is limited, while longer generation uses account credits or paid plans. This listing identifies that specific service; no relationship to similarly named providers or model performance is independently verified.",
+  "category": "Audio",
+  "logo": "#7c3aed",
+  "logoInitials": "FV",
+  "logoUrl": "/tool-logos/fish-voice.png",
+  "rating": null,
+  "pricing": "Short demo and introductory credits advertised; longer generation and additional capacity use paid plans or credits.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://fishvoices.com/",
+  "affiliateUrl": "https://fishvoices.com/",
+  "featured": false,
+  "pros": [
+    "Voice selection and delivery controls",
+    "Browser speech workflow"
+  ],
+  "cons": [
+    "Free generation is limited",
+    "Cloning requires voice-owner permission"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "remakereel",
+  "name": "RemakeReel",
+  "tagline": "Turn portrait photos into motion-template clips",
+  "description": "RemakeReel applies selected motion templates to portrait or pet photos so creators can preview the movement before preparing a full clip. Its public workflow offers a short introductory preview and paid higher-resolution video options. Users should review the output and source-image permissions before sharing a likeness-based animation.",
+  "category": "Video",
+  "logo": "#7c3aed",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/remakereel.png",
+  "rating": null,
+  "pricing": "First three-second preview advertised as free; full clips are paid, with examples from $6.99 at 720p and $9.99 at 1080p.",
+  "pricingType": "paid",
+  "websiteUrl": "https://remakereel.com/",
+  "affiliateUrl": "https://remakereel.com/",
+  "featured": false,
+  "pros": [
+    "Template preview before full generation",
+    "Portrait and pet-photo workflows"
+  ],
+  "cons": [
+    "Full clips cost extra",
+    "Preview and output terms differ"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
+  "slug": "unblur-image-ai-generator",
+  "name": "Unblur Image AI Image Generator",
+  "tagline": "Generate images from prompts with a daily credit allowance",
+  "description": "Unblur Image's AI image-generator page accepts a text prompt and selected image model in a browser interface. Its public page distinguishes cloud generation from local image utilities elsewhere on the site. Visitors can start with daily credits, while higher-resolution output and additional capacity require paid access; prompts are sent to the cloud service.",
+  "category": "Image",
+  "logo": "#7c3aed",
+  "logoInitials": "UI",
+  "logoUrl": "/tool-logos/unblur-image-ai-generator.png",
+  "rating": null,
+  "pricing": "Daily free credits advertised; extra credits and 4K output require paid access. Per-image cost depends on resolution.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://unblur-image.io/ai-image-generator",
+  "affiliateUrl": "https://unblur-image.io/ai-image-generator",
+  "featured": false,
+  "pros": [
+    "No-signup introductory workflow",
+    "Prompt and resolution controls"
+  ],
+  "cons": [
+    "Generation is cloud-based",
+    "Daily credits and resolution entitlements apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T07:21:29.552Z"
+},
+{
   "slug": "outdoorops",
   "logoUrl": "/tool-logos/outdoorops.png",
   "name": "OutdoorOps",
