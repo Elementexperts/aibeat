@@ -5,6 +5,295 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "undosocial",
+  "name": "UndoSocial",
+  "tagline": "Review and remove old social activity in bulk",
+  "description": "UndoSocial is a Chrome extension for removing selected likes, reposts, messages and saved activity on supported social platforms. Its public page describes activity filters, progress controls and AI-assisted detection of removal controls. It works within signed-in browser sessions; account access, deletion choices and changing platform interfaces require careful review.",
+  "category": "Productivity",
+  "logo": "#7c3aed",
+  "logoInitials": "U",
+  "logoUrl": "/tool-logos/undosocial.png",
+  "rating": null,
+  "pricing": "Free allowance advertised at 50 removals/day, or 100 after signup; paid Pro plans add capacity. Confirm current billing terms.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://undosocial.io/",
+  "affiliateUrl": "https://undosocial.io/",
+  "featured": false,
+  "pros": [
+    "Bulk activity selection",
+    "Pause and progress controls"
+  ],
+  "cons": [
+    "Removal may be irreversible",
+    "Platform interface changes can affect reliability"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
+  "slug": "heightscene",
+  "name": "HeightScene",
+  "tagline": "Build visual height comparisons and editable lineups",
+  "description": "HeightScene is a browser visualization utility for comparing people, objects and fictional characters in metric or imperial units. Users can arrange a lineup, add character artwork and share an editable scene. It is a visual chart resource rather than an AI image generator; saved scenes depend on the browser storage or sharing method used.",
+  "category": "Design",
+  "logo": "#7c3aed",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/heightscene.png",
+  "rating": null,
+  "pricing": "Free browser tool without signup or subscription advertised; local storage and browser limits apply.",
+  "pricingType": "free",
+  "websiteUrl": "https://heightscene.com/",
+  "affiliateUrl": "https://heightscene.com/",
+  "featured": false,
+  "pros": [
+    "Metric and imperial comparisons",
+    "Editable lineup sharing"
+  ],
+  "cons": [
+    "Not a physical measurement tool",
+    "Clearing browser storage can remove local saves"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z",
+  "listingType": "website"
+},
+{
+  "slug": "moltskin",
+  "name": "Moltskin",
+  "tagline": "Organize isolated browser profiles for authorized workflows",
+  "description": "Moltskin is an open-source Chromium-based browser workspace with isolated profiles, profile-specific proxy settings and local MCP/CDP integration for authorized automation. Its repository publishes an MIT license and desktop platform information. AIBeat has not installed its distributions or independently verified security, privacy or anti-detection benchmark claims.",
+  "category": "Developer Tools",
+  "logo": "#7c3aed",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/moltskin.png",
+  "rating": null,
+  "pricing": "MIT-licensed source is published free; local compute, proxy services and maintenance can have separate costs.",
+  "pricingType": "free",
+  "websiteUrl": "https://github.com/yushui2022/Moltskin-Browser",
+  "affiliateUrl": "https://github.com/yushui2022/Moltskin-Browser",
+  "featured": false,
+  "pros": [
+    "Public source and license",
+    "Profile-oriented agent integration"
+  ],
+  "cons": [
+    "Patched-browser maintenance required",
+    "Security and compatibility claims are unverified"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
+  "slug": "sparc3d",
+  "name": "Sparc3D",
+  "tagline": "Generate and inspect 3D meshes from reference images",
+  "description": "Sparc3D offers a browser image-to-3D workflow with model previews and exports described for printing, design and game-asset use. Creators can inspect the generated mesh before moving it into a compatible application. Geometry quality, watertightness, supported formats and plan entitlements should be checked for each intended workflow.",
+  "category": "Design",
+  "logo": "#7c3aed",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/sparc3d.png",
+  "rating": null,
+  "pricing": "Free starter credits are advertised; continued generation and export access depend on current credits or plan terms.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://sparc3d.art/",
+  "affiliateUrl": "https://sparc3d.art/",
+  "featured": false,
+  "pros": [
+    "Browser model preview",
+    "Image-to-mesh workflow"
+  ],
+  "cons": [
+    "Meshes may need cleanup",
+    "Generation and export allowances vary"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
+  "slug": "miso-one",
+  "name": "Miso One",
+  "tagline": "Preview speech generation and explore voice options",
+  "description": "Miso One offers a browser text-to-speech studio with voice selection and a short free-render allowance. Its site distinguishes the hosted multilingual voice service from a separately described English research model. Users should review generated pronunciation, permitted voice usage and paid capacity rather than assuming every published model or feature is included free.",
+  "category": "Audio",
+  "logo": "#7c3aed",
+  "logoInitials": "MO",
+  "logoUrl": "/tool-logos/miso-one.png",
+  "rating": null,
+  "pricing": "Up to 120 characters per free render advertised; paid plans and credit packs support larger inputs and capacity.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://miso-one.com/",
+  "affiliateUrl": "https://miso-one.com/",
+  "featured": false,
+  "pros": [
+    "Browser speech previews",
+    "Multiple voice workflows described"
+  ],
+  "cons": [
+    "Free input length is limited",
+    "Voice permissions and plan terms apply"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
+  "slug": "ourtoken",
+  "name": "OurToken",
+  "tagline": "Connect model providers through a shared API gateway",
+  "description": "OurToken advertises a unified API gateway and comparison catalog for multiple language-model providers. Developers can inspect published model options and configuration documentation before choosing an integration. This is a third-party gateway listing: upstream relationships, rate accuracy, privacy guarantees and model performance have not been independently tested by AIBeat.",
+  "category": "Developer Tools",
+  "logo": "#7c3aed",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/ourtoken.png",
+  "rating": null,
+  "pricing": "Usage-based model pricing; a $5 introductory credit is advertised. Confirm eligibility, current rates and any minimum purchase.",
+  "pricingType": "paid",
+  "websiteUrl": "https://ourtoken.ai/",
+  "affiliateUrl": "https://ourtoken.ai/",
+  "featured": false,
+  "pros": [
+    "Unified API configuration",
+    "Public model catalog"
+  ],
+  "cons": [
+    "Third-party data handling needs review",
+    "Promotional credits and rates can change"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
+  "slug": "neuportal",
+  "name": "NeuPortal",
+  "tagline": "Explore a public AI-trading dashboard and demo",
+  "description": "NeuPortal presents AI-agent trading terminals, activity histories and a no-deposit demo entry point. Its public site describes funded trading plans with allocation and withdrawal conditions. This listing covers the published overview; AIBeat has not opened an account, traded, verified custody or audited performance and tamper-resistance claims. Trading can result in losses.",
+  "category": "Finance",
+  "logo": "#7c3aed",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/neuportal.png",
+  "rating": null,
+  "pricing": "No-deposit demo advertised; funded trading has plan-specific fees and withdrawal terms requiring separate review.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://neuportal.ai/",
+  "affiliateUrl": "https://neuportal.ai/",
+  "featured": false,
+  "pros": [
+    "Public activity overview",
+    "Demo entry point advertised"
+  ],
+  "cons": [
+    "Performance and custody claims unverified",
+    "Live trading involves financial risk"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z",
+  "listingType": "website"
+},
+{
+  "slug": "slopradar",
+  "name": "SlopRadar",
+  "tagline": "Inspect word-level AI-writing signals and uncertainty",
+  "description": "SlopRadar analyzes supplied text for signals associated with AI-generated writing, with word-level highlighting and stated uncertainty. Users can paste text, upload a document or submit a URL through the described workflow. Detector output cannot establish authorship and should not be the sole basis for academic or employment decisions.",
+  "category": "Education",
+  "logo": "#7c3aed",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/slopradar.png",
+  "rating": null,
+  "pricing": "Free allowance advertised at 2,000 words/day; paid individual and team plans provide larger allowances.",
+  "pricingType": "freemium",
+  "websiteUrl": "https://slopradar.app/",
+  "affiliateUrl": "https://slopradar.app/",
+  "featured": false,
+  "pros": [
+    "Word-level highlighting",
+    "Uncertainty information displayed"
+  ],
+  "cons": [
+    "False positives are possible",
+    "Usage allowances depend on the plan"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
+  "slug": "nerfcheck",
+  "name": "NerfCheck",
+  "tagline": "Follow community reports of AI-service reliability",
+  "description": "NerfCheck aggregates community reports and published status information about AI services and coding tools. Its site describes incident views, reliability summaries and public integrations such as badges, JSON feeds and MCP. These are observational signals rather than proof of a model change, and this review has not tested the advertised APIs or benchmarks.",
+  "category": "Developer Tools",
+  "logo": "#7c3aed",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/nerfcheck.png",
+  "rating": null,
+  "pricing": "Public monitoring pages and integrations are advertised as free; availability and published limits can change.",
+  "pricingType": "free",
+  "websiteUrl": "https://www.nerfcheck.com",
+  "affiliateUrl": "https://www.nerfcheck.com",
+  "featured": false,
+  "pros": [
+    "Community incident overview",
+    "Public status integrations described"
+  ],
+  "cons": [
+    "Reports can be noisy",
+    "Signals do not establish model quality"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z",
+  "listingType": "website"
+},
+{
+  "slug": "recallify",
+  "name": "Recallify",
+  "tagline": "Turn captured information into reminders and tasks",
+  "description": "Recallify offers speech capture, transcription, summaries and organizational tools for people seeking support with memory, attention and everyday tasks. Its public site describes personal and institutional access across mobile and web platforms. This listing does not establish clinical effectiveness or funding eligibility; recording consent, privacy settings and individual requirements should be reviewed.",
+  "category": "Productivity",
+  "logo": "#7c3aed",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/recallify.png",
+  "rating": null,
+  "pricing": "Personal subscription and Recallify AT subscription advertise a seven-day free trial; institutional licensing and funding arrangements are separate.",
+  "pricingType": "paid",
+  "websiteUrl": "https://recallify.ai/",
+  "affiliateUrl": "https://recallify.ai/",
+  "featured": false,
+  "pros": [
+    "Transcripts and organizational tools",
+    "Mobile and web access described"
+  ],
+  "cons": [
+    "Not a diagnosis or treatment guarantee",
+    "Recordings may contain sensitive information"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
+  "slug": "squid-ai-switchsquid",
+  "name": "Squid AI by SwitchSquid",
+  "tagline": "Search UK mobile and broadband offers conversationally",
+  "description": "Squid AI is SwitchSquid's conversational finder for UK mobile, SIM-only and broadband offers. Users can describe their needs and compare published deals before proceeding to a provider. The assistant is free to access, but contracts have separate prices and conditions; quoted availability, coverage and total costs should be checked with the provider.",
+  "category": "Productivity",
+  "logo": "#7c3aed",
+  "logoInitials": "SA",
+  "logoUrl": "/tool-logos/squid-ai-switchsquid.png",
+  "rating": null,
+  "pricing": "Free deals assistant without signup advertised; any mobile or broadband contract is purchased separately.",
+  "pricingType": "free",
+  "websiteUrl": "https://www.switchsquid.com/squid-ai/",
+  "affiliateUrl": "https://www.switchsquid.com/squid-ai/",
+  "featured": false,
+  "pros": [
+    "Plain-language deal discovery",
+    "UK communications-offer context"
+  ],
+  "cons": [
+    "Provider eligibility and coverage vary",
+    "Prices and contract terms can change"
+  ],
+  "alternatives": [],
+  "directoryPublishedAt": "2026-12-22T11:19:02.846Z"
+},
+{
   "slug": "wamanager",
   "name": "WAManager",
   "tagline": "Manage WhatsApp conversations in a shared team inbox",
