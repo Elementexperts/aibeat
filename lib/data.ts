@@ -2180,6 +2180,16 @@ const editorialScores = new Map<string, number>([
 
 // Scores supplied by AIBeat's editor for this batch; no standalone review article.
 const editorialListingScores = new Map<string, number>([
+  ['social-media-plan-launch-automation', 4.4],
+  ['redcopilot', 4.5],
+  ['dating-help-ai', 4.3],
+  ['screenshot-to-code-net', 4.4],
+  ['random-animal-generator', 4.3],
+  ['traffiklist', 4.5],
+  ['raywang-claude-practice-exams', 4.5],
+  ['instantsite', 4.4],
+  ['goxee-dealer', 4.6],
+  ['sigma-design-ai-call-agent', 4.4],
   // Owner-supplied December 23 listing scores.
   ['bitpont-mcp', 4.1],
   ['heightscene', 4.1],
