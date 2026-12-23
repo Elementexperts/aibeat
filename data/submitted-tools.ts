@@ -5,6 +5,247 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "social-media-plan-launch-automation",
+  "name": "Social Media Plan by Launch Automation",
+  "websiteUrl": "https://launchautomation.ai/social",
+  "affiliateUrl": "https://launchautomation.ai/social",
+  "category": "AI Marketing",
+  "tagline": "Pair a booking page with a social content planner",
+  "description": "Launch Automation builds a branded link-in-bio page and provides an AI planner for drafting captions and graphics. Insurance agents can direct visitors to booking and contact options from one page.",
+  "pricing": "Monthly subscription",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/social-media-plan-launch-automation.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.821Z",
+  "pros": [
+    "Booking links and content planning"
+  ],
+  "cons": [
+    "Requires ongoing subscription"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "redcopilot",
+  "name": "RedCopilot",
+  "websiteUrl": "https://redcopilot.certifiedkarma.com",
+  "affiliateUrl": "https://redcopilot.certifiedkarma.com",
+  "category": "Research",
+  "tagline": "Explore Reddit conversations by topic",
+  "description": "RedCopilot lets marketers ask questions about Reddit discussions and emerging trends. Compare topics across communities in chat or connect the research tools to an MCP client.",
+  "pricing": "Free and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/redcopilot.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.854Z",
+  "pros": [
+    "Chat and MCP access"
+  ],
+  "cons": [
+    "Coverage depends on available discussions"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "dating-help-ai",
+  "name": "Dating Help AI",
+  "websiteUrl": "https://datinghelpai.com/",
+  "affiliateUrl": "https://datinghelpai.com/",
+  "category": "AI Lifestyle",
+  "tagline": "Draft dating profile text and conversation starters",
+  "description": "Dating Help AI suggests profile revisions, openers and replies in a browser. Use a redacted conversation screenshot for context and edit the suggestions in your own voice.",
+  "pricing": "Free public tools",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "D",
+  "logoUrl": "/tool-logos/dating-help-ai.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.854Z",
+  "pros": [
+    "Contextual reply suggestions"
+  ],
+  "cons": [
+    "Screenshots may contain personal information"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "screenshot-to-code-net",
+  "name": "Screenshot to Code",
+  "websiteUrl": "https://screenshottocode.net",
+  "affiliateUrl": "https://screenshottocode.net",
+  "category": "AI Coding",
+  "tagline": "Convert interface screenshots into editable code",
+  "description": "Screenshot to Code generates a starting implementation from a UI image or mockup. Developers can choose HTML, React, Tailwind or Vue and refine the result in their project.",
+  "pricing": "Credit-based generation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/screenshot-to-code-net.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.855Z",
+  "pros": [
+    "Multiple frontend formats"
+  ],
+  "cons": [
+    "Generated code needs testing"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "random-animal-generator",
+  "name": "Random Animal Generator",
+  "websiteUrl": "https://randomanimalgenerator.app/",
+  "affiliateUrl": "https://randomanimalgenerator.app/",
+  "category": "AI Design",
+  "tagline": "Combine animal features into a drawing prompt",
+  "description": "Random Animal Generator mixes animal parts to suggest hybrid creatures for drawing practice. Sketch the idea by hand or generate an AI illustration from the prompt.",
+  "pricing": "Free prompts and optional paid images",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/random-animal-generator.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.855Z",
+  "pros": [
+    "Prompts for manual sketching"
+  ],
+  "cons": [
+    "AI images have separate usage limits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "traffiklist",
+  "name": "Traffiklist",
+  "websiteUrl": "https://www.traffiklist.com/",
+  "affiliateUrl": "https://www.traffiklist.com/",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Discover indie products on a weekly launch board",
+  "description": "Traffiklist organizes new products into weekly launches for independent makers. Visitors can browse releases and founders can submit their products for consideration.",
+  "pricing": "Free browsing and paid placement options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/traffiklist.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.856Z",
+  "pros": [
+    "Weekly product discovery"
+  ],
+  "cons": [
+    "Launch exposure varies"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "raywang-claude-practice-exams",
+  "name": "Claude Certification Practice Exams — raywang.ai",
+  "websiteUrl": "https://raywang.ai/en/mock-exams",
+  "affiliateUrl": "https://raywang.ai/en/mock-exams",
+  "category": "Education",
+  "tagline": "Practice for Claude certifications with timed mock exams",
+  "description": "Raywang offers independent practice tests for Claude certification candidates. Start with a diagnostic quiz, then work through timed scenarios for a chosen exam track.",
+  "pricing": "Free diagnostics and paid exam packs",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/raywang-claude-practice-exams.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.856Z",
+  "pros": [
+    "Track-specific practice"
+  ],
+  "cons": [
+    "Unofficial practice material"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "instantsite",
+  "name": "InstantSite",
+  "websiteUrl": "https://tryinstantsite.com/",
+  "affiliateUrl": "https://tryinstantsite.com/",
+  "category": "AI Design",
+  "tagline": "Preview a business website from a name and town",
+  "description": "InstantSite drafts a website from a local business name and location. Owners can review the design and edit business details before purchasing publication.",
+  "pricing": "Free preview and paid publishing",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/instantsite.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.857Z",
+  "pros": [
+    "Preview before purchase"
+  ],
+  "cons": [
+    "Publishing requires a paid plan"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "goxee-dealer",
+  "name": "Goxee Dealer",
+  "websiteUrl": "https://www.goxeedealer.com",
+  "affiliateUrl": "https://www.goxeedealer.com",
+  "category": "AI Agents",
+  "tagline": "Handle dealership calls with a voice agent",
+  "description": "Goxee Dealer offers a voice agent for independent and franchise car dealerships. Teams can assign it to a phone line to answer shopper questions and collect details for follow-up.",
+  "pricing": "Contact provider for pricing",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/goxee-dealer.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.857Z",
+  "pros": [
+    "Dealership-specific call handling"
+  ],
+  "cons": [
+    "Requires phone setup"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "sigma-design-ai-call-agent",
+  "name": "Sigma Design AI Call Agent",
+  "websiteUrl": "https://sigmadesignarizona.com/services/inbound-ai-call-agents/",
+  "affiliateUrl": "https://sigmadesignarizona.com/services/inbound-ai-call-agents/",
+  "category": "AI Agents",
+  "tagline": "Answer inbound calls and book appointments",
+  "description": "Sigma Design configures an AI phone agent for small businesses. It can collect lead details, take messages and schedule appointments according to the business’s call handling instructions.",
+  "pricing": "Contact provider for pricing",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/sigma-design-ai-call-agent.png",
+  "directoryPublishedAt": "2026-12-23T11:05:48.858Z",
+  "pros": [
+    "Appointment scheduling"
+  ],
+  "cons": [
+    "Requires business-specific configuration"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "seedance2ai-io",
   "name": "Seedance2AI.io",
   "websiteUrl": "https://www.seedance2ai.io/",
