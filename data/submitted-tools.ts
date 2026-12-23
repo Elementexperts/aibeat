@@ -5,6 +5,536 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "seedance2ai-io",
+  "name": "Seedance2AI.io",
+  "websiteUrl": "https://www.seedance2ai.io/",
+  "affiliateUrl": "https://www.seedance2ai.io/",
+  "category": "AI Video",
+  "tagline": "Create clips from prompts and reference media",
+  "description": "Seedance2AI.io is an independent video studio that accepts text, stills, audio and video references. Creators can use the built-in calculator to estimate credits before rendering.",
+  "pricing": "Credit-based plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/seedance2ai-io.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.210Z",
+  "pros": [
+    "Multiple reference formats"
+  ],
+  "cons": [
+    "Rendering costs vary by settings"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vibevoice-art",
+  "name": "VibeVoice",
+  "websiteUrl": "https://vibevoice.art/",
+  "affiliateUrl": "https://vibevoice.art/",
+  "category": "AI Audio",
+  "tagline": "Turn scripts into multi-speaker conversations",
+  "description": "VibeVoice offers a browser demo of multi-speaker text to speech. Assign voices to different parts of a script to prototype interviews or podcast dialogue.",
+  "pricing": "Free demo",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/vibevoice-art.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.239Z",
+  "pros": [
+    "Speaker-specific dialogue"
+  ],
+  "cons": [
+    "Demo capacity may vary"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "xauvora-ai",
+  "name": "XAUVORA AI",
+  "websiteUrl": "https://xauvora.com",
+  "affiliateUrl": "https://xauvora.com",
+  "category": "Finance",
+  "tagline": "Automate trading strategies in MetaTrader 5",
+  "description": "XAUVORA AI is a Windows trading bot for MetaTrader 5 with selectable strategies and risk controls. The site separates demo results from live results. Automated trading can lose money.",
+  "pricing": "Paid plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "X",
+  "logoUrl": "/tool-logos/xauvora-ai.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.239Z",
+  "pros": [
+    "Configurable trading rules"
+  ],
+  "cons": [
+    "Requires Windows and MT5"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "propfirmdex",
+  "name": "PropFirmDex",
+  "websiteUrl": "https://www.propfirmdex.com/",
+  "affiliateUrl": "https://www.propfirmdex.com/",
+  "category": "Research",
+  "tagline": "Compare proprietary trading firm rules",
+  "description": "PropFirmDex organizes trading firm profiles by challenge terms, drawdown rules and payout conditions. Its calculators help compare scenarios before checking terms directly with a firm.",
+  "pricing": "Free comparison resources",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/propfirmdex.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.239Z",
+  "pros": [
+    "Side-by-side rule comparisons"
+  ],
+  "cons": [
+    "Firm terms can change"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "passport-architect-mcp",
+  "name": "Passport Architect",
+  "websiteUrl": "https://www.passportarchitect.com/ai-connector.html",
+  "affiliateUrl": "https://www.passportarchitect.com/ai-connector.html",
+  "category": "Research",
+  "tagline": "Compare countries from a connected AI assistant",
+  "description": "Passport Architect provides a read-only MCP connector for comparing countries and exploring residency and citizenship pathways. Verify eligibility and current requirements with official authorities.",
+  "pricing": "Free connector",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/passport-architect-mcp.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.239Z",
+  "pros": [
+    "Read-only research access"
+  ],
+  "cons": [
+    "Requires a compatible client"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "royally",
+  "name": "Royally",
+  "websiteUrl": "https://royally.io",
+  "affiliateUrl": "https://royally.io",
+  "category": "Developer Tools",
+  "tagline": "Manage WordPress sites from one MCP connection",
+  "description": "Royally connects WordPress sites, hosting and CDN services to an AI assistant. Teams can check hosting, update plugins and clear caches across connected projects.",
+  "pricing": "Paid subscriptions",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/royally.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.239Z",
+  "pros": [
+    "Multi-site operations"
+  ],
+  "cons": [
+    "Requires access to connected services"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "tweenslopvideo",
+  "name": "TweenSlopVideo",
+  "websiteUrl": "https://tweenslopvideo.com/",
+  "affiliateUrl": "https://tweenslopvideo.com/",
+  "category": "AI Video",
+  "tagline": "Sync a photo animation to a beat",
+  "description": "TweenSlopVideo turns a single photo into a short meme clip with timed movement. Choose the output quality and preview the credit cost before rendering.",
+  "pricing": "Credit-based rendering",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/tweenslopvideo.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.240Z",
+  "pros": [
+    "Single-photo input"
+  ],
+  "cons": [
+    "HD output costs more credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mbent-global-publishing",
+  "name": "MBENT Global Publishing",
+  "websiteUrl": "https://www.mbent.co.kr/en/publish",
+  "affiliateUrl": "https://www.mbent.co.kr/en/publish",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Coordinate editing and distribution for independent books",
+  "description": "MBENT Global Publishing helps authors prepare manuscripts for digital publication. Its publishing desk covers editing, typesetting and distribution through channels including Amazon KDP and Google Play Books.",
+  "pricing": "Paid services by quote",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mbent-global-publishing.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.240Z",
+  "pros": [
+    "Editing and distribution support"
+  ],
+  "cons": [
+    "Service scope depends on the project"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "pet-memorial-song",
+  "name": "Pet Memorial Song",
+  "websiteUrl": "https://petmemorialsong.com",
+  "affiliateUrl": "https://petmemorialsong.com",
+  "category": "Audio",
+  "tagline": "Create a remembrance song for a pet",
+  "description": "Pet Memorial Song turns memories of a dog or cat into a personalized song. Listen to short previews before ordering a full recording or pairing it with a memorial video.",
+  "pricing": "Free previews and paid songs",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/pet-memorial-song.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.240Z",
+  "pros": [
+    "Preview before ordering"
+  ],
+  "cons": [
+    "Full recordings require payment"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ainave",
+  "name": "AINave",
+  "websiteUrl": "https://ainave.com",
+  "affiliateUrl": "https://ainave.com",
+  "category": "AI News & Resources",
+  "tagline": "Find AI products, launches and events",
+  "description": "AINave collects AI product listings, launch boards and news in one place. Browse new releases or use its event calendar to follow upcoming industry gatherings.",
+  "pricing": "Free browsing",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ainave.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.241Z",
+  "pros": [
+    "Launch and event discovery"
+  ],
+  "cons": [
+    "Product details may change"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "bskyviewer",
+  "name": "BskyViewer",
+  "websiteUrl": "https://bskyviewer.app/",
+  "affiliateUrl": "https://bskyviewer.app/",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Browse public Bluesky posts without signing in",
+  "description": "BskyViewer opens public Bluesky profiles and posts from a handle or link. Readers can inspect posts and download available media without installing the app.",
+  "pricing": "Free access",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/bskyviewer.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.241Z",
+  "pros": [
+    "No account needed"
+  ],
+  "cons": [
+    "Limited to publicly available posts"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "instaseer-mcp",
+  "name": "Instaseer MCP",
+  "websiteUrl": "https://www.instaseer.com/mcp",
+  "affiliateUrl": "https://www.instaseer.com/mcp",
+  "category": "AI Marketing",
+  "tagline": "Compare saved Instagram reports in an AI assistant",
+  "description": "Instaseer MCP connects saved Instagram reports to compatible AI assistants. Social teams can compare content across reports and ask follow-up questions about performance.",
+  "pricing": "Free tools and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/instaseer-mcp.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.241Z",
+  "pros": [
+    "Reusable report context"
+  ],
+  "cons": [
+    "Requires saved reports"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "trawl-mcp",
+  "name": "Trawl MCP",
+  "websiteUrl": "https://trawlmcp.com",
+  "affiliateUrl": "https://trawlmcp.com",
+  "category": "Developer Tools",
+  "tagline": "Read public web links from an MCP client",
+  "description": "Trawl MCP gives AI assistants access to supported public social posts and Google Maps pages. Paste a URL into a connected client to retrieve structured context for research.",
+  "pricing": "Free allowance and paid credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/trawl-mcp.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.241Z",
+  "pros": [
+    "Hosted connector"
+  ],
+  "cons": [
+    "Coverage varies by platform"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "unslopai",
+  "name": "UnslopAI",
+  "websiteUrl": "https://unslopai.com/",
+  "affiliateUrl": "https://unslopai.com/",
+  "category": "AI Writing",
+  "tagline": "Revise repetitive wording in a draft",
+  "description": "UnslopAI rewrites formulaic phrasing in emails and other short texts. Review the suggested version against the original before replacing the draft.",
+  "pricing": "Free rewrites and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "U",
+  "logoUrl": "/tool-logos/unslopai.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.241Z",
+  "pros": [
+    "Quick prose revisions"
+  ],
+  "cons": [
+    "Edits need a meaning check"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "voiceslab",
+  "name": "Voiceslab",
+  "websiteUrl": "https://voiceslab.io",
+  "affiliateUrl": "https://voiceslab.io",
+  "category": "AI Audio",
+  "tagline": "Generate narration and dialogue from scripts",
+  "description": "Voiceslab converts scripts and documents into speech with a selection of voices. Users can also create a voice from their own recording for consistent narration.",
+  "pricing": "Free character allowance and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/voiceslab.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.241Z",
+  "pros": [
+    "Voice library and dialogue tools"
+  ],
+  "cons": [
+    "Usage is metered by character"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "editableppt",
+  "name": "EditablePPT",
+  "websiteUrl": "https://editableppt.com/",
+  "affiliateUrl": "https://editableppt.com/",
+  "category": "Productivity",
+  "tagline": "Rebuild slides as editable PowerPoint files",
+  "description": "EditablePPT converts screenshots, PDFs and notes into slides with editable text and graphic layers. Adjust individual elements in PowerPoint instead of recreating each slide by hand.",
+  "pricing": "Free tools and paid credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "E",
+  "logoUrl": "/tool-logos/editableppt.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.241Z",
+  "pros": [
+    "Editable slide elements"
+  ],
+  "cons": [
+    "Complex layouts may need adjustments"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "enhance-photo",
+  "name": "Enhance Photo",
+  "websiteUrl": "https://enhancephoto.net",
+  "affiliateUrl": "https://enhancephoto.net",
+  "category": "AI Image",
+  "tagline": "Improve brightness and detail in photos",
+  "description": "Enhance Photo offers a browser-based workspace for sharpening and brightening images. Upload a photo, inspect the result and download the enhanced version.",
+  "pricing": "Free daily allowance",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "E",
+  "logoUrl": "/tool-logos/enhance-photo.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.242Z",
+  "pros": [
+    "Browser-based editing"
+  ],
+  "cons": [
+    "Daily usage limits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "lumadab",
+  "name": "LumaDab",
+  "websiteUrl": "https://lumadab.com/",
+  "affiliateUrl": "https://lumadab.com/",
+  "category": "AI Design",
+  "tagline": "Split a flat image into editable layers",
+  "description": "LumaDab separates parts of a photo or design into layers for further editing. Export a layered PSD or individual PNG files for use in another editor.",
+  "pricing": "Free previews and paid credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/lumadab.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.242Z",
+  "pros": [
+    "Layered PSD export"
+  ],
+  "cons": [
+    "Larger projects require credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "glypse",
+  "name": "Glypse",
+  "websiteUrl": "https://glypse.ai",
+  "affiliateUrl": "https://glypse.ai",
+  "category": "Research",
+  "tagline": "Research prediction markets and related events",
+  "description": "Glypse brings market data and event research together for comparing prediction markets. Search for a topic and explore related markets and historical activity.",
+  "pricing": "Free research access",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/glypse.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.242Z",
+  "pros": [
+    "Cross-market browsing"
+  ],
+  "cons": [
+    "Some results require an account"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ai-command-center-starter",
+  "name": "AI Command Center Starter by Launch Automation",
+  "websiteUrl": "https://launchautomation.ai/free",
+  "affiliateUrl": "https://launchautomation.ai/free",
+  "category": "Productivity",
+  "tagline": "Set up a local workspace for AI projects",
+  "description": "AI Command Center Starter by Launch Automation provides a guide and starter vault for organizing project context in Obsidian. It walks through connecting the workspace to Claude Cowork.",
+  "pricing": "Free guide and starter vault",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/ai-command-center-starter.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.242Z",
+  "pros": [
+    "Reusable workspace structure"
+  ],
+  "cons": [
+    "Separate software may be required"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "forbidden-peach",
+  "name": "Forbidden Peach",
+  "websiteUrl": "https://forbiddenpeach.adamland.net",
+  "affiliateUrl": "https://forbiddenpeach.adamland.net",
+  "category": "AI Video",
+  "tagline": "Plan short narrative clips with Wan models",
+  "description": "Forbidden Peach is a browser-based video generator for short scenes. Creators can explore public examples, adjust prompts and follow generation progress in a queue.",
+  "pricing": "Free generation",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "F",
+  "logoUrl": "/tool-logos/forbidden-peach.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.242Z",
+  "pros": [
+    "Public examples and prompts"
+  ],
+  "cons": [
+    "Queue times vary"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "aisearchpatch",
+  "name": "AISearchPatch",
+  "websiteUrl": "https://aisearchpatch.com",
+  "affiliateUrl": "https://aisearchpatch.com",
+  "category": "SEO",
+  "tagline": "Check whether AI crawlers can read a website",
+  "description": "AISearchPatch audits a public website for obstacles to AI search crawlers. Review the findings for free or purchase a fix pack with suggested changes.",
+  "pricing": "Free audit and paid fix pack",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/aisearchpatch.png",
+  "directoryPublishedAt": "2026-12-23T07:15:10.242Z",
+  "pros": [
+    "No account needed for the audit"
+  ],
+  "cons": [
+    "A crawl audit cannot guarantee visibility"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "undosocial",
   "name": "UndoSocial",
   "tagline": "Review and remove old social activity in bulk",
