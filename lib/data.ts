@@ -2180,6 +2180,17 @@ const editorialScores = new Map<string, number>([
 
 // Scores supplied by AIBeat's editor for this batch; no standalone review article.
 const editorialListingScores = new Map<string, number>([
+  ['removetext-video', 4.5],
+  ['rocketscribe', 4.2],
+  ['cliptalk', 4.5],
+  ['anypose-art', 4.3],
+  ['novelhive-ai', 4.4],
+  ['limittracker', 4.1],
+  ['meetnote', 4.3],
+  ['image2image-app', 4.4],
+  ['cheba-man-ai', 4.3],
+  ['listenhub', 4.3],
+  ['labnana', 4.3],
   ['pdffields', 4.1],
   ['metadataclear', 4.1],
   ['gemini-reset', 4.3],
