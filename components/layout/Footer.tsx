@@ -48,6 +48,14 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://twelve.tools',
+    label: 'Featured on Twelve Tools',
+    src: 'https://twelve.tools/badge3-white.svg',
+    width: 148,
+    height: 40,
+    tone: 'light',
+  },
+  {
     href: 'https://confettisaas.com/saas/aibeat-dev?ref=badge',
     label: 'AIBeat on ConfettiSaaS',
     ariaLabel: 'View AIBeat on ConfettiSaaS',
