@@ -5,6 +5,30 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "pdffields",
+  "name": "PDFFields",
+  "websiteUrl": "https://www.pdffields.com/",
+  "affiliateUrl": "https://www.pdffields.com/",
+  "category": "Productivity",
+  "tagline": "Inspect PDF forms, spreadsheets and structured data in your browser",
+  "description": "PDFFields lets you inspect PDF forms, check redactions and preview spreadsheet or QuickBooks files locally in your browser. Its developer tools also cover JSON, YAML and XML. You can preview results for free before choosing a paid plan for batch exports.",
+  "pricing": "Free previews with paid Solo and Pro plans",
+  "pricingType": "freemium",
+  "logo": "#1855dd",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/pdffields.png",
+  "directoryPublishedAt": "2026-12-24T05:24:43.962Z",
+  "pros": [
+    "Local processing for document and data checks"
+  ],
+  "cons": [
+    "Batch exports require a paid plan"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "metadataclear",
   "name": "MetaDataClear",
   "websiteUrl": "https://metadataclear.com/",
