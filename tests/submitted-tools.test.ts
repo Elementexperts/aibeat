@@ -7,7 +7,7 @@ import { productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 554)
+  assert.equal(SUBMITTED_TOOLS.length, 555)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -368,11 +368,27 @@ test('December 21 batch keeps distinct products, paid custom services and privat
   for (const tool of services) {
     assert.equal(tool.listingType, 'service')
     assert.equal(tool.pricingType, 'paid')
-    assert.match(tool.pricing, /quote|scope/i)
+    if (tool.slug === 'insurance-agency-crm-launch-automation') {
+      assert.ok(tool.pricing.includes('$997 per month plus $97 per agent seat'))
+    } else {
+      assert.match(tool.pricing, /quote|scope/i)
+    }
     assert.match(tool.description, /sample data|demonstrations/i)
   }
   for (const slug of ['raprap', 'creatememe', 'memeboing', 'sheru-bhai-photo-generator']) {
     assert.equal(added.find(tool => tool.slug === slug)?.pricingType, 'paid')
   }
   assert.ok(!SUBMITTED_TOOLS.some(tool => new URL(tool.websiteUrl).hostname.endsWith('16688.com.cn')))
+})
+
+test('Managed insurance service has its own listing and BlueVeta omits the old minimum', () => {
+  const managed = TOOLS.find(t => t.slug === 'done-for-you-insurance-crm')!
+  assert.equal(managed.websiteUrl, 'https://launchautomation.ai/dfy')
+  assert.equal(managed.pricingType, 'paid')
+  assert.equal(managed.listingType, 'service')
+  assert.ok(managed.pricing.includes('$497 per month'))
+  assert.equal(TOOLS.find(t => t.slug === 'insurance-agency-crm-launch-automation')!.websiteUrl, 'https://launchautomation.ai/agency')
+  const blue = TOOLS.find(t => t.slug === 'bluevetaupright')!
+  assert.ok(blue.pricing.includes('3\u00a2 per credit'))
+  assert.doesNotMatch([blue.pricing, ...blue.cons].join(' '), /\$3 minimum/i)
 })

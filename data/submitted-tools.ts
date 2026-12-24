@@ -5,6 +5,31 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "done-for-you-insurance-crm",
+  "name": "Done-for-You Insurance CRM and Marketing",
+  "websiteUrl": "https://launchautomation.ai/dfy",
+  "affiliateUrl": "https://launchautomation.ai/dfy",
+  "category": "Business",
+  "listingType": "service",
+  "tagline": "Have a team run your insurance website, CRM and follow-up",
+  "description": "Launch Automation builds and manages a website, CRM and marketing automations for individual insurance agents. The service handles setup and ongoing maintenance so agents can focus on client conversations.",
+  "pricing": "$497 per month with an initial three-month commitment.",
+  "pricingType": "paid",
+  "logo": "#7c3aed",
+  "logoInitials": "LA",
+  "logoUrl": "/tool-logos/insurance-agency-crm-launch-automation.png",
+  "directoryPublishedAt": "2026-12-24T11:31:05.961Z",
+  "pros": [
+    "Managed setup and ongoing operation"
+  ],
+  "cons": [
+    "Initial three-month commitment"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "removetext-video",
   "name": "RemoveText.video",
   "websiteUrl": "https://removetext.video/",
@@ -4229,11 +4254,11 @@ export const SUBMITTED_TOOLS: Tool[] = [
   "logoUrl": "/tool-logos/insurance-agency-crm-launch-automation.png",
   "name": "Insurance Agency CRM",
   "tagline": "Coordinate insurance leads, agent pipelines and AI-assisted follow-up",
-  "description": "Insurance Agency CRM by Launch Automation is offered by Launch Automation as a custom platform for life, health and Medicare agencies. It combines a shared CRM, agent activity views, lead routing, a dialer and AI-assisted follow-up. Deployment and agent access are configured for the agency. Public demonstrations use sample data; production setup, integrations and delivery scope must be agreed with the vendor.",
+  "description": "Launch Automation provides a shared CRM for insurance agencies with multiple agents. Owners can track activity in a dashboard, route leads and manage follow-up. Agents can use a dialer and their own pipelines to manage client conversations. Public demonstrations use sample data. Confirm integration scope with Launch Automation.",
   "category": "Business",
   "logo": "#7c3aed",
   "logoInitials": "IA",
-  "pricing": "Custom paid service; final scope, setup and ongoing charges require a vendor quote. Public demo is not a free production plan.",
+  "pricing": "$997 per month plus $97 per agent seat at the standard rate. Volume discounts may apply.",
   "pricingType": "paid",
   "websiteUrl": "https://launchautomation.ai/agency",
   "affiliateUrl": "https://launchautomation.ai/agency",
