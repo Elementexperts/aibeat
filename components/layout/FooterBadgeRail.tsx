@@ -7,6 +7,7 @@ type Badge = {
   href: string
   label: string
   ariaLabel?: string
+  title?: string
   src: string
   width: number
   height: number
@@ -25,6 +26,7 @@ function BadgeGroup({ badges, copy = false }: { badges: Badge[]; copy?: boolean 
         <li key={badge.href} className="w-32 shrink-0">
           <a
             href={badge.href}
+            title={badge.title}
             aria-label={copy ? undefined : badge.ariaLabel}
             target="_blank"
             rel={badge.nofollow ? 'nofollow noopener noreferrer' : 'noopener noreferrer'}

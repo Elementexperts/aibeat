@@ -48,6 +48,15 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://auraplusplus.com/projects/aibeat',
+    label: 'Featured on Aura++',
+    title: 'View this project on Aura++',
+    src: 'https://auraplusplus.com/images/badges/featured-on-light.svg',
+    width: 150,
+    height: 44,
+    tone: 'light',
+  },
+  {
     href: 'https://twelve.tools',
     label: 'Featured on Twelve Tools',
     src: 'https://twelve.tools/badge3-white.svg',
