@@ -5,6 +5,564 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "metadataclear",
+  "name": "MetaDataClear",
+  "websiteUrl": "https://metadataclear.com/",
+  "affiliateUrl": "https://metadataclear.com/",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Remove embedded details from photos before sharing",
+  "description": "MetaDataClear strips metadata such as location and camera information from images in the browser. Save a cleaned copy before posting the picture publicly.",
+  "pricing": "Free single-image cleanup",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/metadataclear.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.054Z",
+  "pros": [
+    "Local image processing"
+  ],
+  "cons": [
+    "Visible details in the photo remain"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "gemini-reset",
+  "name": "Gemini Reset",
+  "websiteUrl": "https://gemini-reset.com/",
+  "affiliateUrl": "https://gemini-reset.com/",
+  "category": "Developer Tools",
+  "tagline": "Track reported Gemini quota resets",
+  "description": "Gemini Reset tracks quota reset reports for Google Antigravity users. Check the status archive and compare recent reports with your own quota information.",
+  "pricing": "Free tracker",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/gemini-reset.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.088Z",
+  "pros": [
+    "Historical reset reports"
+  ],
+  "cons": [
+    "Independent estimates can differ from account limits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "blazly",
+  "name": "Blazly",
+  "websiteUrl": "https://www.blazly.ai",
+  "affiliateUrl": "https://www.blazly.ai",
+  "category": "SEO",
+  "tagline": "Track brand visibility in search and AI answers",
+  "description": "Blazly monitors brand mentions across search engines and AI assistants. Marketing teams can identify gaps in coverage and plan content updates.",
+  "pricing": "Paid plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/blazly.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.088Z",
+  "pros": [
+    "Cross-platform visibility reports"
+  ],
+  "cons": [
+    "Coverage depends on tracked queries"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "x-twitter-viewer",
+  "name": "Twitter Viewer",
+  "websiteUrl": "https://x-twitter-viewer.com/",
+  "affiliateUrl": "https://x-twitter-viewer.com/",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Preview public X profiles and media",
+  "description": "Twitter Viewer displays publicly accessible posts and media from an X username. Visitors can preview a profile without signing in to X.",
+  "pricing": "Free preview and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/x-twitter-viewer.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.089Z",
+  "pros": [
+    "Browser-based profile previews"
+  ],
+  "cons": [
+    "Public content only"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "amlookingfor",
+  "name": "amlookingfor",
+  "websiteUrl": "https://amlookingfor.com",
+  "affiliateUrl": "https://amlookingfor.com",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Search for tools, grants and software offers",
+  "description": "amlookingfor brings software deals, grants, APIs and automation resources into one search. Compare options before checking terms on the original provider pages.",
+  "pricing": "Free browsing",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/amlookingfor.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.090Z",
+  "pros": [
+    "Multiple resource types"
+  ],
+  "cons": [
+    "Offer terms can change"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "road-mates",
+  "name": "Road Mates",
+  "websiteUrl": "https://roadmates.co",
+  "affiliateUrl": "https://roadmates.co",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Find peer coaching in a community feed",
+  "description": "Road Mates is a community network where people share goals and coaching advice. Browse discussions for practical perspectives from other members.",
+  "pricing": "Free community",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/road-mates.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.091Z",
+  "pros": [
+    "Peer feedback"
+  ],
+  "cons": [
+    "Advice varies by contributor"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "qwen3-tts",
+  "name": "Qwen3 TTS",
+  "websiteUrl": "https://qwen3tts.com/",
+  "affiliateUrl": "https://qwen3tts.com/",
+  "category": "AI Audio",
+  "tagline": "Try multilingual speech generation and voice design",
+  "description": "Qwen3 TTS turns written passages into speech through a browser studio. Experiment with languages and voice characteristics in the demo before generating longer clips.",
+  "pricing": "Free demo and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "Q",
+  "logoUrl": "/tool-logos/qwen3-tts.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.092Z",
+  "pros": [
+    "Multilingual voice controls"
+  ],
+  "cons": [
+    "Demo usage is limited"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "twinpet",
+  "name": "TwinPet",
+  "websiteUrl": "https://twinpet.ai/",
+  "affiliateUrl": "https://twinpet.ai/",
+  "category": "AI Lifestyle",
+  "tagline": "Create a desktop companion from a pet photo",
+  "description": "TwinPet turns a photograph of a cat or dog into an animated desktop pet. The companion moves around the screen while you work.",
+  "pricing": "Free options and paid upgrades",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/twinpet.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.092Z",
+  "pros": [
+    "Personalized pet appearance"
+  ],
+  "cons": [
+    "Desktop installation required"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "myconfucius",
+  "name": "All About Confucius & Analects",
+  "websiteUrl": "https://myconfucius.com/",
+  "affiliateUrl": "https://myconfucius.com/",
+  "category": "Education",
+  "tagline": "Read and listen to the Analects",
+  "description": "MyConfucius presents the Analects in short passages with audio for guided study. Readers can revisit individual chapters at their own pace.",
+  "pricing": "Public reading interface",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/myconfucius.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.093Z",
+  "pros": [
+    "Audio accompaniment"
+  ],
+  "cons": [
+    "Interactive playback requires a compatible browser"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "speech-notes-org",
+  "name": "Speech Notes",
+  "websiteUrl": "https://speechnotes.org/",
+  "affiliateUrl": "https://speechnotes.org/",
+  "category": "AI Audio",
+  "tagline": "Turn dictation and recordings into notes",
+  "description": "Speech Notes converts spoken words and uploaded recordings into text. Review the transcript and turn it into notes for writing or meeting follow-up.",
+  "pricing": "Free access and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/speech-notes-org.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.093Z",
+  "pros": [
+    "Dictation and file transcription"
+  ],
+  "cons": [
+    "Background noise can affect accuracy"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "playciso",
+  "name": "PlayCISO",
+  "websiteUrl": "https://playciso.com/",
+  "affiliateUrl": "https://playciso.com/",
+  "category": "Education",
+  "tagline": "Rehearse security leadership decisions",
+  "description": "PlayCISO lets learners practice the role of a chief information security officer in simulated incidents. Mock interviews and scenarios help users explain decisions under pressure.",
+  "pricing": "Free account and paid plan",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/playciso.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.093Z",
+  "pros": [
+    "Scenario-based practice"
+  ],
+  "cons": [
+    "Advanced practice requires a subscription"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "muse-ai-pro",
+  "name": "Muse AI",
+  "websiteUrl": "https://museai.pro/",
+  "affiliateUrl": "https://museai.pro/",
+  "category": "AI Image",
+  "tagline": "Edit images and turn them into short clips",
+  "description": "Muse AI combines prompt-based image editing with image-to-video generation. Creators can refine a still and use it as the starting frame for a clip.",
+  "pricing": "Paid plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/muse-ai-pro.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.094Z",
+  "pros": [
+    "Image editing and animation together"
+  ],
+  "cons": [
+    "Generation limits depend on the plan"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "videogen-studio",
+  "name": "Videogen Studio",
+  "websiteUrl": "https://videogen.studio",
+  "affiliateUrl": "https://videogen.studio",
+  "category": "AI Video",
+  "tagline": "Draft a product launch film from a sentence",
+  "description": "Videogen Studio turns a short product description into a motion design video. Founders can use it to introduce a feature or prepare a launch announcement.",
+  "pricing": "Paid trial film and plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "V",
+  "logoUrl": "/tool-logos/videogen-studio.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.094Z",
+  "pros": [
+    "Short text input"
+  ],
+  "cons": [
+    "Trial rendering costs money"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "all-ad-specs-tester",
+  "name": "All Ad Specs – Ad Specs Tester",
+  "websiteUrl": "https://alladspecs.com/ad-specs-tester",
+  "affiliateUrl": "https://alladspecs.com/ad-specs-tester",
+  "category": "Marketing",
+  "tagline": "Check ad files against placement requirements",
+  "description": "Ad Specs Tester compares an uploaded creative with advertising placement specifications. Check files before handing them to a media buyer or submitting a campaign.",
+  "pricing": "Free daily allowance",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/all-ad-specs-tester.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.094Z",
+  "pros": [
+    "Preflight checks for creatives"
+  ],
+  "cons": [
+    "Daily test limits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "proxy302-bench",
+  "name": "Proxy302 Bench",
+  "websiteUrl": "https://bench.proxy302.com/webrtc-quic/?utm_source=aibeat.dev&utm_medium=directory&utm_campaign=w11",
+  "affiliateUrl": "https://bench.proxy302.com/webrtc-quic/?utm_source=aibeat.dev&utm_medium=directory&utm_campaign=w11",
+  "category": "Developer Tools",
+  "tagline": "Check browser network behavior with WebRTC and QUIC",
+  "description": "Proxy302 Bench reports browser network diagnostics for WebRTC and HTTP/3. Developers can compare results when troubleshooting connectivity across browser configurations.",
+  "pricing": "Free diagnostics",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/proxy302-bench.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.094Z",
+  "pros": [
+    "No sign-in required"
+  ],
+  "cons": [
+    "Results depend on browser support"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "proxy302-subscription-links",
+  "name": "Proxy302 Subscription Links",
+  "websiteUrl": "https://sub.proxy302.com/?utm_source=aibeat.dev&utm_medium=directory&utm_campaign=w11",
+  "affiliateUrl": "https://sub.proxy302.com/?utm_source=aibeat.dev&utm_medium=directory&utm_campaign=w11",
+  "category": "Developer Tools",
+  "tagline": "Look up subscription formats for Proxy302 clients",
+  "description": "Proxy302 documents subscription endpoints for customers configuring static proxy connections. Developers can review supported formats and client requirements before setup.",
+  "pricing": "Free documentation for a paid service",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "P",
+  "logoUrl": "/tool-logos/proxy302-subscription-links.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.094Z",
+  "pros": [
+    "Client configuration reference"
+  ],
+  "cons": [
+    "Active service required for connections"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "eleven-ai-app",
+  "name": "Eleven AI",
+  "websiteUrl": "https://elevenai.app/",
+  "affiliateUrl": "https://elevenai.app/",
+  "category": "AI Audio",
+  "tagline": "Preview multilingual narration from text",
+  "description": "Eleven AI provides a browser studio for generating speech from scripts. Preview a passage with different voices before choosing a narration style.",
+  "pricing": "Demo and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "E",
+  "logoUrl": "/tool-logos/eleven-ai-app.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.094Z",
+  "pros": [
+    "Voice previews"
+  ],
+  "cons": [
+    "Usage limits vary by plan"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "omni-video",
+  "name": "Omni Video",
+  "websiteUrl": "https://omni-video.com/",
+  "affiliateUrl": "https://omni-video.com/",
+  "category": "AI Video",
+  "tagline": "Create video clips from text or still images",
+  "description": "Omni Video generates short clips from prompts or uploaded images. Creators can compare model options and credit costs before rendering a scene.",
+  "pricing": "Credit-based generation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/omni-video.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.095Z",
+  "pros": [
+    "Text and image inputs"
+  ],
+  "cons": [
+    "Credit costs vary by model"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "birthday-banger",
+  "name": "Birthday Banger",
+  "websiteUrl": "https://birthdaybanger.com",
+  "affiliateUrl": "https://birthdaybanger.com",
+  "category": "AI Audio",
+  "tagline": "Personalize a birthday song with inside jokes",
+  "description": "Birthday Banger uses a name, personal anecdotes and a music style to create two versions of a birthday song. Choose a mood to match the recipient.",
+  "pricing": "Paid per song",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/birthday-banger.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.095Z",
+  "pros": [
+    "Two versions per order"
+  ],
+  "cons": [
+    "Full songs require payment"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "colaberi",
+  "name": "Colaberi",
+  "websiteUrl": "https://colaberi.dev/",
+  "affiliateUrl": "https://colaberi.dev/",
+  "category": "Developer Tools",
+  "tagline": "Share project context between coding assistants",
+  "description": "Colaberi shares project decisions and working context across coding assistants used by a team. Developers can carry context between Claude Code, Codex and OpenCode sessions.",
+  "pricing": "Free solo use and paid team plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/colaberi.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.095Z",
+  "pros": [
+    "Shared project memory"
+  ],
+  "cons": [
+    "Requires integration with development tools"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "solarxlist",
+  "name": "SolarXList",
+  "websiteUrl": "https://solarxlist.org",
+  "affiliateUrl": "https://solarxlist.org",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Find solar manufacturers, installers and suppliers",
+  "description": "SolarXList organizes solar and energy storage companies in a searchable business directory. Buyers can shortlist suppliers and review company profiles before making contact.",
+  "pricing": "Free browsing and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/solarxlist.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.095Z",
+  "pros": [
+    "Industry-specific company search"
+  ],
+  "cons": [
+    "Supplier credentials need independent checks"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "word-puzzle-world-solver",
+  "name": "Word Puzzle World Word Search Solver",
+  "websiteUrl": "https://wordpuzzleworld.com/word-search-solver",
+  "affiliateUrl": "https://wordpuzzleworld.com/word-search-solver",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Solve word searches from photos or typed grids",
+  "description": "Word Puzzle World reads a puzzle image or accepts a typed letter grid. Review the recognized letters and locate target words in the puzzle.",
+  "pricing": "Free solver",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "W",
+  "logoUrl": "/tool-logos/word-puzzle-world-solver.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.095Z",
+  "pros": [
+    "Photo and manual input"
+  ],
+  "cons": [
+    "Blurry images may require corrections"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "akool-video-generator",
+  "name": "Akool Video Generator",
+  "websiteUrl": "https://akool.com/apps/video-generator",
+  "affiliateUrl": "https://akool.com/apps/video-generator",
+  "category": "AI Video",
+  "tagline": "Compare video models in one workspace",
+  "description": "Akool Video Generator creates clips from text prompts and starting images. Users can select models such as Kling, Veo and Seedance without switching between separate studios.",
+  "pricing": "Free access and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/akool-video-generator.png",
+  "directoryPublishedAt": "2026-12-24T04:48:46.095Z",
+  "pros": [
+    "Multiple video models"
+  ],
+  "cons": [
+    "Model availability varies by plan"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "social-media-plan-launch-automation",
   "name": "Social Media Plan by Launch Automation",
   "websiteUrl": "https://launchautomation.ai/social",
