@@ -5,6 +5,319 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "removetext-video",
+  "name": "RemoveText.video",
+  "websiteUrl": "https://removetext.video/",
+  "affiliateUrl": "https://removetext.video/",
+  "category": "AI Video",
+  "tagline": "Remove embedded captions without cropping a video",
+  "description": "RemoveText.video removes text and subtitles embedded in video frames. Preview a short section to check how the background looks before processing the full clip.",
+  "pricing": "Preview and paid processing credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/removetext-video.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.525Z",
+  "pros": [
+    "Preserves the frame dimensions"
+  ],
+  "cons": [
+    "Moving backgrounds can affect results"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "startup-crest",
+  "name": "Startup Crest",
+  "websiteUrl": "https://startupcrest.com",
+  "affiliateUrl": "https://startupcrest.com",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Find software for each stage of a startup",
+  "description": "Startup Crest organizes software for customer research, launches, sales and operations. Browse by category and pricing model to shortlist options for a growing team.",
+  "pricing": "Free browsing",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/startup-crest.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.555Z",
+  "pros": [
+    "Pricing filters"
+  ],
+  "cons": [
+    "Check current prices with each vendor"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "rocketscribe",
+  "name": "RocketScribe",
+  "websiteUrl": "https://rocketscribe.ai",
+  "affiliateUrl": "https://rocketscribe.ai",
+  "category": "AI Audio",
+  "tagline": "Turn recordings into searchable transcripts",
+  "description": "RocketScribe transcribes audio and video files into editable text. Search a recording for a specific passage and correct names or technical terms before sharing the transcript.",
+  "pricing": "Free access and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/rocketscribe.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.555Z",
+  "pros": [
+    "Searchable transcripts"
+  ],
+  "cons": [
+    "Audio quality affects transcription"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "cliptalk",
+  "name": "ClipTalk",
+  "websiteUrl": "https://www.cliptalk.pro",
+  "affiliateUrl": "https://www.cliptalk.pro",
+  "category": "AI Video",
+  "tagline": "Build a short social video from a prompt",
+  "description": "ClipTalk combines script writing, generated visuals, narration and captions in a video editor. Creators can revise a draft before publishing it as a Reel, Short or TikTok video.",
+  "pricing": "Free trial and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/cliptalk.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.555Z",
+  "pros": [
+    "Script and video editing together"
+  ],
+  "cons": [
+    "Export limits vary by plan"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "anypose-art",
+  "name": "AnyPose.art",
+  "websiteUrl": "https://anypose.art/",
+  "affiliateUrl": "https://anypose.art/",
+  "category": "AI Video",
+  "tagline": "Preview wardrobe changes in video footage",
+  "description": "AnyPose lets creators replace outfits and adjust backgrounds or products in footage they have permission to edit. Use a reference image to try a different look without filming another take.",
+  "pricing": "Credit-based generation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/anypose-art.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.556Z",
+  "pros": [
+    "Reference-based editing"
+  ],
+  "cons": [
+    "Complex movement can affect consistency"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "novelhive-ai",
+  "name": "NovelHive AI",
+  "websiteUrl": "https://novelhive.ai/",
+  "affiliateUrl": "https://novelhive.ai/",
+  "category": "AI Audio",
+  "tagline": "Narrate a novel with a recurring cast of voices",
+  "description": "NovelHive AI turns manuscripts into multi-voice audiobooks. Assign voices to characters across chapters and export the narration as MP3 or M4B files.",
+  "pricing": "Free tools and paid narration credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/novelhive-ai.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.556Z",
+  "pros": [
+    "Consistent character voices"
+  ],
+  "cons": [
+    "Longer books require more credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "limittracker",
+  "name": "LimitTracker",
+  "websiteUrl": "https://limittracker.com/",
+  "affiliateUrl": "https://limittracker.com/",
+  "category": "Developer Tools",
+  "tagline": "Track Codex reset windows with a manual timer",
+  "description": "LimitTracker combines a manually set countdown with public reset announcements. Developers can plan work around expected usage windows without connecting their account.",
+  "pricing": "Free tracker",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/limittracker.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.557Z",
+  "pros": [
+    "No account connection needed"
+  ],
+  "cons": [
+    "Timer estimates do not measure actual account usage"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "meetnote",
+  "name": "MeetNote",
+  "websiteUrl": "https://www.meetnotepro.com/",
+  "affiliateUrl": "https://www.meetnotepro.com/",
+  "category": "AI Meetings",
+  "tagline": "Turn meeting transcripts into assigned tasks",
+  "description": "MeetNote turns meeting recordings into searchable notes and follow-up tasks. Review decisions, owners and deadlines after calls on supported meeting platforms.",
+  "pricing": "Check current app pricing",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/meetnote.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.557Z",
+  "pros": [
+    "Task extraction from conversations"
+  ],
+  "cons": [
+    "Recording requires participant permission"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "image2image-app",
+  "name": "Image2Image",
+  "websiteUrl": "https://image2image.app/",
+  "affiliateUrl": "https://image2image.app/",
+  "category": "AI Image",
+  "tagline": "Create product photo variations from a reference image",
+  "description": "Image2Image edits an existing image using written instructions. Sellers can test backgrounds, product scenes and ad variations while starting from the same source photo.",
+  "pricing": "Free access and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/image2image-app.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.557Z",
+  "pros": [
+    "Reference-based variations"
+  ],
+  "cons": [
+    "Product details need visual review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "cheba-man-ai",
+  "name": "Chebamanai (Cheba Man AI)",
+  "websiteUrl": "https://chebamanai.online/",
+  "affiliateUrl": "https://chebamanai.online/",
+  "category": "AI Video",
+  "tagline": "Animate a portrait as a short dance clip",
+  "description": "Cheba Man AI turns a photo into a short dance video with sound. Choose an image you have permission to use and order a single clip without a subscription.",
+  "pricing": "Paid per video",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/cheba-man-ai.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.558Z",
+  "pros": [
+    "No subscription required"
+  ],
+  "cons": [
+    "Fixed clip length"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "listenhub",
+  "name": "ListenHub",
+  "websiteUrl": "https://listenhub.ai/",
+  "affiliateUrl": "https://listenhub.ai/",
+  "category": "AI Audio",
+  "tagline": "Turn documents and links into narrated explainers",
+  "description": "ListenHub converts text, links and documents into audio, video and slide presentations. Teams can adapt one source into several formats for different audiences.",
+  "pricing": "Free access and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/listenhub.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.558Z",
+  "pros": [
+    "Multiple output formats"
+  ],
+  "cons": [
+    "Generated summaries need review"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "labnana",
+  "name": "Labnana",
+  "websiteUrl": "https://labnana.com/",
+  "affiliateUrl": "https://labnana.com/",
+  "category": "AI Image",
+  "tagline": "Explore image prompts and remix example artwork",
+  "description": "Labnana brings multiple image models into one workspace. Browse examples, adjust a prompt and compare how models interpret the same idea.",
+  "pricing": "Free access and paid credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/labnana.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.558Z",
+  "pros": [
+    "Prompt gallery and model selection"
+  ],
+  "cons": [
+    "Credit use varies by model"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "unforbid",
+  "name": "Unforbid",
+  "websiteUrl": "https://unforbid.com/",
+  "affiliateUrl": "https://unforbid.com/",
+  "category": "Developer Platforms",
+  "tagline": "Compare language models in chat and through an API",
+  "description": "Unforbid offers browser chat and a shared API for models with reduced content filtering. Developers can compare responses using compatible SDKs and evaluate whether the models suit their application.",
+  "pricing": "Usage-based pricing",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "U",
+  "logoUrl": "/tool-logos/unforbid.png",
+  "directoryPublishedAt": "2026-12-24T10:53:28.559Z",
+  "pros": [
+    "One interface for several models"
+  ],
+  "cons": [
+    "Applications may need additional content safeguards"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "pdffields",
   "name": "PDFFields",
   "websiteUrl": "https://www.pdffields.com/",
