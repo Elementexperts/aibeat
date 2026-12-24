@@ -48,6 +48,23 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://confettisaas.com/saas/aibeat-dev?ref=badge',
+    label: 'AIBeat on ConfettiSaaS',
+    ariaLabel: 'View AIBeat on ConfettiSaaS',
+    src: 'https://confettisaas.com/badge-light.svg',
+    width: 250,
+    height: 54,
+    tone: 'light',
+  },
+  {
+    href: 'https://www.aidirectori.es',
+    label: 'AI Directories Badge',
+    src: 'https://cdn.aidirectori.es/ai-tools/badges/dark-mode.png',
+    width: 2206,
+    height: 458,
+    tone: 'dark',
+  },
+  {
     href: 'https://builtbyindies.com/products/aibeat?utm_source=badge&utm_medium=embed&utm_campaign=live',
     label: 'BuiltByIndies',
     src: 'https://builtbyindies.com/badge/9d2d2aac-ad9e-48d2-b3a9-008db34f2f2d.svg',
