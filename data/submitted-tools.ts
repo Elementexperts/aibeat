@@ -5,6 +5,562 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "skyvern",
+  "name": "Skyvern",
+  "websiteUrl": "https://www.skyvern.com",
+  "affiliateUrl": "https://www.skyvern.com",
+  "category": "Developer Tools",
+  "tagline": "Automate browser tasks with an open-source agent",
+  "description": "Skyvern runs browser workflows from written instructions. Teams can use it to fill forms, gather information and repeat web tasks through an API or a hosted workspace.",
+  "pricing": "Open source with paid hosting",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/skyvern.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.465Z",
+  "pros": [
+    "Self-hosting option"
+  ],
+  "cons": [
+    "Browser workflows need monitoring"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "reui-mcp",
+  "name": "ReUI MCP",
+  "websiteUrl": "https://reui.io/docs/mcp?utm_source=aibeat&utm_medium=directory&utm_campaign=reui-dec26",
+  "affiliateUrl": "https://reui.io/docs/mcp?utm_source=aibeat&utm_medium=directory&utm_campaign=reui-dec26",
+  "category": "Developer Tools",
+  "tagline": "Find UI components from a coding assistant",
+  "description": "ReUI connects compatible coding assistants to its component library through MCP. Developers can look up shadcn/ui components and examples while building interfaces.",
+  "pricing": "Free MCP access with an account",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "R",
+  "logoUrl": "/tool-logos/reui-mcp.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.483Z",
+  "pros": [
+    "Component examples in the editor"
+  ],
+  "cons": [
+    "Requires a compatible client"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "shopblips-mcp",
+  "name": "Shopblips MCP",
+  "websiteUrl": "https://shopblips.com/docs/mcp/",
+  "affiliateUrl": "https://shopblips.com/docs/mcp/",
+  "category": "Sales",
+  "tagline": "Research recently launched Shopify stores",
+  "description": "Shopblips MCP lets an AI assistant search a feed of new Shopify stores. Sales teams can review store details and decide which merchants match their market.",
+  "pricing": "Free samples and paid lists",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/shopblips-mcp.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.483Z",
+  "pros": [
+    "Store discovery from a connected assistant"
+  ],
+  "cons": [
+    "Sample results are limited"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "bangla-pdf-editor",
+  "name": "Bangla PDF Editor",
+  "websiteUrl": "https://www.banglapdfeditor.com/",
+  "affiliateUrl": "https://www.banglapdfeditor.com/",
+  "category": "Productivity",
+  "tagline": "Edit Bangla PDFs and convert images into documents",
+  "description": "Bangla PDF Editor combines PDF editing, image conversion and Bengali text recognition in a mobile-friendly browser interface. Turn JPG or PNG scans into a PDF and review recognized text.",
+  "pricing": "Free tools and credit-based features",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "B",
+  "logoUrl": "/tool-logos/bangla-pdf-editor.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.484Z",
+  "pros": [
+    "Bengali text recognition"
+  ],
+  "cons": [
+    "Scans may need manual corrections"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "opticost-app",
+  "name": "OptiCost App",
+  "websiteUrl": "https://opticostapp.com/software/free-text-to-speech-tool/",
+  "affiliateUrl": "https://opticostapp.com/software/free-text-to-speech-tool/",
+  "category": "Audio",
+  "tagline": "Turn text into speech on Windows",
+  "description": "OptiCost App offers a Windows utility for reading written passages aloud. Users can choose voices and prepare narration from scripts on Windows 10 or 11.",
+  "pricing": "Free text-to-speech utility",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "O",
+  "logoUrl": "/tool-logos/opticost-app.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.484Z",
+  "pros": [
+    "Selectable voices"
+  ],
+  "cons": [
+    "Windows installation required"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "morningvale-finance",
+  "name": "Morningvale Finance",
+  "websiteUrl": "https://morningvalefinance.com",
+  "affiliateUrl": "https://morningvalefinance.com",
+  "category": "Research",
+  "tagline": "Review simulated trading strategies for Solana tokens",
+  "description": "Morningvale Finance presents trading research through a demo terminal and public paper tests. Visitors can examine strategy rules and sample outcomes without placing a trade.",
+  "pricing": "Public demo",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/morningvale-finance.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.484Z",
+  "pros": [
+    "Published simulation rules"
+  ],
+  "cons": [
+    "Simulations do not establish live returns"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "footalytics",
+  "name": "Footalytics",
+  "websiteUrl": "https://footalytics.farvor.com",
+  "affiliateUrl": "https://footalytics.farvor.com",
+  "category": "Research",
+  "tagline": "Explore football forecasts and past predictions",
+  "description": "Footalytics combines football statistics with a chat interface for match questions. Its public prediction history lets readers compare earlier forecasts with match results.",
+  "pricing": "Free access and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "F",
+  "logoUrl": "/tool-logos/footalytics.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.485Z",
+  "pros": [
+    "Public prediction history"
+  ],
+  "cons": [
+    "Forecasts are uncertain"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "exporttok",
+  "name": "ExportTok",
+  "websiteUrl": "https://exporttok.com/",
+  "affiliateUrl": "https://exporttok.com/",
+  "category": "Marketing",
+  "tagline": "Export TikTok comments for analysis",
+  "description": "ExportTok saves comments from public TikTok videos to CSV or Excel. Researchers can review questions and recurring topics in a spreadsheet.",
+  "pricing": "Free credits and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "E",
+  "logoUrl": "/tool-logos/exporttok.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.485Z",
+  "pros": [
+    "Spreadsheet exports"
+  ],
+  "cons": [
+    "Export volume depends on credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "ibuildpdf-chat-with-pdf",
+  "name": "iBuildPDF Chat with PDF",
+  "websiteUrl": "https://ibuildpdf.com/chat-with-pdf",
+  "affiliateUrl": "https://ibuildpdf.com/chat-with-pdf",
+  "category": "Productivity",
+  "tagline": "Ask questions and check the source pages of a PDF",
+  "description": "iBuildPDF Chat with PDF answers questions about an uploaded document with quoted passages and page references. Readers can check each response against the original text.",
+  "pricing": "Free account and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/ibuildpdf-chat-with-pdf.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.486Z",
+  "pros": [
+    "Page references for review"
+  ],
+  "cons": [
+    "Answers still need source checks"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "seed-audio",
+  "name": "Seed Audio",
+  "websiteUrl": "https://seedaudio-ai.com/",
+  "affiliateUrl": "https://seedaudio-ai.com/",
+  "category": "AI Audio",
+  "tagline": "Generate speech, music and effects from a prompt",
+  "description": "Seed Audio uses written descriptions to generate audio for creative projects. Creators can experiment with spoken lines, musical ideas and sound effects from one workspace.",
+  "pricing": "Credit-based generation",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "S",
+  "logoUrl": "/tool-logos/seed-audio.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.486Z",
+  "pros": [
+    "Several audio formats in one workspace"
+  ],
+  "cons": [
+    "Generation uses credits"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "imagera",
+  "name": "Imagera",
+  "websiteUrl": "https://imagera.ai",
+  "affiliateUrl": "https://imagera.ai",
+  "category": "AI Image",
+  "tagline": "Edit photos and refine generated video scenes",
+  "description": "Imagera combines prompt-based image editing with video and voice tools. Creators can describe a change to a photo or revise a scene in a video project.",
+  "pricing": "Free tools and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/imagera.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.486Z",
+  "pros": [
+    "Image and video editing together"
+  ],
+  "cons": [
+    "Output quality depends on the source"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mtistudy",
+  "name": "MTIStudy",
+  "websiteUrl": "https://mtistudy.com/",
+  "affiliateUrl": "https://mtistudy.com/",
+  "category": "Education",
+  "tagline": "Practice English and Chinese translation for exams",
+  "description": "MTIStudy organizes translation exercises for CATTI and MTI candidates alongside IELTS writing practice. Learners can work through material by exam and subject.",
+  "pricing": "Public practice resources",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mtistudy.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.486Z",
+  "pros": [
+    "Exam-specific exercises"
+  ],
+  "cons": [
+    "Focused on Chinese and English"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "cadri-commander",
+  "name": "Cadri Commander",
+  "websiteUrl": "https://cadri.app",
+  "affiliateUrl": "https://cadri.app",
+  "category": "Productivity",
+  "tagline": "Manage files in two side-by-side panes",
+  "description": "Cadri Commander is a Windows file manager for browsing folders and reviewing documents. Keep the source and destination visible together while organizing files.",
+  "pricing": "Free download",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/cadri-commander.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.487Z",
+  "pros": [
+    "Dual-pane navigation"
+  ],
+  "cons": [
+    "Windows only"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "capital-commons",
+  "name": "Capital Commons",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/capitalcommons",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/capitalcommons",
+  "category": "Business",
+  "listingType": "service",
+  "tagline": "Create a funding preparation community for business owners",
+  "description": "Launch Automation offers Capital Commons as a custom membership platform for business owners preparing funding questions. Members can work through learning material before speaking with an adviser. The public demo uses sample data.",
+  "pricing": "Paid service with custom pricing",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "C",
+  "logoUrl": "/tool-logos/capital-commons.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.487Z",
+  "pros": [
+    "Structured member education"
+  ],
+  "cons": [
+    "Requires vendor setup"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "good-paws-club",
+  "name": "Good Paws Club",
+  "websiteUrl": "https://launchautomation.ai/custom/membership-platform/goodpawsclub",
+  "affiliateUrl": "https://launchautomation.ai/custom/membership-platform/goodpawsclub",
+  "category": "Business",
+  "listingType": "service",
+  "tagline": "Build a client membership hub for a pet care business",
+  "description": "Launch Automation offers Good Paws Club as a custom portal where pet care teams can share resources with clients between visits. The public demo illustrates member interactions with sample data.",
+  "pricing": "Paid service with custom pricing",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "G",
+  "logoUrl": "/tool-logos/good-paws-club.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.487Z",
+  "pros": [
+    "Ongoing client communication"
+  ],
+  "cons": [
+    "Requires vendor setup"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "hanintools",
+  "name": "HaninTools (한인툴즈)",
+  "websiteUrl": "https://hanin-tools.pages.dev/",
+  "affiliateUrl": "https://hanin-tools.pages.dev/",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Download Korean-language utilities for everyday business tasks",
+  "description": "HaninTools collects browser-based HTML utilities for small businesses and office staff. Users can download individual tools and run them offline for routine tasks.",
+  "pricing": "Public tool library",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/hanintools.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.487Z",
+  "pros": [
+    "Offline use after download"
+  ],
+  "cons": [
+    "Interface primarily in Korean"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "mozik-ds",
+  "name": "mozik.ds",
+  "websiteUrl": "https://mozik-ds.pages.dev/",
+  "affiliateUrl": "https://mozik-ds.pages.dev/",
+  "category": "AI Design",
+  "tagline": "Customize website designs and export frontend code",
+  "description": "mozik.ds offers a gallery of starting designs for building websites. Adjust colors, type and layout, then export code for HTML, React or Tailwind projects.",
+  "pricing": "Free design tools",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "M",
+  "logoUrl": "/tool-logos/mozik-ds.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.487Z",
+  "pros": [
+    "Multiple export formats"
+  ],
+  "cons": [
+    "Exported code needs testing"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "interviewwin",
+  "name": "InterviewWin",
+  "websiteUrl": "https://www.interviewwin.live/",
+  "affiliateUrl": "https://www.interviewwin.live/",
+  "category": "Education",
+  "tagline": "Practice spoken interview questions with resume context",
+  "description": "InterviewWin uses a resume and role details to tailor mock interview questions. Candidates can rehearse answers aloud and review suggested improvements before an interview.",
+  "pricing": "Free minutes and paid plans",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/interviewwin.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.487Z",
+  "pros": [
+    "Role-specific preparation"
+  ],
+  "cons": [
+    "Practice time is metered"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "lodge-pdf",
+  "name": "Lodge PDF",
+  "websiteUrl": "https://lodgepdf.com",
+  "affiliateUrl": "https://lodgepdf.com",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Edit, combine and compress PDFs online",
+  "description": "Lodge PDF provides browser tools for editing text, merging documents and splitting pages. Choose a task and prepare a smaller or reorganized file for sharing.",
+  "pricing": "Free credits and paid options",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "L",
+  "logoUrl": "/tool-logos/lodge-pdf.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.487Z",
+  "pros": [
+    "Several PDF operations"
+  ],
+  "cons": [
+    "Free credits are limited"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "notestoaudio",
+  "name": "NotesToAudio",
+  "websiteUrl": "https://notestoaudio.com",
+  "affiliateUrl": "https://notestoaudio.com",
+  "category": "AI Audio",
+  "tagline": "Convert study notes and books into audio",
+  "description": "NotesToAudio turns PDFs, study notes and DRM-free EPUB files into MP3 audiobooks or podcast-style discussions. Review the script before creating the recording.",
+  "pricing": "Free standard tier and paid credits",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "N",
+  "logoUrl": "/tool-logos/notestoaudio.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.488Z",
+  "pros": [
+    "Editable scripts"
+  ],
+  "cons": [
+    "Requires accessible document text"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "aifetchly",
+  "name": "aiFetchly",
+  "websiteUrl": "https://www.aifetchly.com",
+  "affiliateUrl": "https://www.aifetchly.com",
+  "category": "AI Agents",
+  "tagline": "Run a desktop agent with a local knowledge library",
+  "description": "aiFetchly is an open-source desktop assistant for Windows, macOS and Linux. It can organize local reference material and connect to models running through Ollama.",
+  "pricing": "Open-source desktop app",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/aifetchly.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.488Z",
+  "pros": [
+    "Local model support"
+  ],
+  "cons": [
+    "Local models require suitable hardware"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "eraser-photos",
+  "name": "Eraser Photos",
+  "websiteUrl": "https://eraser.photos/",
+  "affiliateUrl": "https://eraser.photos/",
+  "category": "Image",
+  "tagline": "Remove text and date stamps from photos",
+  "description": "Eraser Photos lets users brush over unwanted text in a picture and preview the repaired area. The site offers local browser processing for private edits.",
+  "pricing": "Free browser tools",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "E",
+  "logoUrl": "/tool-logos/eraser-photos.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.488Z",
+  "pros": [
+    "Selective brush editing"
+  ],
+  "cons": [
+    "Complex backgrounds may show artifacts"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "vifum-image-to-image",
+  "name": "Vifum Image to Image AI",
+  "websiteUrl": "https://vifum.com/",
+  "affiliateUrl": "https://vifum.com/",
+  "category": "AI Image",
+  "tagline": "Restyle reference photos and replace backgrounds",
+  "description": "Vifum uses an existing photo and a written instruction to create image variations. Sellers can try alternative product backgrounds or test a different visual style.",
+  "pricing": "Credit-based plans",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/vifum-image-to-image.png",
+  "directoryPublishedAt": "2026-12-25T04:34:34.488Z",
+  "pros": [
+    "Reference image editing"
+  ],
+  "cons": [
+    "Fine details can change"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "done-for-you-insurance-crm",
   "name": "Done-for-You Insurance CRM and Marketing",
   "websiteUrl": "https://launchautomation.ai/dfy",
@@ -9469,13 +10025,13 @@ export const SUBMITTED_TOOLS: Tool[] = [
   "websiteUrl": "https://takedictation.com/",
   "category": "Audio",
   "tagline": "Dictate at the cursor on Mac with on-device transcription and rule-based cleanup",
-  "description": "Take Dictation turns English speech into text at the cursor on Apple silicon Macs running macOS 26 or later. Its cleanup uses fixed rules rather than generative rewriting. The provider states that dictation audio and transcripts stay on the device. A 14-day trial is available, followed by a one-time household licence; organization licensing is quoted separately.",
-  "pricing": "14-day trial; one-time household licence advertised at $29 through December 31, 2026, then $39; organization pricing on request",
+  "description": "Take Dictation transcribes spoken English at the cursor on Apple silicon Macs running macOS 26 or later. It processes speech on the device and applies rule-based cleanup. Try the full app for 14 days without a payment card.",
+  "pricing": "$9 per month for one Mac. Lifetime license for up to three Macs: $29 through December 31, 2026, $39 from January 1 and $49 from February 1, 2027 (Pacific time).",
   "pricingType": "paid",
   "pros": [
-    "On-device dictation according to the provider",
-    "One-time household licence",
-    "Cursor insertion with configurable talk key"
+    "On-device English dictation",
+    "Lifetime option for up to three Macs",
+    "Configurable talk key"
   ],
   "cons": [
     "Apple silicon and macOS 26 or later required",
@@ -9493,28 +10049,26 @@ export const SUBMITTED_TOOLS: Tool[] = [
 {
   "slug": "overdrive-lab",
   "name": "Overdrive Lab",
-  "websiteUrl": "https://overdrivelab.com/",
+  "websiteUrl": "https://overdrivelab.com/agents",
   "category": "Marketing",
-  "tagline": "Research, draft and review brand content with software agents — founding beta waitlist",
-  "description": "Overdrive Lab combines brand research, content drafting, review and scheduled publishing through software agents. Saved brand context and feedback can inform later drafts, while the user approves content before publication. Access is through a selective Founding Beta waitlist, not immediate public signup. Public pricing has not been announced; accepted applicants receive usage-cost details before joining. Automatic performance-based optimization is not part of the advertised beta.",
-  "pricing": "Selective Founding Beta waitlist; public pricing not announced; any usage costs disclosed to accepted applicants before joining",
+  "tagline": "Draft and schedule approved brand posts from a connected AI app",
+  "description": "Overdrive Lab Agent connects compatible AI apps to a hosted MCP server. Teams can draft brand posts, review the copy and schedule approved content for supported accounts. The full workspace remains a separate private beta by application.",
+  "pricing": "$24.99 per brand per month after a seven-day trial. A payment card is required.",
   "pricingType": "paid",
   "pros": [
-    "Brand context and review in one workflow",
-    "Human approval before connected publishing",
-    "Saved feedback for later drafts"
+    "Review before scheduling",
+    "Works with compatible AI apps"
   ],
   "cons": [
-    "Access requires beta acceptance",
-    "Pricing is not public",
-    "Generated content still needs factual review"
+    "Trial requires a card",
+    "Full workspace requires a separate application"
   ],
   "logo": "#6366f1",
   "logoInitials": "Ov",
   "logoUrl": "/tool-logos/overdrive-lab.png",
   "rating": null,
   "featured": false,
-  "affiliateUrl": "https://overdrivelab.com/",
+  "affiliateUrl": "https://overdrivelab.com/agents",
   "alternatives": []
 },
 {

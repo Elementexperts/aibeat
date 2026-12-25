@@ -895,7 +895,7 @@
     "logoUrl": "/tool-logos/ai-health-export.png",
     "name": "AI Health Export",
     "tagline": "Export Apple Health metrics to CSV and analyze health trends with AI chat",
-    "description": "AI Health Export is an application that converts Apple Health data into AI-ready CSV files and provides conversational analysis. It supports up to 172 metrics, including activity, sleep, cardiovascular data, and connected medical records. Users can chat directly within the app using integrated AI or export structured data files to tools such as ChatGPT, Claude, and spreadsheets.",
+    "description": "AI Health Export saves Apple Health data as CSV on iPhone and iPad running iOS or iPadOS 17 or later. Basic exports the last seven days of up to 20 metrics. Optional AI Health Chat requires separate consent.",
     "category": "Productivity",
     "pricing": "Free tier available; Lifetime Export is a one-time purchase of $14.99; AI Health Chat subscription is $14.99/month or $149.99/year with a 7-day free trial.",
     "pricingType": "freemium",
