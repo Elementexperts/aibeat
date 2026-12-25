@@ -1425,5 +1425,57 @@
     "logoInitials": "A",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-20T09:54:55.651Z"
+  },
+  {
+    "slug": "privaspot",
+    "name": "Privaspot",
+    "tagline": "Connect AI assistants to search event venues across France.",
+    "description": "Privaspot is an MCP connector that enables AI assistants like Claude and ChatGPT to search a venue directory across mainland France and Corsica. Users can prompt their assistant to find restaurants, bars, and reception halls based on criteria such as party size, city, occasion, and accessibility without creating an account.",
+    "category": "AI Agents",
+    "pricing": "Free to use with no account or password required.",
+    "pricingType": "free",
+    "pros": [
+      "Connects directly with Claude and ChatGPT via an MCP endpoint",
+      "Requires no Privaspot account or password to access directory data",
+      "Filters venues by guest capacity, location, and accessibility criteria"
+    ],
+    "cons": [
+      "Does not handle direct booking, payments, or real-time availability checks",
+      "Coverage is restricted to mainland France and Corsica"
+    ],
+    "websiteUrl": "https://privaspot.com/assistant-ia",
+    "affiliateUrl": "https://privaspot.com/assistant-ia",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "P",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-25T11:19:21.879Z"
+  },
+  {
+    "slug": "digicam-effect",
+    "name": "Digicam Effect",
+    "tagline": "Apply vintage 2000s CCD digital camera effects and date stamps to photos directly in your browser.",
+    "description": "Digicam Filter is a browser-based photo styling tool that recreates the color, grain, and contrast of early 2000s compact digital cameras. It features presets including CCD Cool, Y2K Flash, Disposable, iPhone 4, Night Flash, and Cybershot, with manual controls for exposure, temperature, contrast, saturation, date stamps, and LCD frames. All image adjustments are processed locally in the browser without watermarks or account sign-ups.",
+    "category": "Design",
+    "pricing": "Free with no watermark or account registration required for all presets and downloads up to 4,096 pixels.",
+    "pricingType": "free",
+    "pros": [
+      "Processes photos entirely within the browser without uploading files to a remote server",
+      "Completely free to use with no accounts or watermarks on downloaded JPEGs",
+      "Supports customizable settings including date stamps, LCD frames, strength, and color controls"
+    ],
+    "cons": [
+      "Limited to JPEG, PNG, and WebP inputs up to 12 MB (HEIC requires manual conversion first)",
+      "Output is limited to a maximum long edge of 4,096 pixels"
+    ],
+    "websiteUrl": "https://digicameffect.com/",
+    "affiliateUrl": "https://digicameffect.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "DE",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-25T11:19:21.879Z"
   }
 ]
