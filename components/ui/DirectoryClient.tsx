@@ -33,8 +33,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
     if (searchInput.current) searchInput.current.value = q
   }, [q, category, pricing])
   const rankedTools = useMemo(() => getPopularTools(), [])
-  const ranks = useMemo(() => new Map(rankedTools.filter(tool => tool.listingType !== 'website').map((tool, i) => [tool.slug, i + 1])), [rankedTools])
-  const categories = useMemo(() => [ALL, ...Array.from(new Set(rankedTools.map(t => t.category)))], [rankedTools])
+  const categories = useMemo(() => Array.from(new Set(rankedTools.map(t => t.category))).sort((a, b) => a.localeCompare(b)), [rankedTools])
   useEffect(() => {
     let frame: number | undefined
     function restoreHistory(event: PageTransitionEvent | PopStateEvent) {
@@ -43,7 +42,7 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
       // A restored document may retain a typed draft after its URL changes.
       // Run after browser history restoration, without remounting or losing focus.
       frame = requestAnimationFrame(() => {
-        const restored = parseDirectoryFilters(new URLSearchParams(window.location.search), categories.filter(cat => cat !== ALL))
+        const restored = parseDirectoryFilters(new URLSearchParams(window.location.search), categories)
         setSearch(restored.q)
         if (searchInput.current) searchInput.current.value = restored.q
       })
@@ -57,14 +56,12 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
     }
   }, [categories])
   const filtered = useMemo(() => filterDirectoryTools(rankedTools, { q, category, pricing }), [rankedTools, q, category, pricing])
-  const activeCategory = category || ALL
   const activePricing = pricing ? pricing[0].toUpperCase() + pricing.slice(1) : ALL
   const isFiltering = Boolean(q || category || pricing)
 
   function commit(next: DirectoryFilters, interaction: 'search' | 'filter' = 'filter') {
-    const labels = categories.filter(cat => cat !== ALL)
-    const normalized = parseDirectoryFilters(next, labels)
-    const navigation = directoryNavigation(window.location.href, normalized, labels)
+    const normalized = parseDirectoryFilters(next, categories)
+    const navigation = directoryNavigation(window.location.href, normalized, categories)
     if (navigation) {
       router[navigation.method](navigation.href, { scroll: false })
       const source = 'directory'
@@ -134,47 +131,36 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
         </div>
       </form>
 
-      {/* FILTER ROWS */}
-      <div className="border-b border-border">
-        {/* Category filter */}
-        <div id="directory-categories" role="group" aria-label="Category" className="flex items-center overflow-x-auto border-b border-border">
-          <span className="font-mono text-[10px] text-ink-4 px-4 py-2.5 shrink-0 border-r border-border">Category:</span>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              disabled={!interactive}
-              aria-pressed={activeCategory === cat}
-              onClick={() => commit({ q, category: cat === ALL ? '' : cat, pricing })}
-              className={`font-mono text-[10px] px-4 py-2.5 border-r border-border whitespace-nowrap transition-colors shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-red focus-visible:-outline-offset-2 ${
-                activeCategory === cat
-                  ? 'bg-ink text-white'
-                  : 'text-ink-3 hover:bg-paper-2 hover:text-ink'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+      <div className="grid gap-4 border-b border-border px-6 py-4 sm:grid-cols-2">
+        <div id="directory-categories" className="min-w-0">
+          <label htmlFor="directory-category" className="mb-2 block text-sm font-medium text-ink-2">Category</label>
+          <select
+            id="directory-category"
+            value={category}
+            disabled={!interactive}
+            onChange={event => commit({ q, category: event.currentTarget.value, pricing })}
+            className="min-h-[44px] w-full rounded-md border border-border bg-paper px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-red"
+          >
+            <option value="">All categories</option>
+            {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+          </select>
         </div>
-        {/* Pricing filter */}
-        <div role="group" aria-label="Pricing" className="flex items-center overflow-x-auto">
-          <span className="font-mono text-[10px] text-ink-4 px-4 py-2.5 shrink-0 border-r border-border">Pricing:</span>
-          {PRICING_OPTIONS.map((opt) => (
-            <button
-              key={opt}
-              type="button"
-              disabled={!interactive}
-              aria-pressed={activePricing === opt}
-              onClick={() => commit({ q, category, pricing: opt === ALL ? '' : opt.toLowerCase() as DirectoryFilters['pricing'] })}
-              className={`font-mono text-[10px] px-4 py-2.5 border-r border-border whitespace-nowrap transition-colors shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-red focus-visible:-outline-offset-2 ${
-                activePricing === opt
-                  ? 'bg-ink text-white'
-                  : 'text-ink-3 hover:bg-paper-2 hover:text-ink'
-              }`}
-            >
-              {opt}
-            </button>
-          ))}
+        <div role="group" aria-labelledby="directory-pricing-label" className="min-w-0">
+          <p id="directory-pricing-label" className="mb-2 text-sm font-medium text-ink-2">Pricing</p>
+          <div className="flex flex-wrap gap-2">
+            {PRICING_OPTIONS.map(opt => (
+              <button
+                key={opt}
+                type="button"
+                disabled={!interactive}
+                aria-pressed={activePricing === opt}
+                onClick={() => commit({ q, category, pricing: opt === ALL ? '' : opt.toLowerCase() as DirectoryFilters['pricing'] })}
+                className={`min-h-[44px] rounded-md border border-border px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-beat-red ${activePricing === opt ? 'bg-ink text-white' : 'text-ink-3 hover:bg-paper-2 hover:text-ink'}`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -193,9 +179,6 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
       {isFiltering ? (
         /* FLAT FILTERED LIST */
         <div>
-          <div className="px-6 pt-4 pb-2">
-            <div className="section-label">{filtered.length} result{filtered.length !== 1 ? 's' : ''}</div>
-          </div>
           {filtered.length === 0 ? (
             <div className="px-6 py-12 text-center">
               <p className="text-sm text-ink-3">No tools match your filters.</p>
@@ -209,9 +192,9 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {filtered.map((tool, i) => (
-                <ToolCard key={tool.slug} tool={tool} i={i} rank={ranks.get(tool.slug)} />
+                <ToolCard key={tool.slug} tool={tool} i={i} />
               ))}
             </div>
           )}
@@ -225,9 +208,9 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
               <div className="section-label">{cat}</div>
               <span className="font-mono text-[10px] text-ink-4">{tools.length} {tools.every(tool => tool.listingType === 'website') ? (tools.length === 1 ? 'website' : 'websites') : (tools.length === 1 ? 'tool' : 'tools')}</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {tools.map((tool, i) => (
-                <ToolCard key={tool.slug} tool={tool} i={i} rank={ranks.get(tool.slug)} />
+                <ToolCard key={tool.slug} tool={tool} i={i} />
               ))}
             </div>
           </div>
@@ -252,10 +235,10 @@ export default function DirectoryClient({ initialFilters }: { initialFilters: Di
   )
 }
 
-function ToolCard({ tool, i, rank }: { tool: typeof TOOLS[number]; i: number; rank: number | undefined }) {
+function ToolCard({ tool, i }: { tool: typeof TOOLS[number]; i: number }) {
   const isWebsite = tool.listingType === 'website'
   return (
-    <article className={`min-w-0 p-4 border-b border-border ${i % 4 !== 3 ? 'md:border-r' : ''}`}>
+    <article className={`min-w-0 p-5 border-b border-border ${i % 4 !== 3 ? 'lg:border-r' : ''}`}>
       <Link
         href={`/tools/${tool.slug}`}
         data-directory-tool={tool.slug}
@@ -266,7 +249,7 @@ function ToolCard({ tool, i, rank }: { tool: typeof TOOLS[number]; i: number; ra
           <div aria-hidden="true" className="shrink-0">
             <ToolLogo tool={tool} className="w-9 h-9 rounded-md text-sm" />
           </div>
-          <span className="shrink-0 font-mono text-xs text-ink-3">{isWebsite ? 'Website' : `#${rank}`}</span>
+          {isWebsite && <span className="shrink-0 font-mono text-xs text-ink-3">Website</span>}
         </div>
         <h2 className="min-w-0 break-words text-base font-semibold leading-snug text-ink mb-0.5">{tool.name}</h2>
         <div className="min-w-0 break-words font-mono text-xs text-ink-3 uppercase tracking-wide mb-1.5">{tool.category}</div>
