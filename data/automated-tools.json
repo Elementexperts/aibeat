@@ -1477,5 +1477,31 @@
     "logoInitials": "DE",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-25T11:19:21.879Z"
+  },
+  {
+    "slug": "pngmaker",
+    "name": "PNGMaker",
+    "tagline": "Create transparent PNGs, logos, and circle avatars locally in your browser without server uploads.",
+    "description": "PNG Maker is a browser-based image utility that converts photos, logos, text, and handwritten signatures into transparent PNGs. Using client-side WebGPU and WASM AI models, all background removal and edge adjustments run directly inside the user's browser without uploading files to external servers or adding watermarks.",
+    "category": "AI Image",
+    "pricing": "Free ($0 with unlimited exports and no signup required)",
+    "pricingType": "free",
+    "pros": [
+      "Runs 100% locally in the browser with zero server uploads",
+      "Provides full original resolution exports without watermarks or login walls",
+      "Features specialized processing modes for photos, logos, signatures, and text"
+    ],
+    "cons": [
+      "First use requires downloading and caching local AI model weights",
+      "Input file sizes are limited to 25 MB"
+    ],
+    "websiteUrl": "https://pngmaker.site/",
+    "affiliateUrl": "https://pngmaker.site/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "P",
+    "alternatives": [],
+    "directoryPublishedAt": "2026-12-26T10:48:54.227Z"
   }
 ]
