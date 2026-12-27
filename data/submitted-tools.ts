@@ -5,6 +5,56 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "ikram-khan-seo-tools",
+  "name": "Ikram Khan SEO Tools",
+  "websiteUrl": "https://marketingikram.pages.dev/tools/",
+  "affiliateUrl": "https://marketingikram.pages.dev/tools/",
+  "category": "SEO",
+  "listingType": "website",
+  "tagline": "Preview search results and build campaign links",
+  "description": "Ikram Khan SEO Tools brings together four browser utilities for previewing Google snippets, creating campaign links, generating local business schema and calculating search traffic growth.",
+  "pricing": "Free without registration",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "I",
+  "logoUrl": "/tool-logos/ikram-khan-seo-tools.png",
+  "directoryPublishedAt": "2026-12-27T08:04:11.881Z",
+  "pros": [
+    "Four utilities in one place"
+  ],
+  "cons": [
+    "Search previews can differ from live results"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "aiwizard",
+  "name": "aiwizard",
+  "websiteUrl": "https://www.aiwizard.ai/",
+  "affiliateUrl": "https://www.aiwizard.ai/",
+  "category": "Useful Websites",
+  "listingType": "website",
+  "tagline": "Find AI tools by category and compare pricing",
+  "description": "aiwizard organizes AI products by category with written overviews and pricing details. Founders can sign in to submit a product for inclusion in the directory.",
+  "pricing": "Free to browse",
+  "pricingType": "free",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/aiwizard.png",
+  "directoryPublishedAt": "2026-12-27T08:04:11.904Z",
+  "pros": [
+    "Product summaries include pricing"
+  ],
+  "cons": [
+    "Submissions require sign-in"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "glinno",
   "name": "Glinno",
   "websiteUrl": "https://glinno.app/",
