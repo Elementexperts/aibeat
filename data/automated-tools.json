@@ -1428,6 +1428,7 @@
   },
   {
     "slug": "privaspot",
+    "logoUrl": "/tool-logos/privaspot.png",
     "name": "Privaspot",
     "tagline": "Connect AI assistants to search event venues across France.",
     "description": "Privaspot is an MCP connector that enables AI assistants like Claude and ChatGPT to search a venue directory across mainland France and Corsica. Users can prompt their assistant to find restaurants, bars, and reception halls based on criteria such as party size, city, occasion, and accessibility without creating an account.",
@@ -1454,6 +1455,7 @@
   },
   {
     "slug": "digicam-effect",
+    "logoUrl": "/tool-logos/digicam-effect.png",
     "name": "Digicam Effect",
     "tagline": "Apply vintage 2000s CCD digital camera effects and date stamps to photos directly in your browser.",
     "description": "Digicam Filter is a browser-based photo styling tool that recreates the color, grain, and contrast of early 2000s compact digital cameras. It features presets including CCD Cool, Y2K Flash, Disposable, iPhone 4, Night Flash, and Cybershot, with manual controls for exposure, temperature, contrast, saturation, date stamps, and LCD frames. All image adjustments are processed locally in the browser without watermarks or account sign-ups.",
@@ -1480,6 +1482,7 @@
   },
   {
     "slug": "pngmaker",
+    "logoUrl": "/tool-logos/pngmaker.png",
     "name": "PNGMaker",
     "tagline": "Create transparent PNGs, logos, and circle avatars locally in your browser without server uploads.",
     "description": "PNG Maker is a browser-based image utility that converts photos, logos, text, and handwritten signatures into transparent PNGs. Using client-side WebGPU and WASM AI models, all background removal and edge adjustments run directly inside the user's browser without uploading files to external servers or adding watermarks.",
