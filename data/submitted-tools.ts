@@ -5,6 +5,102 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "face-lookup",
+  "name": "Face Lookup",
+  "websiteUrl": "https://facelookup.net/",
+  "affiliateUrl": "https://facelookup.net/",
+  "category": "AI Search",
+  "tagline": "Check where an authorized portrait appears online",
+  "description": "Face Lookup compares a portrait you have permission to use with public web images. Review possible matches and source links manually. A resemblance does not establish identity.",
+  "pricing": "Credit-based search. A signed-in search costs three credits even if no match is found.",
+  "pricingType": "paid",
+  "logo": "#6366f1",
+  "logoInitials": "F",
+  "logoUrl": "/tool-logos/face-lookup.png",
+  "directoryPublishedAt": "2026-12-27T13:19:23.087Z",
+  "pros": [
+    "Links to available sources"
+  ],
+  "cons": [
+    "Coverage varies and results can be wrong"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "abliterated-relay",
+  "name": "Abliterated Relay",
+  "websiteUrl": "https://abliteratedrelay.com/",
+  "affiliateUrl": "https://abliteratedrelay.com/",
+  "category": "Developer Tools",
+  "tagline": "Compare long prompts before submitting document queries",
+  "description": "Abliterated Relay offers a browser tool for comparing prompt text and exporting differences. Developers can submit document queries separately through a prepaid API.",
+  "pricing": "Free prompt comparison and TXT export. API access requires prepaid credit with a $30 minimum top-up.",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "A",
+  "logoUrl": "/tool-logos/abliterated-relay.png",
+  "directoryPublishedAt": "2026-12-27T13:19:23.120Z",
+  "pros": [
+    "Compare prompts without signing in"
+  ],
+  "cons": [
+    "Long inputs can increase query costs"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "uncensored-relay",
+  "name": "Uncensored Relay",
+  "websiteUrl": "https://uncensoredrelay.com/",
+  "affiliateUrl": "https://uncensoredrelay.com/",
+  "category": "Developer Tools",
+  "tagline": "Prepare chat requests and estimate token costs",
+  "description": "Uncensored Relay helps developers build chat requests in JSON, set reply limits and estimate costs. Its paid API supports looking up charges by request ID.",
+  "pricing": "Free browser JSON builder. API access requires prepaid credit with a $30 minimum top-up.",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "U",
+  "logoUrl": "/tool-logos/uncensored-relay.png",
+  "directoryPublishedAt": "2026-12-27T13:19:23.122Z",
+  "pros": [
+    "Export chat JSON without an account"
+  ],
+  "cons": [
+    "Estimated costs depend on actual token usage"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
+  "slug": "heretic-relay",
+  "name": "Heretic Relay",
+  "websiteUrl": "https://hereticrelay.com/",
+  "affiliateUrl": "https://hereticrelay.com/",
+  "category": "Developer Tools",
+  "tagline": "Compare the cost of agent tasks across retries",
+  "description": "Heretic Relay groups API calls under a task ID so developers can track the cost of repeated attempts. A browser calculator compares batches and exports results as CSV.",
+  "pricing": "Free batch comparisons and CSV export. API access requires prepaid credit with a $30 minimum top-up.",
+  "pricingType": "freemium",
+  "logo": "#6366f1",
+  "logoInitials": "H",
+  "logoUrl": "/tool-logos/heretic-relay.png",
+  "directoryPublishedAt": "2026-12-27T13:19:23.123Z",
+  "pros": [
+    "Groups retries for cost review"
+  ],
+  "cons": [
+    "Individual attempts can incur separate charges"
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "ikram-khan-seo-tools",
   "name": "Ikram Khan SEO Tools",
   "websiteUrl": "https://marketingikram.pages.dev/tools/",
