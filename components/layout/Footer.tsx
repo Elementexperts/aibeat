@@ -48,6 +48,14 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://saascity.io',
+    label: 'Featured on SaaSCity',
+    src: 'https://saascity.io/badges/featured-dark.svg',
+    width: 150,
+    height: 54,
+    tone: 'dark',
+  },
+  {
     href: 'https://auraplusplus.com/projects/aibeat',
     label: 'Featured on Aura++',
     title: 'View this project on Aura++',
