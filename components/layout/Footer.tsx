@@ -48,6 +48,14 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://www.scrolllaunch.com/products/aibeat?ref=badge',
+    label: 'Featured on ScrollLaunch',
+    src: 'https://www.scrolllaunch.com/api/badge/aibeat',
+    width: 188,
+    height: 48,
+    tone: 'light',
+  },
+  {
     href: 'https://saascity.io',
     label: 'Featured on SaaSCity',
     src: 'https://saascity.io/badges/featured-dark.svg',
