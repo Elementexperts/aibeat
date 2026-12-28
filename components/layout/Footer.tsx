@@ -48,6 +48,15 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://submitaitools.org/aibeat-dev/',
+    label: 'aibeat.dev',
+    ariaLabel: 'View AIBeat on Submit AI Tools',
+    src: 'https://submitaitools.org/static_submitaitools/images/submitaitools.png',
+    width: 200,
+    height: 60,
+    tone: 'dark',
+  },
+  {
     href: 'https://startupfa.me/s/aibeat?utm_source=www.aibeat.dev',
     label: 'AIBeat - Featured on Startup Fame',
     src: 'https://startupfa.me/badges/featured-badge.webp',
