@@ -48,6 +48,14 @@ const FOOTER_GROUPS = [
 
 const FEATURED_BADGES = [
   {
+    href: 'https://startupfa.me/s/aibeat?utm_source=www.aibeat.dev',
+    label: 'AIBeat - Featured on Startup Fame',
+    src: 'https://startupfa.me/badges/featured-badge.webp',
+    width: 171,
+    height: 54,
+    tone: 'light',
+  },
+  {
     href: 'https://www.scrolllaunch.com/products/aibeat?ref=badge',
     label: 'Featured on ScrollLaunch',
     src: 'https://www.scrolllaunch.com/api/badge/aibeat',
