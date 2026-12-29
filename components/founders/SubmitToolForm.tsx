@@ -231,9 +231,14 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
     }
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (previewOnly || step !== STEPS.length - 1 || saveInFlight.current || !currentStepValid()) return
+    void saveSubmission(selectedPlan)
+  }
+
+  async function saveSubmission(plan: typeof selectedPlan) {
+    if (previewOnly || step !== STEPS.length - 1 || saveInFlight.current || filling) return
+    if (plan.verificationRequired && !currentStepValid()) return
     saveInFlight.current = true
     setError(null)
     setLoading(true)
@@ -242,17 +247,17 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
       const res = await fetch('/api/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, selectedPlan: selectedPlan.id, type: selectedPlan.id, description: buildSubmissionDescription(form.shortDescription, form.description) }),
+        body: JSON.stringify({ ...form, selectedPlan: plan.id, type: plan.id, verificationPageUrl: plan.verificationRequired ? form.verificationPageUrl : '', description: buildSubmissionDescription(form.shortDescription, form.description) }),
       })
       const data = await res.json()
       if (!res.ok) {
-        if (freeRequiresVerification && res.status === 422) setVerification({ ok: false, status: 'failed' })
+        if (plan.verificationRequired && res.status === 422) setVerification({ ok: false, status: 'failed' })
         setError(data?.error || 'Could not submit right now. Please try again.')
         return
       }
       const saved = {
-        paid: selectedPlan.billingType === 'one_time',
-        planId: selectedPlan.id,
+        paid: plan.billingType === 'one_time',
+        planId: plan.id,
         form,
         submissionId: typeof data?.submissionId === 'string' ? data.submissionId : '',
       }
@@ -409,8 +414,22 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
 
           {freeRequiresVerification && (
             <div className="rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-5">
+              <div className="mb-5 flex flex-col items-start gap-3 border-b border-cyan-200/20 pb-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="font-semibold text-white">Prefer to skip the backlink?</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-300">Simple Placement includes a standard listing without a verification badge. We’ll save your details and open Stripe for a one-time payment.</p>
+                </div>
+                <button
+                  type="button"
+                  disabled={previewOnly || loading || verifying || filling}
+                  onClick={() => void saveSubmission(getSubmissionPlan('simple'))}
+                  className="shrink-0 rounded-2xl border border-cyan-300/50 bg-cyan-300/10 px-4 py-3 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200 disabled:opacity-50"
+                >
+                  Skip badge &amp; pay ${getSubmissionPlan('simple').priceAmount}
+                </button>
+              </div>
               <ShieldCheck className="h-5 w-5 text-cyan-100" />
-              <h3 className="mt-4 text-xl font-black text-white">Verify your backlink to submit</h3>
+              <h3 className="mt-4 text-xl font-black text-white">Verify your backlink for a free listing</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">
                 Add one of these links to a public HTTPS page on your product website. Choose the matching method, paste the page URL and verify it before submitting. We check the page HTML again when you submit.
               </p>

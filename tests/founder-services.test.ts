@@ -137,6 +137,15 @@ test('the Stripe handoff uses the saved submission and correct tier without resa
   await assert.rejects(getSpotlightCheckoutUrl({ ...product, planId: 'simple' }, async () => Response.json({ error: 'Checkout is temporarily unavailable.' }, { status: 503 })), /temporarily unavailable/)
 })
 
+test('review offers a separate one-time Simple checkout without bypassing free verification', () => {
+  const form = readFileSync('components/founders/SubmitToolForm.tsx', 'utf8')
+  assert.equal(getSubmissionPlan('simple').priceAmount, 4.99)
+  assert.match(form, /type="button"\s+disabled=\{previewOnly \|\| loading \|\| verifying \|\| filling\}\s+onClick=\{\(\) => void saveSubmission\(getSubmissionPlan\('simple'\)\)/)
+  assert.ok(form.includes('plan.verificationRequired && !currentStepValid()'))
+  assert.ok(form.includes('...form, selectedPlan: plan.id, type: plan.id'))
+  assert.ok(form.includes('planId: plan.id'))
+})
+
 test('free submissions require a verified link in the form and on the server', () => {
   const form = readFileSync('components/founders/SubmitToolForm.tsx', 'utf8')
   const submitRoute = readFileSync('app/api/submit/route.ts', 'utf8')
