@@ -33,14 +33,7 @@ export function getPublicFormRecipients(kind: PublicFormKind, env: Record<string
   return Array.from(new Set(['hello@aibeat.dev', ...configured]))
 }
 
-export async function sendPublicFormNotification(input: {
-  kind: PublicFormKind
-  email?: string
-  payload: Record<string, unknown>
-  submissionId: string
-  fetchImpl?: typeof fetch
-}) {
-  const fetchImpl = input.fetchImpl ?? fetch
+export async function formGmailToken(fetchImpl: typeof fetch) {
   const clientId = process.env.GMAIL_CLIENT_ID?.trim()
   const clientSecret = process.env.GMAIL_CLIENT_SECRET?.trim()
   const refreshToken = process.env.GMAIL_REFRESH_TOKEN?.trim()
@@ -55,6 +48,18 @@ export async function sendPublicFormNotification(input: {
   if (!tokenResponse.ok) throw new Error(`Gmail OAuth refresh failed (${tokenResponse.status}).`)
   const token = await tokenResponse.json() as { access_token?: string }
   if (!token.access_token) throw new Error('Gmail OAuth refresh did not return an access token.')
+  return token.access_token
+}
+
+export async function sendPublicFormNotification(input: {
+  kind: PublicFormKind
+  email?: string
+  payload: Record<string, unknown>
+  submissionId: string
+  fetchImpl?: typeof fetch
+}) {
+  const fetchImpl = input.fetchImpl ?? fetch
+  const accessToken = await formGmailToken(fetchImpl)
   const from = process.env[FROM_VARIABLES[input.kind]]?.trim()
     || process.env.SUBMISSION_FROM_EMAIL?.trim()
     || 'AIBeat <hello@aibeat.dev>'
@@ -73,7 +78,7 @@ export async function sendPublicFormNotification(input: {
   ].join('\r\n')
   const response = await deliverEmail('internal-form-notification', getPublicFormRecipients(input.kind), () => fetchImpl('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token.access_token}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ raw: Buffer.from(mime, 'utf8').toString('base64url') }),
     signal: AbortSignal.timeout(10_000),
   }))

@@ -1,3 +1,4 @@
+import { immediateReceiptsEnabled, sendToolReceipt } from './tool-receipt'
 import { verificationServiceKey } from './verified-listings'
 import { EmailSuppressionService } from './email-suppression'
 import { sendPublicFormNotification } from './public-form-email'
@@ -13,6 +14,8 @@ export async function recordPublicFormSubmission(input: {
   onNotificationResult?: (status: 'sent' | 'failed') => void
   fetchImpl?: typeof fetch
 }) {
+  const immediate = input.kind === 'tool_submission' && input.email && immediateReceiptsEnabled()
+  if (immediate) input = { ...input, payload: { ...input.payload, receiptDelivery: 'immediate' } }
   let result: string | null
   if (input.kind === 'unsubscribe') {
     result = await new EmailSuppressionService({ fetchImpl: input.fetchImpl }).unsubscribe(input.email || '', input.payload)
@@ -41,6 +44,9 @@ export async function recordPublicFormSubmission(input: {
     result = await response.json() as string | null
     if (!result) throw new Error('Supabase form storage did not return a submission ID.')
   }
+  const receipt = immediate && result
+    ? sendToolReceipt(result, input).catch(() => console.error('Tool receipt needs review', { submissionId: result }))
+    : undefined
   try {
     const messageId = await sendPublicFormNotification({ ...input, submissionId: result })
     console.info('Public form notification accepted by Gmail:', { submissionId: result, messageId })
@@ -49,6 +55,8 @@ export async function recordPublicFormSubmission(input: {
     input.onNotificationResult?.('failed')
     if (input.notificationFailure !== 'log') throw error
     console.error('Stored public form notification failed:', { submissionId: result, message: error instanceof Error ? error.message : 'Unknown error' })
+  } finally {
+    await receipt
   }
   return result
 }
