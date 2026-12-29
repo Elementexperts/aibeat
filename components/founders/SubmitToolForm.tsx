@@ -373,7 +373,8 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
             <FormInput label="Launch date" type="date" value={form.launchDate} onChange={(value) => set('launchDate', value)} />
           </div>
           <FormTextarea label="More details (optional)" value={form.description} onChange={(value) => set('description', value)} placeholder="Who is it for? What workflow does it improve? What makes it different?" />
-          <FormInput label="Logo URL (optional)" type="url" value={form.logoUrl} onChange={(value) => set('logoUrl', value)} placeholder="https://..." />
+          <FormInput label="Logo URL (optional for manual review)" type="url" value={form.logoUrl} onChange={(value) => set('logoUrl', value)} placeholder="https://..." />
+          {freeRequiresVerification && <p className="text-sm text-slate-300">For hourly automated review, provide a direct HTTPS link to a PNG, JPG or WebP logo (up to 2 MB) and verify a visual badge in the Review step.</p>}
         </div>
       )}
 

@@ -99,11 +99,12 @@ test('submission rechecks live HTML before writing with server credentials', asy
     assert.equal(new Headers(init?.headers).get('apikey'), 'server-test')
     const payload = JSON.parse(String(init?.body)).submission_payload
     assert.equal(payload.verificationStatus, 'Verified')
+    assert.equal(payload.logoUrl, 'https://example.org/logo.png')
     stored.push(payload.verificationMethod)
     return Response.json('stored')
   }
   for (const verificationMethod of ['badge', 'text']) {
-    const input = { verificationMethod, verificationPageUrl: 'https://example.org/' }
+    const input = { verificationMethod, logoUrl: 'https://example.org/logo.png', verificationPageUrl: 'https://example.org/' }
     html = '<a href="https://www.aibeat.dev">' + (verificationMethod === 'badge'
       ? '<img src="https://www.aibeat.dev/badges/discover-aibeat.svg">' : 'Discover AIBeat') + '</a>'
     assert.equal((await submit(input)).status, 200)

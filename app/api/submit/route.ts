@@ -11,6 +11,7 @@ type SubmitPayload = {
   type?: string
   name?: string
   url?: string
+  logoUrl?: string
   shortDescription?: string
   category?: string
   description?: string
@@ -95,7 +96,7 @@ export async function POST(req: NextRequest) {
     const submissionId = await recordPublicFormSubmission({
       kind: 'tool_submission', email,
       notificationFailure: 'log',
-      payload: { type, name, url, category, description, email, selectedPlan, verificationPageUrl, verificationMethod, verificationStatus },
+      payload: { type, name, url, logoUrl: clean(body.logoUrl), category, description, email, selectedPlan, verificationPageUrl, verificationMethod, verificationStatus },
     })
     return NextResponse.json({ success: true, submissionId })
   } catch (err) {
