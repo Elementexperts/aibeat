@@ -1,3 +1,4 @@
+import { render } from '../templates/submission-replies/render.cjs'
 import { createHash } from 'node:crypto'
 import type { Tool } from './data'
 import { productIdentity } from './automated-tool-catalog'
@@ -5,7 +6,7 @@ import { SourceFetcher } from '../scripts/news-quality/sources'
 import { decode, documentLinks } from '../scripts/news-quality/documents'
 import { buildGenericMimeMessage, type GmailDraftConfig, validateWeeklyReviewRecipient } from './gmail-newsletter-draft'
 
-export type Submission = { id: string; email: string; status: string; created_at: string; payload: Record<string, unknown> }
+export type Submission = { backlink_verified_at?: string | null; id: string; email: string; status: string; created_at: string; payload: Record<string, unknown> }
 export type State = { product_key: string; submission_ids: string[]; fingerprint: string; phase: 'held' | 'prepared' | 'drafting' | 'complete' | 'existing'; tool: Tool | null; reason: string | null; gmail_draft_id?: string | null }
 export type Group = { key: string; fingerprint: string; rows: Submission[] }
 export const hash = (value: string) => createHash('sha256').update(value).digest('hex')
@@ -50,7 +51,7 @@ export class SubmissionStore {
   async rows(): Promise<Submission[]> {
     const result: Submission[] = []
     for (let offset = 0; ; offset += 500) {
-      const rows = await (await this.request(`public_form_submissions?kind=eq.tool_submission&status=in.(NEW,IN_REVIEW)&select=id,email,payload,status,created_at,backlink_verified_at&order=created_at.desc,id.asc&limit=500&offset=${offset}`)).json() as (Submission & { backlink_verified_at?: string })[]
+      const rows = await (await this.request(`public_form_submissions?kind=eq.tool_submission&status=in.(NEW,IN_REVIEW)&select=id,email,payload,status,created_at,backlink_verified_at&order=created_at.desc,id.asc&limit=500&offset=${offset}`)).json() as Submission[]
       // Historical free submissions without server evidence stay in manual review.
       result.push(...rows.filter(row => row.payload.type !== 'free' || row.backlink_verified_at))
       if (rows.length < 500) return result
@@ -174,8 +175,18 @@ export class SubmissionDrafts {
   async create(key: string, to: string, tool: Tool) {
     validateWeeklyReviewRecipient(to)
     const url = `https://www.aibeat.dev/tools/${tool.slug}`
-    const plainText = `Hi ${tool.name} team,\n\nThank you for submitting ${tool.name} to AIBeat. Your free directory listing is now live:\n${url}\n\n${tool.tagline}.\n\nPlease take a look and reply if any product details need correcting. If you would like to share the listing with your audience, you're welcome to use the link above.\n\nBest,\nNomoz\nAIBeat`
-    const raw = buildGenericMimeMessage({ to, subject: `${tool.name} is now listed on AIBeat`, key: `aibeat-submission-${key}`, plainText, html: plainText.split('\n\n').map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('') }, this.config)
+    if (tool.logoUrl !== `/automated-logos/${tool.slug}.webp`) throw Error('A verified listing logo is required')
+    const { subject, html, text } = render({
+      status: 'PUBLISHED', mode: 'BRANDED', toolName: tool.name,
+      listingUrl: url, listingVerified: true,
+      logoUrl: `https://www.aibeat.dev${tool.logoUrl}`, logoVerified: true,
+      paragraphs: [
+        `Thank you for submitting ${tool.name}. Your listing is now live on AIBeat.`,
+        `We highlighted ${tool.name} with this description: \u201c${tool.tagline}\u201d`,
+        'Please reply if you\u2019d like us to update any listing details.',
+      ],
+    })
+    const raw = buildGenericMimeMessage({ to, subject, key: `aibeat-submission-${key}`, plainText: text, html }, this.config)
     const draft = await (await this.request('drafts', { method: 'POST', body: JSON.stringify({ message: { raw: Buffer.from(raw).toString('base64url') } }) })).json() as { id?: string }
     if (!draft.id) throw new Error('Gmail returned no draft ID')
     return draft.id

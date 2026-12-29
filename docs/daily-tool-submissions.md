@@ -1,10 +1,10 @@
-# Daily tool submissions
+# Hourly tool submissions
 
-GitHub Actions runs `daily-tool-submissions.yml` every day at 04:00 UTC (09:00 Tashkent). It does not need a local computer or Codex. GitHub can delay scheduled jobs; workflow_dispatch supports an immediate run, with dry-run enabled by default.
+GitHub Actions runs `daily-tool-submissions.yml` at minute 17 of every hour (UTC). It does not need a local computer or Codex. GitHub can delay scheduled jobs; workflow_dispatch supports an immediate run, with dry-run enabled by default.
 
-The worker reads NEW/IN_REVIEW tool submissions directly from Supabase, including backlog, and deduplicates product URLs. It reviews at most five new products per run using official website/pricing text and the existing Gemini credential. Only fetched public page text/URLs are sent to Gemini: no private form payloads, contact addresses, submission IDs or credentials are included in its prompt. Inaccessible sites and API failures remain retryable. Unclear products/pricing and paid-placement requests are held for attention; `retry_held` explicitly reconsiders these records.
+The worker reads NEW/IN_REVIEW tool submissions directly from Supabase, and deduplicates eligible product URLs. New automatic approvals require a free plan, server verification timestamp, verified visual badge, fresh badge check and a direct public HTTPS PNG/JPEG/WebP logo (no redirects, up to 2 MiB, minimum 16 pixels per side, at most 16 megapixels). Only the resized WebP enters the public repository. The worker checks the deployed logo before drafting. Missing logos, text-only links, paid requests and legacy unverified submissions remain for manual handling. Automatic eligibility never overrides editorial or duplicate checks. It reviews at most five new products per run using official website/pricing text and the existing Gemini credential. Only fetched public page text/URLs are sent to Gemini: no private form payloads, contact addresses, submission IDs or credentials are included in its prompt. Badge or logo validation failures are held until a changed submission or explicit retry_held run. Product evidence and review API failures remain retryable. Unclear products/pricing and paid-placement requests are held for attention; `retry_held` explicitly reconsiders these records.
 
-Approved listings are validated, unscored standard free directory entries in `data/automated-tools.json`. JSON data cannot execute generated code. Curated directory entries take precedence. The workflow tests and builds before committing only that JSON file to main. The existing Vercel Git integration deploys main; no `GITHUB_TOKEN`-triggered secondary Actions workflow is assumed.
+Approved listings are validated, unscored standard free directory entries in `data/automated-tools.json`. JSON data cannot execute generated code. Curated directory entries take precedence. The workflow tests and builds before committing the catalog and its new WebP files under public/automated-logos/ to main. The existing Vercel Git integration deploys main; no `GITHUB_TOKEN`-triggered secondary Actions workflow is assumed.
 
 The worker checks each production page's HTTP response, product title, canonical path and official product URL before creating its confirmation draft. Deployment delays defer confirmations; subsequent runs retry. Drafts go to the submission contact from hello@aibeat.dev. There is no send endpoint in this worker.
 
@@ -18,7 +18,7 @@ Repository secrets: `SUBMISSIONS_SUPABASE_KEY` (project service-role key), `GEMI
 
 Repository variable: `SUBMISSIONS_SUPABASE_URL` (https://PROJECT.supabase.co).
 
-Start with Actions → Daily Tool Submissions → Run workflow → dry_run=true. Check the run summary, then run with dry_run=false. The workflow must be present on main for its schedule to run. Disable the replaced Codex heartbeat after the hosted workflow is verified.
+Start with Actions → Hourly Tool Submissions → Run workflow → dry_run=true. Check the run summary, then run with dry_run=false. The workflow must be present on main for its schedule to run. Disable the replaced Codex heartbeat after the hosted workflow is verified.
 
 ## Operation
 

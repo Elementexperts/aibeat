@@ -1,18 +1,22 @@
-name: Daily Tool Submissions
+name: Hourly Tool Submissions
 
 on:
   pull_request:
     paths:
       - '.github/workflows/daily-tool-submissions.yml'
       - 'lib/submission-automation.ts'
+      - 'lib/submission-logo.ts'
+      - 'templates/submission-replies/render.cjs'
+      - 'lib/aibeat-link-verification.ts'
+      - 'app/api/submit/route.ts'
       - 'lib/automated-tool-catalog.ts'
       - 'lib/data.ts'
       - 'data/automated-tools.json'
       - 'scripts/process-tool-submissions.ts'
       - 'tests/submission-automation.test.ts'
   schedule:
-    # 09:00 Asia/Tashkent; GitHub may queue scheduled runs.
-    - cron: '0 4 * * *'
+    # At minute 17 of each hour, away from the top-of-hour rush.
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -90,6 +94,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- data/automated-tools.json
+          if [ -d public/automated-logos ]; then git add -- public/automated-logos; fi
           if ! git diff --cached --quiet; then
             git commit -m 'feat(directory): publish reviewed tool submissions'
             git pull --rebase origin main

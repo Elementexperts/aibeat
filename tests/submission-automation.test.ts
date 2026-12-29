@@ -1,7 +1,9 @@
+import sharp from 'sharp'
+import { eligibleForAutomation, prepareLogo } from '../lib/submission-logo'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { groupSubmissions, ensureDraft, isPublished, validateTool, type State, type Submission, reviewSubmission, fetchReviewWithRetry } from '../lib/submission-automation'
+import { SubmissionDrafts, groupSubmissions, ensureDraft, isPublished, validateTool, type State, type Submission, reviewSubmission, fetchReviewWithRetry } from '../lib/submission-automation'
 import { mergeToolCatalog, productIdentity } from '../lib/automated-tool-catalog'
 import { TOOLS, type Tool } from '../lib/data'
 
@@ -125,4 +127,71 @@ test('existing listing reconciliation requires production identity before comple
 test('Toolsvio homepage and tools index match its already featured listing', () => {
   assert.equal(productIdentity('https://www.toolsvio.online/'), productIdentity('https://www.toolsvio.online/tools'))
   assert.notEqual(productIdentity('https://www.toolsvio.online/tools/word-counter'), productIdentity('https://www.toolsvio.online/'))
+})
+
+test('hourly worker only groups eligible free visual badges, even for duplicate URLs', () => {
+  const eligible = badgeRow()
+  const excluded = [
+    { ...eligible, backlink_verified_at: null },
+    { ...eligible, status: 'COMPLETED' },
+    ...[{ type: 'simple' }, { type: 'featured' }, { type: 'spotlight_pro' }, { verificationMethod: 'text' },
+      { verificationStatus: 'Pending' }, { verificationPageUrl: '' }, { logoUrl: '' },
+      { logoUrl: 'http://example.com/logo.png' }, { logoUrl: 'https://127.0.0.1/logo.png' }]
+      .map(p => ({ ...eligible, payload: { ...eligible.payload, ...p } })),
+  ]
+  assert.deepEqual(groupSubmissions([eligible, ...excluded].filter(eligibleForAutomation))[0].rows, [eligible])
+  const workflow = readFileSync('.github/workflows/daily-tool-submissions.yml', 'utf8')
+  assert.ok(workflow.includes("cron: '17 * * * *'"))
+  assert.ok(workflow.includes('git add -- public/automated-logos'))
+})
+
+function badgeRow(): Submission {
+  return { ...row('1', 'https://example.com'), backlink_verified_at: '2026-12-29T00:00:00Z',
+    payload: { type: 'free', url: 'https://example.com', logoUrl: 'https://example.com/logo.png',
+      verificationMethod: 'badge', verificationStatus: 'Verified', verificationPageUrl: 'https://example.com/about' } }
+}
+
+test('rechecks badge before downloading and decodes only real logos', async () => {
+  const input = badgeRow()
+  const verify = async () => ({ ok: true, status: 'verified' as const, evidence: {
+    matchedHref: 'https://aibeat.dev', matchedBadgeSrc: 'https://aibeat.dev/badges/discover-aibeat.svg', checkedAt: '2026-12-29' } })
+  let downloads = 0
+  const download = async () => {
+    downloads++
+    return sharp({ create: { width: 512, height: 256, channels: 3, background: 'green' } }).png().toBuffer()
+  }
+  await assert.rejects(prepareLogo(input, async () => ({ ok: false, status: 'failed' }), download), /reconfirm/)
+  assert.equal(downloads, 0)
+  await assert.rejects(prepareLogo(input, verify, async () => Buffer.from('<html>')), /Unsupported/)
+  const meta = await sharp(await prepareLogo(input, verify, download)).metadata()
+  assert.deepEqual([meta.format, meta.width, meta.height], ['webp', 256, 128])
+})
+
+test('Gmail receives an unsent branded publication draft with matching text and HTML', async () => {
+  let raw = ''
+  const drafts = new SubmissionDrafts({
+    clientId: 'mock', clientSecret: 'mock', refreshToken: 'mock', to: 'hello@example.com', fromEmail: 'hello@aibeat.dev',
+  }, async (url, init) => {
+    assert.equal(url, 'https://gmail.googleapis.com/gmail/v1/users/me/drafts')
+    assert.equal(init?.method, 'POST')
+    raw = Buffer.from(JSON.parse(String(init.body)).message.raw, 'base64url').toString()
+    return Response.json({ id: 'draft' })
+  })
+  await assert.rejects(drafts.create('key', 'hello@example.com', tool), /logo/)
+  assert.equal(raw, '')
+  await drafts.create('key', 'hello@example.com', { ...tool, name: 'Example & Co', logoUrl: '/automated-logos/example.webp' })
+  assert.ok(raw.includes('X-AIBeat-Newsletter-Key: aibeat-submission-key'))
+  const parts = raw.split('Content-Transfer-Encoding: base64\r\n\r\n').slice(1)
+    .map(part => Buffer.from(part.split('\r\n--')[0], 'base64').toString())
+  assert.equal(parts.length, 2)
+  for (const body of parts) {
+    assert.ok(body.includes('https://www.aibeat.dev/tools/example'))
+    assert.ok(body.includes(tool.tagline))
+    assert.ok(body.includes('Nomoz'))
+    assert.doesNotMatch(body, /upgrade|discount|enhanced placement/i)
+  }
+  assert.ok(parts[0].includes('Thank you for submitting Example & Co.'))
+  for (const label of ['Example &amp; Co', 'PUBLISHED', 'Your tool is live', 'View your listing', 'max-width:580px', 'https://www.aibeat.dev/automated-logos/example.webp']) {
+    assert.ok(parts[1].includes(label), label)
+  }
 })

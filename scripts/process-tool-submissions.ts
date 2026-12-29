@@ -1,5 +1,6 @@
 import dotenv from 'dotenv'
-import { readFileSync, writeFileSync, appendFileSync } from 'node:fs'
+import { eligibleForAutomation, prepareLogo } from '../lib/submission-logo'
+import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs'
 import { TOOLS, type Tool } from '../lib/data'
 import { productIdentity } from '../lib/automated-tool-catalog'
 import { collectProductEvidence, reconcileExistingListing, ensureDraft, groupSubmissions, isPublished, reviewSubmission, SubmissionDrafts, SubmissionStore, validateTool, type State } from '../lib/submission-automation'
@@ -15,10 +16,21 @@ async function main() {
   if (dryRun && phase === 'drafts') throw new Error('Draft creation is not part of dry runs')
   const store = new SubmissionStore(process.env.SUBMISSIONS_SUPABASE_URL || '', process.env.SUBMISSIONS_SUPABASE_KEY || '')
   const [rows, states] = await Promise.all([store.rows(), store.states()])
-  const groups = groupSubmissions(rows)
+  // Filter before grouping, so a paid or unverified duplicate cannot inherit completion.
+  const eligible = rows.filter(eligibleForAutomation)
+  const groups = groupSubmissions(eligible)
+  if (phase === 'prepare') log(eligible.length + ' eligible rows; ' + (rows.length - eligible.length) + ' left for manual review')
   const byKey = new Map(states.map(s => [s.product_key, s]))
   const catalog = (JSON.parse(readFileSync('data/automated-tools.json', 'utf8')) as unknown[]).map(validateTool)
   const existingCatalogSlugs = new Set(catalog.map(({ slug }) => slug))
+  const logoPath = (tool: Tool) => '/automated-logos/' + tool.slug + '.webp'
+  function attachLogo(tool: Tool, bytes: Buffer) {
+    tool.logoUrl = logoPath(tool)
+    if (!dryRun) {
+      mkdirSync('public/automated-logos', { recursive: true })
+      writeFileSync('public' + tool.logoUrl, bytes)
+    }
+  }
   let failures = 0
   if (phase === 'prepare') {
     const limit = Number(process.env.SUBMISSIONS_MAX_REVIEWS || 5)
@@ -38,14 +50,24 @@ async function main() {
       }
       if (previous?.phase === 'prepared' || previous?.phase === 'drafting') {
         const tool = validateTool(previous.tool)
-        if (!TOOLS.some(t => productIdentity(t.websiteUrl) === productIdentity(tool.websiteUrl)) && !catalog.some(t => t.slug === tool.slug)) catalog.push(tool)
-        if (!dryRun) await store.save({ ...previous, submission_ids: ids, fingerprint: group.fingerprint })
+        if (!TOOLS.some(t => productIdentity(t.websiteUrl) === productIdentity(tool.websiteUrl)) && !catalog.some(t => t.slug === tool.slug)) {
+          // A previous run may have saved the ledger but failed before pushing its files.
+          try {
+            attachLogo(tool, await prepareLogo(row))
+            catalog.push(tool)
+          } catch {
+            log('Submission ' + row.id + ': could not restore badge and logo; remains pending')
+            failures++
+            continue
+          }
+        }
+        if (!dryRun) await store.save({ ...previous, tool, submission_ids: ids, fingerprint: group.fingerprint })
         log(`${tool.name}: awaiting publication/draft verification`)
         continue
       }
       let existing: Tool | undefined
       try { existing = TOOLS.find(t => productIdentity(t.websiteUrl) === productIdentity(String(row.payload.url))) } catch { /* Invalid URL is held below. */ }
-      if (existing && !catalog.some(t => t.slug === existing!.slug)) {
+      if (existing) {
         try {
           const verified = dryRun || await reconcileExistingListing(store, { ...base, phase: 'existing', tool: existing }, existing)
           log(existing.name + (verified ? ': existing curated listing; ' + (dryRun ? 'would reconcile after live verification' : 'verified live and marked complete') : ': production not verified; remains pending'))
@@ -60,15 +82,23 @@ async function main() {
       if (reviewed >= limit) continue
       reviewed++
       try {
+        const logo = await prepareLogo(row).catch(() => null)
+        if (!logo) {
+          const reason = 'Badge or logo could not be validated. Check the links and retry held submissions.'
+          if (!dryRun) await store.save({ ...base, phase: 'held', reason })
+          log('Submission ' + row.id + ': held — ' + reason)
+          continue
+        }
         const pages = await collectProductEvidence(String(row.payload.url))
         const result = await reviewSubmission(row, pages, process.env.GEMINI_API_KEY || '')
         if (result.tool && TOOLS.concat(catalog).some(t => t.slug === result.tool!.slug && productIdentity(t.websiteUrl) !== productIdentity(result.tool!.websiteUrl))) { result.tool = null; result.reason = 'Slug conflicts with an existing product; manual review required' }
+        if (result.tool) result.tool.logoUrl = logoPath(result.tool)
         const state: State = { ...base, tool: result.tool, phase: result.tool ? 'prepared' : 'held', reason: result.reason }
         if (!dryRun) await store.save(state)
-        if (result.tool) { catalog.push(result.tool); log(`${result.tool.name}: ${dryRun ? 'would add' : 'prepared'} /tools/${result.tool.slug}`) }
+        if (result.tool) { attachLogo(result.tool, logo); catalog.push(result.tool); log(`${result.tool.name}: ${dryRun ? 'would add' : 'prepared'} /tools/${result.tool.slug}`) }
         else log(`Submission ${row.id}: held — ${result.reason}`)
       } catch (error) {
-        // Do not persist transient failures as reviewed: tomorrow must retry them.
+        // Do not persist transient failures as reviewed: the next hourly run must retry them.
         log(`Submission ${row.id}: retry needed — ${error instanceof Error ? error.message : 'Unknown failure'}`)
         failures++
       }
@@ -96,7 +126,16 @@ async function main() {
         const url = `https://www.aibeat.dev/tools/${tool.slug}`
         try {
           const r = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: 'error' })
-          if (!isPublished(tool, r.status, await r.text())) continue
+          const html = await r.text()
+          if (!isPublished(tool, r.status, html)) continue
+          if (tool.logoUrl !== logoPath(tool)) throw Error('Listing logo requires manual verification')
+          {
+            if (!html.includes(tool.logoUrl)) continue
+            const logo = await fetch('https://www.aibeat.dev' + tool.logoUrl, { method: 'GET', redirect: 'error', signal: AbortSignal.timeout(10000) })
+            if (!logo.ok || !logo.headers.get('content-type')?.startsWith('image/webp')) continue
+            const bytes = Buffer.from(await logo.arrayBuffer())
+            if (!bytes.equals(readFileSync('public' + tool.logoUrl))) continue
+          }
           const done = await ensureDraft(state, group.rows[0].email, tool, drafts, s => store.save(s))
           await store.complete(group.rows.map(row => row.id))
           log(`${tool.name}: live ${url}; Gmail draft ${done.gmail_draft_id}`)
