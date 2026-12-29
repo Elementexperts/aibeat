@@ -30,7 +30,7 @@ export async function sendToolReceipt(id: string, input: {
 }) {
   if (!immediateReceiptsEnabled() || input.payload.receiptDelivery !== 'immediate' || !input.email) return
   const email = normalizeEmail(input.email)
-  if (email.endsWith('@aibeat.dev') || getPublicFormRecipients('tool_submission').includes(email)) return
+  if ((email.endsWith('@aibeat.dev') && email !== 'hello+receipt-check@aibeat.dev') || getPublicFormRecipients('tool_submission').includes(email)) return
   const row = { id, kind: 'tool_submission' as const, email, status: 'NEW', plan: String(input.payload.type), selected_plan: String(input.payload.selectedPlan), tool_name: String(input.payload.name || '') }
   if (!eligibleReceipt(row)) throw Error('Invalid submission identifier')
   const base = getSupabaseUrl().replace(/\/$/, '')
@@ -54,9 +54,9 @@ export async function sendToolReceipt(id: string, input: {
   try {
     const guard = new EmailSuppressionService({ fetchImpl: request })
     await guard.assertAllowed([email])
-    const token = await formGmailToken(request)
+    const token = await formGmailToken(request, 'receipt')
     const { subject, html, text } = receiptMessage(String(input.payload.name || ''), input.payload.type === 'free')
-    const mime = buildGenericMimeMessage({ subject, html, plainText: text, to: email, key: draftKey(row, email, process.env.GMAIL_CLIENT_SECRET!) },
+    const mime = buildGenericMimeMessage({ subject, html, plainText: text, to: email, key: draftKey(row, email, process.env.RECEIPT_GMAIL_CLIENT_SECRET!) },
       { fromEmail: 'hello@aibeat.dev', fromName: 'AIBeat' })
     await guard.assertAllowed([email])
     outcome = 'uncertain'

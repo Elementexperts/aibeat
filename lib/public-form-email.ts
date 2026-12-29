@@ -33,10 +33,10 @@ export function getPublicFormRecipients(kind: PublicFormKind, env: Record<string
   return Array.from(new Set(['hello@aibeat.dev', ...configured]))
 }
 
-export async function formGmailToken(fetchImpl: typeof fetch) {
-  const clientId = process.env.GMAIL_CLIENT_ID?.trim()
-  const clientSecret = process.env.GMAIL_CLIENT_SECRET?.trim()
-  const refreshToken = process.env.GMAIL_REFRESH_TOKEN?.trim()
+export async function formGmailToken(fetchImpl: typeof fetch, purpose: 'receipt' | 'internal' = 'internal') {
+  const clientId = (purpose === 'receipt' ? process.env.RECEIPT_GMAIL_CLIENT_ID : process.env.GMAIL_CLIENT_ID)?.trim()
+  const clientSecret = (purpose === 'receipt' ? process.env.RECEIPT_GMAIL_CLIENT_SECRET : process.env.GMAIL_CLIENT_SECRET)?.trim()
+  const refreshToken = (purpose === 'receipt' ? process.env.RECEIPT_GMAIL_REFRESH_TOKEN : process.env.GMAIL_REFRESH_TOKEN)?.trim()
   const missing = [['GMAIL_CLIENT_ID', clientId], ['GMAIL_CLIENT_SECRET', clientSecret], ['GMAIL_REFRESH_TOKEN', refreshToken]].filter(([, value]) => !value).map(([name]) => name)
   if (missing.length) throw new Error(`Missing production Gmail configuration: ${missing.join(', ')}. Set these in the website hosting environment; GitHub Actions secrets are separate.`)
   const tokenResponse = await fetchImpl('https://oauth2.googleapis.com/token', {

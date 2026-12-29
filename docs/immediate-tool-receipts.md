@@ -3,7 +3,7 @@
 Deploy the hourly acknowledgment source filter on main before enabling delivery.
 Apply 202612290001_tool_receipt_step.sql on the verified submission project.
 Confirm server-only SUPABASE_SERVICE_ROLE_KEY, EMAIL_SUPPRESSION_SERVICE_ROLE_KEY,
-GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN with Gmail send
+RECEIPT_GMAIL_CLIENT_ID, RECEIPT_GMAIL_CLIENT_SECRET and RECEIPT_GMAIL_REFRESH_TOKEN with Gmail send
 access for hello@aibeat.dev. EMAIL_SUPPRESSION_SUPABASE_URL and
 NEXT_PUBLIC_SUPABASE_URL must resolve to the same verified project with the
 delivery hold and suppression checks installed. Enable TOOL_RECEIPTS_ENABLED=true

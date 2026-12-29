@@ -13,6 +13,7 @@ for (const scenario of ['free', 'paid', 'duplicate', 'blocked', 'late block', 'o
     process.env = { ...previous, VERCEL_ENV: 'production', TOOL_RECEIPTS_ENABLED: String(scenario !== 'disabled'),
       NEXT_PUBLIC_SUPABASE_URL: base, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'mock', SUPABASE_SERVICE_ROLE_KEY: 'mock',
       EMAIL_SUPPRESSION_SUPABASE_URL: base, EMAIL_SUPPRESSION_SERVICE_ROLE_KEY: 'mock',
+      RECEIPT_GMAIL_CLIENT_ID: 'receipt', RECEIPT_GMAIL_CLIENT_SECRET: 'receipt', RECEIPT_GMAIL_REFRESH_TOKEN: 'receipt',
       GMAIL_CLIENT_ID: 'mock', GMAIL_CLIENT_SECRET: 'mock', GMAIL_REFRESH_TOKEN: 'mock' }
     t.after(() => { process.env = previous })
     const steps: string[] = []
