@@ -1,3 +1,4 @@
+import { verificationServiceKey } from './verified-listings'
 import { EmailSuppressionService } from './email-suppression'
 import { sendPublicFormNotification } from './public-form-email'
 import { getSupabasePublishableKey, getSupabaseUrl } from '@/lib/supabase/config'
@@ -17,9 +18,10 @@ export async function recordPublicFormSubmission(input: {
     result = await new EmailSuppressionService({ fetchImpl: input.fetchImpl }).unsubscribe(input.email || '', input.payload)
   } else {
     const url = `${getSupabaseUrl()}/rest/v1/rpc/record_public_form_submission`
-    const key = getSupabasePublishableKey()
+    const key = input.kind === 'tool_submission' && input.payload.type === 'free'
+      ? verificationServiceKey() : getSupabasePublishableKey()
     const response = await (input.fetchImpl ?? fetch)(url, {
-      method: 'POST',
+      method: 'POST', redirect: 'error',
       headers: {
         apikey: key,
         Authorization: `Bearer ${key}`,

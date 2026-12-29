@@ -137,13 +137,14 @@ test('the Stripe handoff uses the saved submission and correct tier without resa
   await assert.rejects(getSpotlightCheckoutUrl({ ...product, planId: 'simple' }, async () => Response.json({ error: 'Checkout is temporarily unavailable.' }, { status: 503 })), /temporarily unavailable/)
 })
 
-test('free listing can explicitly be submitted without automatic badge verification', () => {
+test('free submissions require a verified link in the form and on the server', () => {
   const form = readFileSync('components/founders/SubmitToolForm.tsx', 'utf8')
   const submitRoute = readFileSync('app/api/submit/route.ts', 'utf8')
 
-  assert.match(form, /Submit without badge verification/)
-  assert.match(form, /submitWithoutVerification/)
-  assert.match(submitRoute, /Manual review requested - submitted without badge verification/)
+  assert.doesNotMatch(form + submitRoute, /submitWithoutVerification/)
+  assert.match(form, /verification\.ok && !verifying/)
+  assert.match(submitRoute, /await verifyAibeatLink/)
+  assert.match(submitRoute, /status: 422/)
 })
 
 test('submission links preselect the paid plan while invalid and campaign plans fall back to free', () => {

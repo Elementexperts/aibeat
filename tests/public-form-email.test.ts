@@ -77,7 +77,7 @@ for (const failure of ['missing-key', 'rejected', 'missing-id', 'network']) {
 }
 
 for (const [name, handler, payload] of [
-  ['submit', submit, { type: 'free', name: 'Tool', url: 'https://example.com', category: 'AI', description: 'Useful tool', email: 'founder@example.com', submitWithoutVerification: true }],
+  ['submit', submit, { type: 'simple', name: 'Tool', url: 'https://example.com', category: 'AI', description: 'Useful tool', email: 'founder@example.com' }],
   ['early-access', earlyAccess, { email: 'founder@example.com', company: 'Example', companySize: '1-9' }],
 ] as const) {
   test(`${name} route sends through the shared notification path`, async () => {
@@ -90,7 +90,7 @@ for (const [name, handler, payload] of [
         if (name === 'submit') {
           const body = JSON.parse(String(init?.body))
           assert.equal(body.submission_kind, 'tool_submission')
-          assert.equal(body.submission_payload.verificationStatus, 'Manual review requested - submitted without badge verification')
+          assert.equal(body.submission_payload.verificationStatus, 'Not required')
         }
         return Response.json('id')
       }
@@ -121,7 +121,7 @@ test('submit returns success and the stored ID when Gmail notification fails', a
 
   const response = await submit(new NextRequest('http://localhost/api/submit', {
     method: 'POST',
-    body: JSON.stringify({ type: 'free', name: 'Tool', url: 'https://example.com', category: 'AI', description: 'Useful tool', email: 'founder@example.com', submitWithoutVerification: true }),
+    body: JSON.stringify({ type: 'simple', name: 'Tool', url: 'https://example.com', category: 'AI', description: 'Useful tool', email: 'founder@example.com' }),
   }))
 
   assert.equal(response.status, 200)
@@ -148,7 +148,7 @@ test('submit preserves the 502 failure response when Supabase storage fails', as
 
   const response = await submit(new NextRequest('http://localhost/api/submit', {
     method: 'POST',
-    body: JSON.stringify({ type: 'free', name: 'Tool', url: 'https://example.com', category: 'AI', description: 'Useful tool', submitWithoutVerification: true }),
+    body: JSON.stringify({ type: 'simple', name: 'Tool', url: 'https://example.com', category: 'AI', description: 'Useful tool' }),
   }))
 
   assert.equal(response.status, 502)

@@ -39,7 +39,7 @@ const PATHS = [
 ]
 
 const FAQS = [
-  ['Is submitting a tool free?', 'Yes. Free Listing review is free. AIBeat may request a public badge or text link before approval to verify website control.'],
+  ['Is submitting a tool free?', 'Yes. Free Listing review is free. Verify an AIBeat badge or text link on your website before submitting. Paid submissions do not require a backlink.'],
   ['Does payment guarantee approval?', 'No. Paid requests still require AIBeat review for quality, relevance, accuracy, and safety.'],
   ['How long does review take?', 'Free submissions are reviewed as capacity allows. Featured Placement has an expected 2-4 business day review window, and Spotlight Pro has an expected 1-3 business day review window.'],
   ['What is the difference between Simple, Featured, and Spotlight Pro?', 'Simple is a standard paid listing, Featured adds priority review and seven days of relevant category-page placement, and Spotlight Pro adds deeper context plus a 14-day homepage or category Spotlight placement.'],

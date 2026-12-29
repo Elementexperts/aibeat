@@ -22,7 +22,7 @@ function getPinnedPage(url: URL, address: string, signal: AbortSignal): Promise<
   return new Promise((resolve, reject) => {
     const req = request({
       protocol: 'https:', hostname: address, servername: url.hostname, port: 443,
-      path: url.pathname, method: 'GET', signal, agent: false,
+      path: url.pathname + url.search, method: 'GET', signal, agent: false,
       headers: { Host: url.hostname, Accept: 'text/html', 'Accept-Encoding': 'identity', 'User-Agent': 'AIBeat-Submission-Preview/1.0' },
     }, response => {
       response.on('error', reject)
@@ -52,7 +52,7 @@ function getPinnedPage(url: URL, address: string, signal: AbortSignal): Promise<
   })
 }
 
-export async function readPublicWebsiteHtml(start: URL): Promise<{ html: string; url: URL }> {
+export async function readPublicWebsiteHtml(start: URL, verificationHost?: string): Promise<{ html: string; url: URL }> {
   const resolver = new Resolver({ timeout: 1500, tries: 1 })
   const signal = AbortSignal.timeout(6500)
   const cancel = () => resolver.cancel()
@@ -63,6 +63,11 @@ export async function readPublicWebsiteHtml(start: URL): Promise<{ html: string;
       signal.throwIfAborted()
       const checked = parseDraftSite(current.href)
       if (!checked) throw new Error('Unsupported website')
+      if (verificationHost) {
+        const domain = verificationHost.replace(/^www\./, '')
+        if (checked.hostname !== domain && !checked.hostname.endsWith('.' + domain)) throw new Error('Unrelated redirect')
+        checked.search = current.search
+      }
       const addresses = await resolver.resolve4(checked.hostname)
       if (!addresses.length || addresses.some(ip => !isPublicWebsiteIpv4(ip))) throw new Error('Unsupported website network')
       // Connect only to the validated IPv4 address. SNI, TLS name verification and Host retain the domain.

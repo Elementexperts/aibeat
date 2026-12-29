@@ -1,3 +1,4 @@
+import { VerifiedBacklink } from '@/components/badges/VerifiedBacklink'
 import { ClemtaWordmark } from '@/components/partners/ClemtaWordmark'
 import { breadcrumbs, canonicalUrl, jsonLd } from '@/lib/site-seo'
 import { toolSchema, articleMentionsTool, toolMetadata } from '@/lib/tool-seo'
@@ -63,6 +64,7 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
               <h1 className="font-serif text-3xl font-bold text-ink leading-tight [overflow-wrap:anywhere]">{tool.name}</h1>
               <p className="text-ink-3 text-sm mt-1">{tool.tagline}</p>
               <div className="flex flex-wrap items-center gap-3 mt-2">
+                <VerifiedBacklink slug={tool.slug} />
                 {isWebsite && <span className="text-ink-2 text-sm font-semibold">Website</span>}
                 {(!isWebsite || tool.rating !== null) && <>
                   <span className="text-cyan-700 text-sm font-semibold">{getToolRatingLabel(tool)}</span>

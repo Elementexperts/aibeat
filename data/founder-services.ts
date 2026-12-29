@@ -66,7 +66,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
       'Primary category',
       'Directory search inclusion',
       'Listing update requests',
-      'AIBeat badge/backlink verification before approval',
+      'Verified AIBeat badge or text link required before submission',
       'Editorial review before approval',
     ],
     exclusions: [
@@ -81,10 +81,10 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     ctaHref: '/submit?plan=free',
     category: 'listing',
     active: true,
-    disclosure: 'Badge or backlink verification may be requested before a Free Listing is approved and published.',
+    disclosure: 'Verify a public AIBeat badge or text link before submitting. Approved free listings show a Backlink verified label.',
     primaryAudience: 'Founders who want simple free directory consideration.',
     verificationRequired: true,
-    verifiedBadgeIncluded: false,
+    verifiedBadgeIncluded: true,
   },
   {
     id: 'simple',
@@ -318,7 +318,7 @@ export const FEATURE_MATRIX_ROWS: FeatureMatrixRow[] = [
   { label: 'Category feature', values: { free: 'Not included', simple: 'Not included', featured: 'Included', spotlight_pro: 'Included' } },
   { label: 'Homepage Spotlight', values: { free: 'Not included', simple: 'Not included', featured: 'Not included', spotlight_pro: 'Considered' } },
   { label: 'Newsletter coverage', values: { free: 'Not included', simple: 'Not included', featured: 'Not included', spotlight_pro: 'Considered' } },
-  { label: 'Verified badge', values: { free: 'Manual verification only', simple: 'Not included', featured: 'Not included', spotlight_pro: 'Not included' } },
+  { label: 'Verified badge', values: { free: 'Backlink verified after approval', simple: 'Not included', featured: 'Not included', spotlight_pro: 'Not included' } },
   { label: 'Placement duration', values: { free: 'Not guaranteed', simple: 'Regular queue', featured: '7 days', spotlight_pro: '14 days' } },
 ]
 

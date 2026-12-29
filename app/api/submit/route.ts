@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { formatPlanPrice, getPlanById } from '@/data/founder-services'
+import { formatPlanPrice, getSubmissionPlan } from '@/data/founder-services'
 import { verifyAibeatLink, type VerificationMethod } from '@/lib/aibeat-link-verification'
 import { recordPublicFormSubmission } from '@/lib/public-form-submissions'
 
@@ -19,7 +19,6 @@ type SubmitPayload = {
   selectedPlan?: string
   verificationPageUrl?: string
   verificationMethod?: VerificationMethod
-  submitWithoutVerification?: boolean
   contactName?: string
   company?: string
   role?: string
@@ -46,6 +45,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
   if (clean(body.website)) {
     return NextResponse.json({ success: true })
   }
@@ -56,7 +56,10 @@ export async function POST(req: NextRequest) {
   const category = clean(body.category)
   const description = clean(body.description)
   const email = clean(body.email).toLowerCase()
-  const plan = getPlanById(clean(body.selectedPlan || body.type || 'free'))
+  const plan = getSubmissionPlan(type)
+  if (plan.id !== type || (body.selectedPlan !== undefined && body.selectedPlan !== plan.id)) {
+    return NextResponse.json({ error: 'Choose a valid listing plan.' }, { status: 400 })
+  }
   const selectedPlan = `${plan.name} (${formatPlanPrice(plan)})`
   const verificationPageUrl = clean(body.verificationPageUrl)
   const verificationMethod = body.verificationMethod === 'text' ? 'text' : 'badge'
@@ -73,18 +76,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Enter a valid email address' }, { status: 400 })
   }
 
-  let verificationStatus = plan.verificationRequired ? 'Pending - not provided yet' : 'Not required'
-
-  if (plan.verificationRequired && body.submitWithoutVerification === true) {
-    verificationStatus = 'Manual review requested - submitted without badge verification'
-  } else if (plan.verificationRequired && verificationPageUrl) {
+  if (plan.verificationRequired) {
+    if (!verificationPageUrl || !['badge', 'text'].includes(body.verificationMethod || '')) {
+      return NextResponse.json({ error: 'Verify a badge or text link on your website first.' }, { status: 422 })
+    }
     try {
       const verification = await verifyAibeatLink({ websiteUrl: url, verificationPageUrl, verificationMethod })
-      verificationStatus = verification.ok ? 'Verified' : `Manual review needed - ${verification.reason || 'verification did not pass'}`
+      if (!verification.ok || verification.status !== 'verified' || !verification.evidence) {
+        return NextResponse.json({ error: verification.reason || 'Backlink verification failed.' }, { status: 422 })
+      }
     } catch {
-      verificationStatus = 'Manual review needed - verification check could not be completed'
+      return NextResponse.json({ error: 'Could not verify the backlink. Please retry.' }, { status: 422 })
     }
   }
+  const verificationStatus = plan.verificationRequired ? 'Verified' : 'Not required'
 
   try {
     const submissionId = await recordPublicFormSubmission({

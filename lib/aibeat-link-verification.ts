@@ -1,4 +1,5 @@
 import { LEGACY_BADGE_PATHS, V2_BADGE_PATHS, isCanonicalToolSlug } from '@/lib/aibeat-badges'
+import { readPublicWebsiteHtml } from './public-website-html'
 import { TOOLS } from '@/lib/data'
 
 export type VerificationMethod = 'badge' | 'text'
@@ -124,7 +125,7 @@ export function inspectAibeatLink(html: string, method: VerificationMethod, chec
           if (method === 'text' && text.trim() && (isGeneral || exactListing)) return { ok: true, status: 'verified', evidence: { matchedHref: href, pageTitle: pageTitle(html), checkedAt } }
           if (method === 'badge' && image) {
             const url = new URL(image.startsWith('//') ? 'https:' + image : image)
-            const legacy = LEGACY_BADGE_PATHS.includes(url.pathname)
+            const legacy = LEGACY_BADGE_PATHS.includes(url.pathname) || url.pathname === '/badges/discover-aibeat.svg'
             if ((legacy && (isGeneral || exactListing)) || (V2_BADGE_PATHS.includes(url.pathname) && exactListing)) return { ok: true, status: 'verified', evidence: { matchedHref: href, matchedBadgeSrc: image, pageTitle: pageTitle(html), checkedAt } }
           }
         }
@@ -141,13 +142,13 @@ export function inspectAibeatLink(html: string, method: VerificationMethod, chec
       const src = attr(token, 'src')
       try {
         const url = new URL(src?.startsWith('//') ? 'https:' + src : src || '')
-        const legacy = LEGACY_BADGE_PATHS.includes(url.pathname)
+        const legacy = LEGACY_BADGE_PATHS.includes(url.pathname) || url.pathname === '/badges/discover-aibeat.svg'
         if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password && !url.port && APPROVED_HOSTS.has(url.hostname) && (legacy || (V2_BADGE_PATHS.includes(url.pathname) && !url.search && !url.hash))) anchor.image = src
       } catch { /* Invalid or unrelated images cannot prove installation. */ }
     }
     if (!['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'].includes(tag)) stack.push({ tag, hidden })
   }
-  return { ok: false, status: 'failed', reason: expectedSlug ? 'No visible approved badge or text link to this listing was found. Keep the badge inside the correct listing link; existing legacy homepage badges remain supported.' : 'No supported legacy AIBeat link was found. For a V2 badge, select its published listing before checking.' }
+  return { ok: false, status: 'failed', reason: expectedSlug ? 'No visible approved badge or text link to this listing was found. Keep the badge inside the correct listing link; existing legacy homepage badges remain supported.' : 'No visible AIBeat badge or text link was found. For a V2 badge, select its published listing before checking.' }
 }
 
 async function readLimitedText(response: Response, maxBytes: number) {
@@ -177,7 +178,15 @@ export async function verifyAibeatLink(input: VerifyInput): Promise<Verification
   const identity = (value: string) => { const url = new URL(value); return url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '') }
   const listing = input.listingSlug ? TOOLS.find(t => t.slug === input.listingSlug) : TOOLS.find(t => identity(t.websiteUrl) === identity(input.websiteUrl))
   if (input.listingSlug && (!listing || identity(listing.websiteUrl) !== identity(input.websiteUrl))) return { ok: false, status: 'failed', reason: 'The listing does not match the official product website.' }
-  const fetchImpl = input.fetchImpl || fetch
+  if (!input.fetchImpl) {
+    try {
+      const { html } = await readPublicWebsiteHtml(pageUrl, websiteUrl.hostname)
+      return inspectAibeatLink(html, input.verificationMethod, undefined, listing?.slug)
+    } catch {
+      return { ok: false, status: 'failed', reason: 'Could not verify the public HTML. Check the HTTPS page and try again.' }
+    }
+  }
+  const fetchImpl = input.fetchImpl
   const timeoutMs = input.timeoutMs || 8000
   const maxBytes = input.maxBytes || 250000
   const maxRedirects = input.maxRedirects ?? 3

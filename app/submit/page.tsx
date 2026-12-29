@@ -94,7 +94,7 @@ export default function SubmitPage() {
           <ShieldCheck className="h-6 w-6 text-green-300" />
           <h2 className="mt-5 text-2xl font-black text-white">Free submission</h2>
           <p className="mt-4 text-sm leading-7 text-slate-400">
-            Free submissions are reviewed manually. Ownership verification, an AIBeat badge, or a backlink may be requested before publication.
+            Free submissions are reviewed manually. Verify a public AIBeat badge or text link before submitting a free listing. Paid submissions are exempt.
           </p>
           <p className="mt-4 text-sm leading-7 text-slate-400">
             Free submission does not guarantee approval, placement, publication timing, or a Verified badge. Free editorial consideration remains available.

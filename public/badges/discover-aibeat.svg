@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" role="img" aria-labelledby="title">
+  <title id="title">Discover AIBeat</title>
+  <rect x=".5" y=".5" width="179" height="47" rx="11" fill="#090e1b" stroke="#364154"/>
+  <path d="M12 24h6l4-10 6 20 4-10h7" fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="48" y="30" font-family="Arial,sans-serif" font-size="16" fill="#e2e8f0">Discover <tspan fill="#fff" font-weight="bold">AIBeat</tspan></text>
+</svg>

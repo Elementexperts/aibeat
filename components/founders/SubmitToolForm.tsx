@@ -72,11 +72,11 @@ declare global {
 }
 
 function badgeSnippet() {
-  return `<a href="${AIBEAT_CANONICAL_URL}" target="_blank" rel="noopener noreferrer" aria-label="Listed on AIBeat"><img src="${AIBEAT_CANONICAL_URL}/badges/listed-on-aibeat.svg" alt="Listed on AIBeat" width="180" height="48" loading="lazy" /></a>`
+  return `<a href="${AIBEAT_CANONICAL_URL}" target="_blank" rel="nofollow noopener noreferrer" aria-label="Discover AIBeat"><img src="${AIBEAT_CANONICAL_URL}/badges/discover-aibeat.svg" alt="Discover AIBeat" width="180" height="48" loading="lazy" /></a>`
 }
 
 function textSnippet() {
-  return `<a href="${AIBEAT_CANONICAL_URL}" target="_blank" rel="noopener noreferrer">Listed on AIBeat</a>`
+  return `<a href="${AIBEAT_CANONICAL_URL}" target="_blank" rel="nofollow noopener noreferrer">Discover AIBeat</a>`
 }
 
 export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }: { previewOnly?: boolean; autofillEnabled?: boolean }) {
@@ -92,7 +92,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
   const [verifying, setVerifying] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [verification, setVerification] = useState<VerificationResult>({ ok: false, status: 'pending' })
-  const [submitWithoutVerification, setSubmitWithoutVerification] = useState(false)
+  const verificationRun = useRef(0)
   const [started, setStarted] = useState(false)
   const [filling, setFilling] = useState(false)
   const [fillMessage, setFillMessage] = useState('')
@@ -103,7 +103,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
 
   useEffect(() => {
     setVerification({ ok: false, status: freeRequiresVerification ? 'pending' : 'not_required' })
-    setSubmitWithoutVerification(false)
+    verificationRun.current++
     setError(null)
   }, [selectedPlan.id, freeRequiresVerification])
 
@@ -126,7 +126,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
     setForm((prev) => ({ ...prev, [field]: value }))
     if (field === 'verificationPageUrl' || field === 'verificationMethod' || field === 'url') {
       setVerification({ ok: false, status: selectedPlan.verificationRequired ? 'pending' : 'not_required' })
-      setSubmitWithoutVerification(false)
+      verificationRun.current++
     }
   }
 
@@ -155,6 +155,8 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
         setFillMessage('This website is already listed on AIBeat.')
         return
       }
+      verificationRun.current++
+      setVerification({ ok: false, status: 'pending' })
       setForm(prev => prev.url === url ? applyWebsiteDraft({ ...prev, url: result.websiteUrl }, result.draft) : prev)
       websiteRef.current = result.websiteUrl
       setFillMessage('Check the suggested details. Fields you already filled were kept, and nothing has been submitted.')
@@ -168,7 +170,9 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
   }
 
   async function verifyPlacement() {
+    const run = ++verificationRun.current
     setVerifying(true)
+    setVerification({ ok: false, status: 'pending' })
     setError(null)
     try {
       const res = await fetch('/api/submissions/verify-aibeat-link', {
@@ -181,10 +185,12 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
         }),
       })
       const result = await res.json() as VerificationResult
+      if (run !== verificationRun.current) return
       setVerification(result)
-      if (result.ok) setSubmitWithoutVerification(false)
+
       if (!result.ok) setError(result.reason || 'Verification failed. Please check the badge or text link and try again.')
     } catch {
+      if (run !== verificationRun.current) return
       setError('Verification timed out or could not be completed. Please try again.')
       setVerification({ ok: false, status: 'failed', reason: 'Verification timed out or could not be completed.' })
     } finally {
@@ -193,9 +199,9 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
   }
 
   function currentStepValid() {
-    if (step === 0) return form.name && /^https?:\/\//i.test(form.url) && form.shortDescription && form.category && form.pricingModel && form.productStatus
+    if (step === 0) return form.name && (freeRequiresVerification ? /^https:\/\//i : /^https?:\/\//i).test(form.url) && form.shortDescription && form.category && form.pricingModel && form.productStatus
     if (step === 1) return form.contactName && form.email && form.company
-    return true
+    return !freeRequiresVerification || (verification.ok && !verifying && !filling)
   }
 
   async function openCheckout(saved: SavedSubmission) {
@@ -227,7 +233,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (previewOnly || step !== STEPS.length - 1 || saveInFlight.current) return
+    if (previewOnly || step !== STEPS.length - 1 || saveInFlight.current || !currentStepValid()) return
     saveInFlight.current = true
     setError(null)
     setLoading(true)
@@ -236,10 +242,11 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
       const res = await fetch('/api/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, submitWithoutVerification: freeRequiresVerification && submitWithoutVerification, selectedPlan: selectedPlan.id, type: selectedPlan.id, description: buildSubmissionDescription(form.shortDescription, form.description) }),
+        body: JSON.stringify({ ...form, selectedPlan: selectedPlan.id, type: selectedPlan.id, description: buildSubmissionDescription(form.shortDescription, form.description) }),
       })
       const data = await res.json()
       if (!res.ok) {
+        if (freeRequiresVerification && res.status === 422) setVerification({ ok: false, status: 'failed' })
         setError(data?.error || 'Could not submit right now. Please try again.')
         return
       }
@@ -302,7 +309,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/for-founders" className="inline-flex justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-black">Compare plans</Link>
-          <button type="button" onClick={() => { setSubmitted(null); setForm(EMPTY_FORM); setStep(0); setError(null); setSubmitWithoutVerification(false) }} className="inline-flex justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Submit another</button>
+          <button type="button" onClick={() => { setSubmitted(null); setForm(EMPTY_FORM); setStep(0); setError(null); verificationRun.current++ }} className="inline-flex justify-center rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">Submit another</button>
         </div>
       </div>
     )
@@ -337,7 +344,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
       {step === 0 && (
         <div className="grid gap-5">
           <div>
-            <FormInput label="Website URL *" type={autofillEnabled ? 'text' : 'url'} inputMode="url" value={form.url} onChange={(value) => set('url', value)} placeholder="https://yourtool.com" required />
+            <FormInput label={freeRequiresVerification ? "Website URL (HTTPS) *" : "Website URL *"} type={autofillEnabled ? 'text' : 'url'} inputMode="url" value={form.url} onChange={(value) => set('url', value)} placeholder="https://yourtool.com" required />
             {autofillEnabled && (
               <div className="mt-3">
                 <button type="button" onClick={fillFromWebsite} disabled={!form.url.trim() || filling} className="min-h-11 rounded-full border border-cyan-300/35 px-4 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200 disabled:opacity-50">
@@ -403,9 +410,9 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
           {freeRequiresVerification && (
             <div className="rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-5">
               <ShieldCheck className="h-5 w-5 text-cyan-100" />
-              <h3 className="mt-4 text-xl font-black text-white">Optional now, checked before approval</h3>
+              <h3 className="mt-4 text-xl font-black text-white">Verify your backlink to submit</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">
-                Free listings may need a Listed on AIBeat badge or text link before approval. You can submit now and add it later, or add the page URL here if it is already live.
+                Add one of these links to a public HTTPS page on your product website. Choose the matching method, paste the page URL and verify it before submitting. We check the page HTML again when you submit.
               </p>
 
               <p className="mt-4 text-sm text-cyan-100"><Link href="/badges" className="underline">Choose a Premium, Light or Compact badge for a published listing →</Link></p>
@@ -424,28 +431,12 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
                 <button type="button" onClick={verifyPlacement} disabled={previewOnly || verifying || !form.url || !form.verificationPageUrl} className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-black disabled:opacity-50">
                   {verifying ? 'Checking...' : verification.status === 'failed' ? 'Check Again' : 'Verify Placement'}
                 </button>
-                <span className={`text-sm ${verification.ok ? 'text-green-200' : 'text-slate-400'}`}>
-                  Status: {verification.ok ? 'Verified' : verification.status}. Submission is allowed either way.
+                <span role="status" className={`text-sm ${verification.ok ? 'text-green-200' : 'text-slate-400'}`}>
+                  Status: {verification.ok ? 'Verified' : verification.status}. A verified link is required for free submissions.
                 </span>
               </div>
 
-              {!verification.ok && (
-                <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-black/20 p-4">
-                  <input
-                    type="checkbox"
-                    checked={submitWithoutVerification}
-                    onChange={(event) => {
-                      setSubmitWithoutVerification(event.target.checked)
-                      if (event.target.checked) setError(null)
-                    }}
-                    className="mt-1 h-4 w-4 accent-cyan-300"
-                  />
-                  <span>
-                    <span className="block text-sm font-semibold text-white">Submit without badge verification</span>
-                    <span className="mt-1 block text-xs leading-5 text-slate-400">Choose this if automatic detection is not working. Your listing will be submitted for manual review.</span>
-                  </span>
-                </label>
-              )}
+
             </div>
           )}
         </div>
@@ -457,7 +448,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
         {step < STEPS.length - 1 ? (
           <button key="continue" type="button" disabled={!currentStepValid()} onClick={(event) => { event.preventDefault(); setStep((value) => value + 1) }} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">Continue</button>
         ) : (
-          <button key="submit-request" type="submit" disabled={previewOnly || loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{previewOnly ? 'Preview only: no submission' : loading ? 'Submitting...' : selectedPlan.billingType === 'free' && submitWithoutVerification ? 'Submit Without Badge Verification' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Submit & continue to Stripe'}</button>
+          <button key="submit-request" type="submit" disabled={previewOnly || loading || !currentStepValid()} className="gradient-button rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50">{previewOnly ? 'Preview only: no submission' : loading ? 'Submitting...' : selectedPlan.billingType === 'free' ? 'Submit Free Listing Request' : 'Submit & continue to Stripe'}</button>
         )}
       </div>
     </form>

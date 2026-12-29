@@ -50,8 +50,9 @@ export class SubmissionStore {
   async rows(): Promise<Submission[]> {
     const result: Submission[] = []
     for (let offset = 0; ; offset += 500) {
-      const rows = await (await this.request(`public_form_submissions?kind=eq.tool_submission&status=in.(NEW,IN_REVIEW)&select=id,email,payload,status,created_at&order=created_at.desc,id.asc&limit=500&offset=${offset}`)).json() as Submission[]
-      result.push(...rows)
+      const rows = await (await this.request(`public_form_submissions?kind=eq.tool_submission&status=in.(NEW,IN_REVIEW)&select=id,email,payload,status,created_at,backlink_verified_at&order=created_at.desc,id.asc&limit=500&offset=${offset}`)).json() as (Submission & { backlink_verified_at?: string })[]
+      // Historical free submissions without server evidence stay in manual review.
+      result.push(...rows.filter(row => row.payload.type !== 'free' || row.backlink_verified_at))
       if (rows.length < 500) return result
     }
   }

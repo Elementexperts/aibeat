@@ -1,3 +1,4 @@
+import { VerifiedBacklink } from '@/components/badges/VerifiedBacklink'
 import { getToolRatingLabel } from '@/lib/data'
 import Link from 'next/link'
 import { ArrowUpRight, Bookmark, Check, Sparkles } from 'lucide-react'
@@ -51,6 +52,7 @@ export function PremiumToolCard({ tool, variant = 'standard', showSave = true }:
           <p className={`mt-2 leading-relaxed text-slate-400 ${featured ? 'text-base' : 'text-sm line-clamp-2'}`}>{tool.tagline}</p>
         </Link>
 
+        <VerifiedBacklink slug={tool.slug} />
         {featured && (
           <div className="mt-5 space-y-5">
             <p className="text-sm leading-7 text-slate-300">{tool.description}</p>

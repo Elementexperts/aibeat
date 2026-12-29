@@ -68,7 +68,7 @@ export function BadgePicker({ listings, initialSlug = '' }: { listings: Listing[
         </div>
         <p className={styles.destination}>Links to <a href={`https://www.aibeat.dev/tools/${selected.slug}`}>{`aibeat.dev/tools/${selected.slug}`}</a></p>
       </> : <p className={styles.notice}>Choose a published listing to enable copying and downloads. If your submission is still in review, wait until it is published before displaying a listing badge.</p>}
-      <p>Keep the image proportions and link together. PNG downloads are supplied at 2× resolution; the embed retains the native display dimensions. Existing AIBeat badges still work—no replacement is required. Badges are optional, and followed backlinks are not required.</p>
+      <p>Keep the image proportions and link together. PNG downloads are supplied at 2× resolution; the embed retains the native display dimensions. Existing AIBeat badges still work—no replacement is required. New free submissions require an AIBeat badge or text link. Nofollow links are accepted. Existing listings and paid submissions are exempt.</p>
     </div>
     {selected && <div className={styles.install}>
       <h2>3. Check installation <span>(optional)</span></h2>
