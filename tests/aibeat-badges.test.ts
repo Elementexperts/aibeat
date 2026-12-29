@@ -64,5 +64,5 @@ test('redirects cannot downgrade HTTPS or leave the official domain', async () =
     const result = await verifyAibeatLink({ websiteUrl:'https://clemta.com/', verificationPageUrl:'https://clemta.com/about', verificationMethod:'badge', fetchImpl:async()=>{ calls++; return new Response('', { status:302, headers:{location} }) } })
     assert.equal(result.ok,false); assert.equal(calls,1)
   }
-  assert.equal((await verifyAibeatLink({ websiteUrl:'https://one.co.uk/', verificationPageUrl:'https://other.co.uk/', verificationMethod:'text', fetchImpl:async()=>{ throw Error('must not fetch') } })).ok,false)
+  assert.equal((await verifyAibeatLink({ websiteUrl:'https://one.co.uk/', verificationPageUrl:'https://other.co.uk/', verificationMethod:'badge', fetchImpl:async()=>{ throw Error('must not fetch') } })).ok,false)
 })

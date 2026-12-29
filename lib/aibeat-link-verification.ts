@@ -2,7 +2,7 @@ import { LEGACY_BADGE_PATHS, V2_BADGE_PATHS, isCanonicalToolSlug } from '@/lib/a
 import { readPublicWebsiteHtml } from './public-website-html'
 import { TOOLS } from '@/lib/data'
 
-export type VerificationMethod = 'badge' | 'text'
+export type VerificationMethod = 'badge'
 export type VerificationStatus = 'not_required' | 'pending' | 'verified' | 'failed' | 'manual_review' | 'expired'
 
 export type VerificationEvidence = {
@@ -106,24 +106,24 @@ function pageTitle(html: string) {
   return html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/\s+/g, ' ').trim().slice(0, 160)
 }
 
-export function inspectAibeatLink(html: string, method: VerificationMethod, checkedAt = new Date().toISOString(), expectedSlug?: string): VerificationResult {
+export function inspectAibeatLink(html: string, method: string, checkedAt = new Date().toISOString(), expectedSlug?: string): VerificationResult {
+  if (method !== 'badge') return { ok: false, status: 'failed', reason: 'Only embedded image badges qualify.' }
   if (expectedSlug !== undefined && !isCanonicalToolSlug(expectedSlug)) return { ok: false, status: 'failed', reason: 'Invalid listing identity.' }
   // Ignore comments and inert markup, rather than finding examples inside scripts.
   const source = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
   const stack: Array<{ tag: string; hidden: boolean }> = []
-  let anchor: { href?: string; visible: boolean; image?: string; text: string } | undefined
+  let anchor: { href?: string; visible: boolean; image?: string } | undefined
   const tokens = source.match(/<(?:(?:"[^"]*"|'[^']*'|[^'">])*)>|[^<]+/g) || []
   for (const token of tokens) {
     const closing = token.match(/^<\/([a-z0-9]+)/i)?.[1]?.toLowerCase()
     if (closing) {
       if (closing === 'a' && anchor) {
-        const { href, visible, image, text } = anchor
+        const { href, visible, image } = anchor
         anchor = undefined
         if (visible && href) {
           const isGeneral = APPROVED_PATHS.has(new URL(href).pathname)
           const exactListing = expectedSlug && href === `https://aibeat.dev/tools/${expectedSlug}`
-          if (method === 'text' && text.trim() && (isGeneral || exactListing)) return { ok: true, status: 'verified', evidence: { matchedHref: href, pageTitle: pageTitle(html), checkedAt } }
-          if (method === 'badge' && image) {
+          if (image) {
             const url = new URL(image.startsWith('//') ? 'https:' + image : image)
             const legacy = LEGACY_BADGE_PATHS.includes(url.pathname) || url.pathname === '/badges/discover-aibeat.svg'
             if ((legacy && (isGeneral || exactListing)) || (V2_BADGE_PATHS.includes(url.pathname) && exactListing)) return { ok: true, status: 'verified', evidence: { matchedHref: href, matchedBadgeSrc: image, pageTitle: pageTitle(html), checkedAt } }
@@ -135,9 +135,9 @@ export function inspectAibeatLink(html: string, method: VerificationMethod, chec
       continue
     }
     const tag = token.match(/^<([a-z0-9]+)/i)?.[1]?.toLowerCase()
-    if (!tag) { if (anchor && !stack.some(s => s.hidden)) anchor.text += token; continue }
+    if (!tag) continue
     const hidden = stack.some(s => s.hidden) || !visibleHtml(token)
-    if (tag === 'a') anchor = { href: normalizeAibeatDestination(attr(token, 'href') || ''), visible: !hidden, text: '' }
+    if (tag === 'a') anchor = { href: normalizeAibeatDestination(attr(token, 'href') || ''), visible: !hidden }
     if (tag === 'img' && anchor && !hidden && attr(token, 'srcset') === undefined && !stack.some(s => s.tag === 'picture')) {
       const src = attr(token, 'src')
       try {
@@ -148,7 +148,7 @@ export function inspectAibeatLink(html: string, method: VerificationMethod, chec
     }
     if (!['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'].includes(tag)) stack.push({ tag, hidden })
   }
-  return { ok: false, status: 'failed', reason: expectedSlug ? 'No visible approved badge or text link to this listing was found. Keep the badge inside the correct listing link; existing legacy homepage badges remain supported.' : 'No visible AIBeat badge or text link was found. For a V2 badge, select its published listing before checking.' }
+  return { ok: false, status: 'failed', reason: expectedSlug ? 'No visible approved image badge to this listing was found. Keep the badge inside the correct listing link; existing legacy homepage badges remain supported.' : 'No visible AIBeat image badge was found. For a V2 badge, select its published listing before checking.' }
 }
 
 async function readLimitedText(response: Response, maxBytes: number) {
@@ -169,6 +169,7 @@ async function readLimitedText(response: Response, maxBytes: number) {
 }
 
 export async function verifyAibeatLink(input: VerifyInput): Promise<VerificationResult> {
+  if (input.verificationMethod !== 'badge') return { ok: false, status: 'failed', reason: 'Only embedded image badges qualify.' }
   const websiteUrl = parseHttpsUrl(input.websiteUrl)
   const pageUrl = parseHttpsUrl(input.verificationPageUrl)
   if (!websiteUrl || !pageUrl) return { ok: false, status: 'failed', reason: 'Both URLs must use HTTPS.' }

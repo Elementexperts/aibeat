@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
   }
   const selectedPlan = `${plan.name} (${formatPlanPrice(plan)})`
   const verificationPageUrl = clean(body.verificationPageUrl)
-  const verificationMethod = body.verificationMethod === 'text' ? 'text' : 'badge'
+  const verificationMethod = 'badge'
 
   if (!type || !name || !url || !category || !description) {
     return NextResponse.json({ error: 'Please complete all required fields' }, { status: 400 })
@@ -78,12 +78,12 @@ export async function POST(req: NextRequest) {
   }
 
   if (plan.verificationRequired) {
-    if (!verificationPageUrl || !['badge', 'text'].includes(body.verificationMethod || '')) {
-      return NextResponse.json({ error: 'Verify a badge or text link on your website first.' }, { status: 422 })
+    if (!verificationPageUrl || body.verificationMethod !== 'badge') {
+      return NextResponse.json({ error: 'Verify the embedded AIBeat image badge on your website first.' }, { status: 422 })
     }
     try {
       const verification = await verifyAibeatLink({ websiteUrl: url, verificationPageUrl, verificationMethod })
-      if (!verification.ok || verification.status !== 'verified' || !verification.evidence) {
+      if (!verification.ok || verification.status !== 'verified' || !verification.evidence?.matchedBadgeSrc) {
         return NextResponse.json({ error: verification.reason || 'Backlink verification failed.' }, { status: 422 })
       }
     } catch {

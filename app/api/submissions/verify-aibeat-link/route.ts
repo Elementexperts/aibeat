@@ -21,8 +21,8 @@ export async function POST(req: NextRequest) {
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ ok: false, status: 'failed', reason: 'Invalid request body.' }, { status: 400 })
 
-  if (body.verificationMethod !== 'badge' && body.verificationMethod !== 'text') {
-    return NextResponse.json({ ok: false, status: 'failed', reason: 'Verification method must be badge or text.' }, { status: 400 })
+  if (body.verificationMethod !== 'badge') {
+    return NextResponse.json({ ok: false, status: 'failed', reason: 'Embed the official AIBeat image badge. Text links do not qualify.' }, { status: 400 })
   }
 
   if (body.listingSlug !== undefined && (!isCanonicalToolSlug(body.listingSlug) || !getToolBySlug(body.listingSlug))) return NextResponse.json({ ok: false, status: 'failed', reason: 'Choose an existing published listing.' }, { status: 400 })

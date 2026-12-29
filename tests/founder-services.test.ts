@@ -175,12 +175,9 @@ test('approved AIBeat destinations normalize www and common paths', () => {
   assert.equal(normalizeAibeatDestination('https://evil.test'), undefined)
 })
 
-test('valid text backlink including nofollow and sponsored rel is accepted', () => {
-  const result = inspectAibeatLink('<html><head><title>Press</title></head><body><a href="https://www.aibeat.dev/" rel="nofollow sponsored">Listed on AIBeat</a></body></html>', 'text')
-
-  assert.equal(result.ok, true)
-  assert.equal(result.evidence?.matchedHref, 'https://aibeat.dev')
-  assert.equal(result.evidence?.pageTitle, 'Press')
+test('text-only Exodia markup cannot pass either verification method', () => {
+  const markup = '<a style="width:76px" href="https://aibeat.dev" rel="nofollow noopener noreferrer"><span>Discover AIBeat</span></a>'
+  for (const method of ['badge', 'text']) assert.equal(inspectAibeatLink(markup, method).ok, false)
 })
 
 test('valid visual badge must be wrapped in an AIBeat anchor', () => {
@@ -199,18 +196,18 @@ test('wrong destination missing link hidden link and unwrapped badge are rejecte
 })
 
 test('server verification accepts official subdomains and rejects unrelated domains', async () => {
-  const fetchImpl = async () => html('<a href="https://aibeat.dev">Listed on AIBeat</a>')
+  const fetchImpl = async () => html('<a href="https://aibeat.dev"><img src="https://aibeat.dev/badges/discover-aibeat.svg"></a>')
 
   const accepted = await verifyAibeatLink({
     websiteUrl: 'https://example.ai',
     verificationPageUrl: 'https://press.example.ai/aibeat',
-    verificationMethod: 'text',
+    verificationMethod: 'badge',
     fetchImpl,
   })
   const rejected = await verifyAibeatLink({
     websiteUrl: 'https://example.ai',
     verificationPageUrl: 'https://other.ai/aibeat',
-    verificationMethod: 'text',
+    verificationMethod: 'badge',
     fetchImpl,
   })
 
@@ -222,26 +219,26 @@ test('server verification rejects private hosts non-html oversized responses red
   const privateHost = await verifyAibeatLink({
     websiteUrl: 'https://127.0.0.1',
     verificationPageUrl: 'https://127.0.0.1/page',
-    verificationMethod: 'text',
+    verificationMethod: 'badge',
     fetchImpl: async () => html(''),
   })
   const nonHtml = await verifyAibeatLink({
     websiteUrl: 'https://example.ai',
     verificationPageUrl: 'https://example.ai/page',
-    verificationMethod: 'text',
+    verificationMethod: 'badge',
     fetchImpl: async () => html('{}', 200, { 'content-type': 'application/json' }),
   })
   const oversized = await verifyAibeatLink({
     websiteUrl: 'https://example.ai',
     verificationPageUrl: 'https://example.ai/page',
-    verificationMethod: 'text',
+    verificationMethod: 'badge',
     maxBytes: 10,
-    fetchImpl: async () => html('<a href="https://aibeat.dev">Listed on AIBeat</a>'),
+    fetchImpl: async () => html('<a href="https://aibeat.dev"><img src="https://aibeat.dev/badges/discover-aibeat.svg"></a>'),
   })
   const redirects = await verifyAibeatLink({
     websiteUrl: 'https://example.ai',
     verificationPageUrl: 'https://example.ai/page',
-    verificationMethod: 'text',
+    verificationMethod: 'badge',
     maxRedirects: 0,
     fetchImpl: async () => new Response('', { status: 302, headers: { location: 'https://example.ai/next' } }),
   })

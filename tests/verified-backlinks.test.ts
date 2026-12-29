@@ -6,6 +6,7 @@ import { SubmissionStore } from '../lib/submission-automation'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { NextRequest } from 'next/server'
+import { POST as verify } from '../app/api/submissions/verify-aibeat-link/route'
 import { POST } from '../app/api/submit/route'
 import { inspectAibeatLink } from '../lib/aibeat-link-verification'
 import { verifiedSlugs } from '../lib/verified-listings'
@@ -52,11 +53,11 @@ test('all paid packages skip verification without inheriting a badge', async t =
   assert.deepEqual(types, ids)
 })
 
-test('neutral pre-publication badge and nofollow text work without a listing', () => {
+test('neutral nofollow badge works without a listing and plain text fails', () => {
   assert.equal(getSubmissionPlan('free').verifiedBadgeIncluded, true)
   const badge = '<a rel="nofollow" href="https://www.aibeat.dev"><img src="https://www.aibeat.dev/badges/discover-aibeat.svg"></a>'
   assert.ok(inspectAibeatLink(badge, 'badge').ok)
-  assert.ok(inspectAibeatLink('<a rel="nofollow" href="https://www.aibeat.dev">Discover AIBeat</a>', 'text').ok)
+  assert.ok(!inspectAibeatLink('<a rel="nofollow" href="https://www.aibeat.dev">Discover AIBeat</a>', 'text').ok)
   assert.equal(inspectAibeatLink('<div hidden>' + badge + '</div>', 'badge').ok, false)
 })
 
@@ -103,13 +104,17 @@ test('submission rechecks live HTML before writing with server credentials', asy
     stored.push(payload.verificationMethod)
     return Response.json('stored')
   }
-  for (const verificationMethod of ['badge', 'text']) {
-    const input = { verificationMethod, logoUrl: 'https://example.org/logo.png', verificationPageUrl: 'https://example.org/' }
-    html = '<a href="https://www.aibeat.dev">' + (verificationMethod === 'badge'
-      ? '<img src="https://www.aibeat.dev/badges/discover-aibeat.svg">' : 'Discover AIBeat') + '</a>'
-    assert.equal((await submit(input)).status, 200)
-    html = '<p>Removed</p>'
-    assert.equal((await submit(input)).status, 422)
-  }
-  assert.deepEqual(stored, ['badge', 'text'])
+  const input = { verificationMethod: 'badge', logoUrl: 'https://example.org/logo.png', verificationPageUrl: 'https://example.org/' }
+  const legacy = { ...input, websiteUrl: 'https://example.org', verificationMethod: 'text' }
+  html = '<a href="https://www.aibeat.dev"><span>Discover AIBeat</span></a>'
+  assert.equal((await verify(new NextRequest('https://example.org/api/submissions/verify-aibeat-link', {
+    method: 'POST', body: JSON.stringify(legacy),
+  }))).status, 400)
+  assert.equal((await submit(legacy)).status, 422)
+  assert.equal((await submit(input)).status, 422)
+  html = '<a href="https://www.aibeat.dev"><img src="https://www.aibeat.dev/badges/discover-aibeat.svg"></a>'
+  assert.equal((await submit(input)).status, 200)
+  html = '<p>Removed</p>'
+  assert.equal((await submit(input)).status, 422)
+  assert.deepEqual(stored, ['badge'])
 })

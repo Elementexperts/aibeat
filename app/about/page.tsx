@@ -53,7 +53,7 @@ const WHAT_WE_DO = [
 const SERVICES = [
   {
     title: 'Free tool submission',
-    body: 'Founders can submit AI products for review and possible inclusion in the directory. New free listings require a verified AIBeat badge or text link before submission.',
+    body: 'Founders can submit AI products for review and possible inclusion in the directory. New free listings require a verified AIBeat image badge embedded on your site before submission.',
   },
   {
     title: 'Enhanced listings and Spotlight',

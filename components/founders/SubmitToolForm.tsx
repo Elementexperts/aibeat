@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { CheckCircle2, Copy, Loader2, ShieldCheck } from 'lucide-react'
 import { AIBEAT_CANONICAL_URL, formatPlanPrice, getSubmissionPlan, getSubmissionPlans } from '@/data/founder-services'
-import type { VerificationMethod, VerificationResult } from '@/lib/aibeat-link-verification'
+import type { VerificationResult } from '@/lib/aibeat-link-verification'
 import { FOUNDER_ANALYTICS_EVENTS } from '@/lib/analytics'
 import { getSpotlightCheckoutUrl } from '@/lib/spotlight-checkout-client'
 import { applyWebsiteDraft, buildSubmissionDescription, SUBMISSION_CATEGORIES, type WebsiteDraftResult } from '@/lib/submission-website-draft'
@@ -48,7 +48,6 @@ const EMPTY_FORM = {
   preferredTiming: '',
   notes: '',
   verificationPageUrl: '',
-  verificationMethod: 'badge' as VerificationMethod,
 }
 
 type SavedSubmission = {
@@ -73,10 +72,6 @@ declare global {
 
 function badgeSnippet() {
   return `<a href="${AIBEAT_CANONICAL_URL}" target="_blank" rel="nofollow noopener noreferrer" aria-label="Discover AIBeat"><img src="${AIBEAT_CANONICAL_URL}/badges/discover-aibeat.svg" alt="Discover AIBeat" width="180" height="48" loading="lazy" /></a>`
-}
-
-function textSnippet() {
-  return `<a href="${AIBEAT_CANONICAL_URL}" target="_blank" rel="nofollow noopener noreferrer">Discover AIBeat</a>`
 }
 
 export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }: { previewOnly?: boolean; autofillEnabled?: boolean }) {
@@ -124,7 +119,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
       setStarted(true)
     }
     setForm((prev) => ({ ...prev, [field]: value }))
-    if (field === 'verificationPageUrl' || field === 'verificationMethod' || field === 'url') {
+    if (field === 'verificationPageUrl' || field === 'url') {
       setVerification({ ok: false, status: selectedPlan.verificationRequired ? 'pending' : 'not_required' })
       verificationRun.current++
     }
@@ -181,14 +176,14 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
         body: JSON.stringify({
           websiteUrl: form.url,
           verificationPageUrl: form.verificationPageUrl,
-          verificationMethod: form.verificationMethod,
+          verificationMethod: 'badge',
         }),
       })
       const result = await res.json() as VerificationResult
       if (run !== verificationRun.current) return
       setVerification(result)
 
-      if (!result.ok) setError(result.reason || 'Verification failed. Please check the badge or text link and try again.')
+      if (!result.ok) setError(result.reason || 'Verification failed. Please check the embedded badge and try again.')
     } catch {
       if (run !== verificationRun.current) return
       setError('Verification timed out or could not be completed. Please try again.')
@@ -247,7 +242,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
       const res = await fetch('/api/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, selectedPlan: plan.id, type: plan.id, verificationPageUrl: plan.verificationRequired ? form.verificationPageUrl : '', description: buildSubmissionDescription(form.shortDescription, form.description) }),
+        body: JSON.stringify({ ...form, selectedPlan: plan.id, type: plan.id, verificationMethod: 'badge', verificationPageUrl: plan.verificationRequired ? form.verificationPageUrl : '', description: buildSubmissionDescription(form.shortDescription, form.description) }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -417,7 +412,7 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
             <div className="rounded-3xl border border-cyan-300/20 bg-cyan-300/10 p-5">
               <div className="mb-5 flex flex-col items-start gap-3 border-b border-cyan-200/20 pb-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="font-semibold text-white">Prefer to skip the backlink?</h3>
+                  <h3 className="font-semibold text-white">Prefer to skip the badge?</h3>
                   <p className="mt-1 text-sm leading-6 text-slate-300">Simple Placement includes a standard listing without a verification badge. We’ll save your details and open Stripe for a one-time payment.</p>
                 </div>
                 <button
@@ -430,29 +425,27 @@ export function SubmitToolForm({ previewOnly = false, autofillEnabled = false }:
                 </button>
               </div>
               <ShieldCheck className="h-5 w-5 text-cyan-100" />
-              <h3 className="mt-4 text-xl font-black text-white">Verify your backlink for a free listing</h3>
+              <h3 className="mt-4 text-xl font-black text-white">Embed the AIBeat badge for a free listing</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">
-                Add one of these links to a public HTTPS page on your product website. Choose the matching method, paste the page URL and verify it before submitting. We check the page HTML again when you submit.
+                Copy the HTML below into a public HTTPS page on your product website. Keep the image inside the link. Publish the page, then paste its URL below and verify the badge. A text link alone does not qualify.
               </p>
 
               <p className="mt-4 text-sm text-cyan-100"><Link href="/badges" className="underline">Choose a Premium, Light or Compact badge for a published listing →</Link></p>
               <p className="mt-2 text-xs leading-6 text-slate-300">Already using an older badge? It remains supported. Nofollow links are accepted; a followed backlink is not required.</p>
-              <div className="mt-5 grid gap-3 md:grid-cols-2">
-                <SnippetBox title="Visual badge" value={badgeSnippet()} onCopy={() => copy(badgeSnippet())} />
-                <SnippetBox title="Text link" value={textSnippet()} onCopy={() => copy(textSnippet())} />
+              <div className="mt-5">
+                <SnippetBox title="Badge embed code" value={badgeSnippet()} onCopy={() => copy(badgeSnippet())} />
               </div>
 
               <div className="mt-5 grid gap-5">
-                <FormSelect label="Verification method" value={form.verificationMethod} onChange={(value) => set('verificationMethod', value as VerificationMethod)} options={[{ label: 'Visual badge', value: 'badge' }, { label: 'Text link', value: 'text' }]} />
                 <FormInput label="Verification page URL" type="url" value={form.verificationPageUrl} onChange={(value) => set('verificationPageUrl', value)} placeholder="https://yourtool.com/about" />
               </div>
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button type="button" onClick={verifyPlacement} disabled={previewOnly || verifying || !form.url || !form.verificationPageUrl} className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-black disabled:opacity-50">
-                  {verifying ? 'Checking...' : verification.status === 'failed' ? 'Check Again' : 'Verify Placement'}
+                  {verifying ? 'Checking...' : verification.status === 'failed' ? 'Check Again' : 'Verify badge'}
                 </button>
                 <span role="status" className={`text-sm ${verification.ok ? 'text-green-200' : 'text-slate-400'}`}>
-                  Status: {verification.ok ? 'Verified' : verification.status}. A verified link is required for free submissions.
+                  Status: {verification.ok ? 'Verified' : verification.status}. A verified image badge is required for free submissions.
                 </span>
               </div>
 

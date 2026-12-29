@@ -66,7 +66,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
       'Primary category',
       'Directory search inclusion',
       'Listing update requests',
-      'Verified AIBeat badge or text link required before submission',
+      'Embed and verify the official AIBeat image badge before submission',
       'Editorial review before approval',
     ],
     exclusions: [
@@ -81,7 +81,7 @@ export const FOUNDER_SERVICE_PLANS: FounderServicePlan[] = [
     ctaHref: '/submit?plan=free',
     category: 'listing',
     active: true,
-    disclosure: 'Verify a public AIBeat badge or text link before submitting. Approved free listings show a Backlink verified label.',
+    disclosure: 'Verify a public AIBeat image badge embedded on your site before submitting. Approved free listings show a Backlink verified label.',
     primaryAudience: 'Founders who want simple free directory consideration.',
     verificationRequired: true,
     verifiedBadgeIncluded: true,
