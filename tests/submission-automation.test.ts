@@ -195,3 +195,16 @@ test('Gmail receives an unsent branded publication draft with matching text and 
     assert.ok(parts[1].includes(label), label)
   }
 })
+
+test('approved reviews with no meaningful trade-off are held for editorial review', async () => {
+  const url = 'https://example.com/'
+  const evidence = ['Supports shared editing', 'Paid plans start at $15'].map(quote => ({ url, quote }))
+  const text = 'Example: ' + evidence.map(e => e.quote).join('. ')
+  for (const cons of [[], ['   '], ['No known cons'], ['Supports shared editing.']]) {
+    const answer = JSON.stringify({ approved: true, reason: 'Reviewed', evidence, pros: ['Supports shared editing'], cons })
+    const fake = async () => Response.json({ candidates: [{ content: { parts: [{ text: answer }] } }] })
+    const result = await reviewSubmission(row('1', url), [{ url, text }], 'test', fake)
+    assert.equal(result.tool, null)
+    assert.match(result.reason, /pros and cons/)
+  }
+})

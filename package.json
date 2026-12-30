@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node --import tsx scripts/verify-spotlight-prices.ts",
+    "prebuild": "node --import tsx scripts/check-editorial-notes.ts && node --import tsx scripts/verify-spotlight-prices.ts",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

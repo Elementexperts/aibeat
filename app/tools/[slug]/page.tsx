@@ -101,28 +101,30 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
           </div>
 
           {/* Pros & Cons */}
-          <div className="grid grid-cols-2 gap-4 mb-6">
-            <div className="border border-beat-green p-4">
-              <div className="font-mono text-[10px] text-beat-green uppercase tracking-widest mb-3">{isWebsite ? 'What you’ll find' : 'Pros'}</div>
-              <ul className="space-y-1.5">
-                {tool.pros.map((pro) => (
-                  <li key={pro} className="text-xs text-ink-2 flex gap-2">
-                    <span className="text-beat-green shrink-0">✓</span>{pro}
-                  </li>
-                ))}
-              </ul>
+          {tool.pros.length > 0 && tool.cons.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div className="border border-beat-green p-4">
+                <div className="font-mono text-[10px] text-beat-green uppercase tracking-widest mb-3">{isWebsite ? 'What you’ll find' : 'Pros'}</div>
+                <ul className="space-y-1.5">
+                  {tool.pros.map((pro) => (
+                    <li key={pro} className="text-xs text-ink-2 flex gap-2">
+                      <span className="text-beat-green shrink-0">✓</span>{pro}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="border border-beat-red p-4">
+                <div className="font-mono text-[10px] text-beat-red uppercase tracking-widest mb-3">{isWebsite ? 'What to know' : 'Cons'}</div>
+                <ul className="space-y-1.5">
+                  {tool.cons.map((con) => (
+                    <li key={con} className="text-xs text-ink-2 flex gap-2">
+                      <span className="text-beat-red shrink-0">✗</span>{con}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <div className="border border-beat-red p-4">
-              <div className="font-mono text-[10px] text-beat-red uppercase tracking-widest mb-3">{isWebsite ? 'What to know' : 'Cons'}</div>
-              <ul className="space-y-1.5">
-                {tool.cons.map((con) => (
-                  <li key={con} className="text-xs text-ink-2 flex gap-2">
-                    <span className="text-beat-red shrink-0">✗</span>{con}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          )}
 
           {tool.demoUrl && (
             <div className="border-t border-border p-5">

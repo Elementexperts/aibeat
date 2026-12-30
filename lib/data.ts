@@ -2584,6 +2584,14 @@ const editorialListingScores = new Map<string, number>([
   ['face-scorecard', 4.15],
   ['streamrio', 4],
   ['mv-creator', 4.15],
+  ['tars-by-exodia', 4.2],
+  ['directory-submission', 4.2],
+  ['systemspal', 4.1],
+  ['cuesaas', 4.2],
+  ['startup-orchard', 4],
+  ['saas-scanner', 4],
+  ['good-ai-tools', 4],
+  ['hunt-for-tools', 4],
 ])
 
 export const TOOLS: Tool[] = mergeToolCatalog(CURATED_TOOLS, AUTOMATED_TOOLS as Tool[]).map(tool => {
