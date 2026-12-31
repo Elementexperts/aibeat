@@ -1990,5 +1990,8 @@
   "aibeat-outreach-spotlight-v1-3b876f6046003dc19ef101e9ef2751a3cd5f849852ba9baa698cfd4f9e9fd563": {
     "status": "complete",
     "draftId": "r8686087427676864888"
+  },
+  "aibeat-outreach-spotlight-v1-9bfa5d2d445f43ab6316739fbdf16fa020c5c862b2048304130e1776501cee0a": {
+    "status": "reserved"
   }
 }
