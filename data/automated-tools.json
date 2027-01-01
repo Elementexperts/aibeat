@@ -1506,5 +1506,31 @@
     "logoInitials": "P",
     "alternatives": [],
     "directoryPublishedAt": "2026-12-26T10:48:54.227Z"
+  },
+  {
+    "slug": "shipsho",
+    "name": "Shipsho",
+    "tagline": "Push-to-deploy PaaS for your own servers with AI deployment diagnostics.",
+    "description": "Shipsho is a push-to-deploy platform (PaaS) that runs on your own servers or VPS. It automates container deployments from Git or Docker Compose, handles automatic HTTPS, provisions databases with backups, and integrates an AI assistant that diagnoses deployment failures and proposes fixes.",
+    "category": "Developer Tools",
+    "pricing": "Free self-hosted ($0) or Cloud Hobby ($0 for 1 server, 3 services); paid Cloud plans start at $5/month (Pro) and self-hosted Business at $29/month.",
+    "pricingType": "freemium",
+    "pros": [
+      "Supports Git push and Docker deployments directly on your own infrastructure with built-in AI diagnostics for failed builds.",
+      "Completely free to self-host with no hard limits on apps or servers, plus a free managed Cloud tier for single servers."
+    ],
+    "cons": [
+      "The free Cloud Hobby plan is restricted to 1 server, 3 services, and 5 monthly AI uses.",
+      "Advanced features like scheduled encrypted backups, SSO, and team roles require paid Pro or Business plans."
+    ],
+    "websiteUrl": "https://shipsho.com/",
+    "affiliateUrl": "https://shipsho.com/",
+    "rating": null,
+    "featured": false,
+    "logo": "#2563eb",
+    "logoInitials": "S",
+    "alternatives": [],
+    "logoUrl": "/automated-logos/shipsho.webp",
+    "directoryPublishedAt": "2027-01-01T20:56:34.743Z"
   }
 ]
