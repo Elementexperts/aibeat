@@ -2591,6 +2591,11 @@ const editorialListingScores = new Map<string, number>([
   ['saas-scanner', 4],
   ['good-ai-tools', 4],
   ['hunt-for-tools', 4],
+  ['openfini', 4.2],
+  ['tools-list-hq', 4.1],
+  ['super-ai-boom', 4.1],
+  ['lobbyclip', 4],
+  ['tunemori', 4.2],
 ])
 
 export const TOOLS: Tool[] = mergeToolCatalog(CURATED_TOOLS, AUTOMATED_TOOLS as Tool[]).map(tool => {

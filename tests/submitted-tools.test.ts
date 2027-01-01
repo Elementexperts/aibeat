@@ -409,7 +409,17 @@ test('editorial maintenance keeps retired product out of imports, sitemap and we
     assert.equal(urls.filter(u => u === 'https://www.aibeat.dev/tools/' + id).length, 1)
   }
   const product = TOOLS.find(t => t.slug === 'openfini')!
-  assert.equal(product.rating, null)
+  for (const [slug, score] of [
+    ['openfini', 4.2],
+    ['tools-list-hq', 4.1],
+    ['super-ai-boom', 4.1],
+    ['lobbyclip', 4],
+    ['tunemori', 4.2],
+  ] as const) {
+    const listing = TOOLS.find(t => t.slug === slug)!
+    assert.equal(listing.rating, score, slug)
+    assert.equal(listing.editorialScoreOnly, true, slug)
+  }
   assert.equal(product.featured, false)
   assert.equal(product.pricingType, 'free')
   assert.equal(TOOLS.find(t => t.slug === 'bitpont-mcp')?.rating, 4.1)
