@@ -127,9 +127,15 @@ test('outreach draft uses approved spreadsheet facts, qualified metrics, and no 
   const imported = parseDailyManualLeads('website,email,source,tool_name,category,personalized_opening\nexample.ai,hello@example.ai,Product Hunt,Example AI,Productivity,Saw your workflow launch on Product Hunt.', new Date('2026-09-07T16:00:00Z'))
   const draft = buildOutreachDraft(imported.leads[0], new Date('2026-09-07T16:00:00Z'))
   assert.equal(draft.to, 'hello@example.ai')
-  assert.match(draft.plainText, /In November.*1,000 subscribers/)
-  assert.match(draft.plainText, /3,300 active users \(GA4\)/)
-  assert.match(draft.plainText, /120\+ tool submissions, and published 111 tools/)
+  for (const body of [draft.plainText, draft.html]) {
+    assert.ok(body.includes('submit your tool for free'))
+    assert.ok(body.includes('https://www.aibeat.dev/submit?plan=free'))
+    assert.ok(body.includes('For a limited time, you can also save 20% on Featured Placement with SPOTWELCOME20 or on Spotlight Pro with SPOTPRO20.'))
+    assert.ok(body.includes('AIBeat this past month'))
+    assert.ok(body.includes('10K+ new users, 700+ tool submissions and 925.4K total queries.'))
+    assert.ok(body.includes('Our directory lists 707 tools.'))
+    assert.doesNotMatch(body, /November|3,300 active users|111 tools|1,000 subscribers/)
+  }
   assert.doesNotMatch(draft.plainText, /100,000|150,000/)
   assert.match(draft.plainText, /14 days/)
   assert.match(draft.plainText, /aren’t guaranteed/)
@@ -225,7 +231,7 @@ test('daily draft keeps the approved branded offer static and only personalizes 
   assert.doesNotMatch(other.plainText, /Scraped source prose/)
   assert.equal(other.subject, draft.subject)
   assert.equal(other.key, draft.key)
-  assert.equal(other.plainText.slice(other.plainText.indexOf('In November')), draft.plainText.slice(draft.plainText.indexOf('In November')))
+  assert.equal(other.plainText.slice(other.plainText.indexOf('AIBeat this past month')), draft.plainText.slice(draft.plainText.indexOf('AIBeat this past month')))
   for (const body of [draft.plainText, draft.html]) {
     for (const token of ['Simple Placement', 'Featured Placement', 'Spotlight Pro', 'SPOTWELCOME20', 'SPOTPRO20',
       '$3.99', '$15.96', '$39.99', 'https://www.aibeat.dev/submit#submission-form',
