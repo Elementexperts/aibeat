@@ -3,11 +3,14 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { TOOLS, getFeaturedTools, getPopularTools, getToolRatingLabel, getToolPopularityScore } from '../lib/data'
 import { toolMetadata, toolSchema } from '../lib/tool-seo'
-import { productIdentity } from '../lib/automated-tool-catalog'
+import { selectWeeklyTools } from '../lib/weekly-tools-newsletter'
+import { catalogSitemapEntries } from '../lib/catalog-sitemap'
+import { groupSubmissions } from '../lib/submission-automation'
+import { mergeToolCatalog, productIdentity } from '../lib/automated-tool-catalog'
 import { SUBMITTED_TOOLS } from '../data/submitted-tools'
 
 test('reviewed submissions are unique listings with valid internal alternatives', () => {
-  assert.equal(SUBMITTED_TOOLS.length, 726)
+  assert.equal(SUBMITTED_TOOLS.length, 734)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length)
   for (const tool of SUBMITTED_TOOLS) {
     assert.equal(TOOLS.filter(t => t.slug === tool.slug).length, 1)
@@ -151,7 +154,6 @@ test('editorial scores apply to reviewed directory entries only', () => {
     ['vamiguard', 4.6],
     ['kenoodl', 4.5],
     ['ai-minecraft-skin-creator', 4.2],
-    ['shorts-creator-kit', 4.1],
     ['nano-banana-net', 4.2],
     ['shuffle-ai', 4.2],
     ['stemtab', 4.2],
@@ -391,4 +393,24 @@ test('Managed insurance service has its own listing and BlueVeta omits the old m
   const blue = TOOLS.find(t => t.slug === 'bluevetaupright')!
   assert.ok(blue.pricing.includes('3\u00a2 per credit'))
   assert.doesNotMatch([blue.pricing, ...blue.cons].join(' '), /\$3 minimum/i)
+})
+
+test('editorial maintenance keeps retired product out of imports, sitemap and weekly selections', () => {
+  const slug = 'shorts-creator-kit'
+  const url = 'https://keizokoo.gumroad.com/l/' + slug + '/?utm_source=test'
+  const renamed = { ...TOOLS[0], slug: 'another-slug', websiteUrl: url }
+  assert.deepEqual(mergeToolCatalog([renamed], [{ ...TOOLS[0], slug }]), [])
+  assert.deepEqual(groupSubmissions([{ id: 'removed', email: 'qa@example.org', created_at: '2027-01-01', status: 'NEW', payload: { url } }]), [])
+  assert.throws(() => selectWeeklyTools({ slugs: [slug], limit: 1 }), /unknown tool/)
+  const urls = catalogSitemapEntries(TOOLS).map(entry => entry.url)
+  assert.ok(!urls.some(u => u.endsWith('/' + slug)))
+  assert.ok(!TOOLS.some(t => t.alternatives.includes(slug)))
+  for (const id of ['openfini', 'bitpont-mcp']) {
+    assert.equal(urls.filter(u => u === 'https://www.aibeat.dev/tools/' + id).length, 1)
+  }
+  const product = TOOLS.find(t => t.slug === 'openfini')!
+  assert.equal(product.rating, null)
+  assert.equal(product.featured, false)
+  assert.equal(product.pricingType, 'free')
+  assert.equal(TOOLS.find(t => t.slug === 'bitpont-mcp')?.rating, 4.1)
 })

@@ -2133,7 +2133,6 @@ const editorialScores = new Map<string, number>([
   ['vamiguard', 4.6],
   ['kenoodl', 4.5],
   ['ai-minecraft-skin-creator', 4.2],
-  ['shorts-creator-kit', 4.1],
   ['nano-banana-net', 4.2],
   ['shuffle-ai', 4.2],
   ['stemtab', 4.2],

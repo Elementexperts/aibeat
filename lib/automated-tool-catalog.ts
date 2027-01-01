@@ -12,10 +12,23 @@ export function productIdentity(value: string): string {
   return host + path
 }
 
+// Owner-requested removal, 2027-01-01. Block this product only, not the storefront.
+export function retiredListing(slug: string, url: string): boolean {
+  if (slug.toLowerCase() === 'shorts-creator-kit') return true
+  try {
+    const parsed = new URL(url)
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '')
+    const path = decodeURIComponent(parsed.pathname).replace(/\/+$/, '').toLowerCase()
+    return host === 'keizokoo.gumroad.com' && path === '/l/shorts-creator-kit'
+  } catch { return false }
+}
+
 export function mergeToolCatalog(manual: Tool[], automated: Tool[]): Tool[] {
+  manual = manual.filter(t => !retiredListing(t.slug, t.websiteUrl))
   const slugs = new Set(manual.map(t => t.slug))
   const urls = new Set(manual.map(t => productIdentity(t.websiteUrl)))
   return [...manual, ...automated.filter(t => {
+    if (retiredListing(t.slug, t.websiteUrl)) return false
     const key = productIdentity(t.websiteUrl)
     if (slugs.has(t.slug) || urls.has(key)) return false
     slugs.add(t.slug); urls.add(key)

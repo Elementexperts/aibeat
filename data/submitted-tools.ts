@@ -5,6 +5,31 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "openfini",
+  "directoryPublishedAt": "2027-01-01T11:29:49.676Z",
+  "name": "OpenFini",
+  "websiteUrl": "https://ofini.philipp-paulik.de/",
+  "affiliateUrl": "https://ofini.philipp-paulik.de/",
+  "category": "Design",
+  "tagline": "Draw a logo, retouch photos and edit video in one open-source workspace",
+  "description": "OpenFini is a free, open-source creative suite for vector drawing, pixel editing, page layout and video production on Windows, macOS, Linux and the web. A designer can draw a café logo, adjust a product photo and lay out a menu in the same document. Code and office studios also support web and document projects. AI assistance is off by default. Connect a local model or use your own provider key. Online requests go to the provider you select.",
+  "pricing": "Free under the MIT license. External AI providers may charge for usage.",
+  "pricingType": "free",
+  "logo": "#244bff",
+  "logoInitials": "OF",
+  "logoUrl": "/tool-logos/openfini.png",
+  "pros": [
+    "Reuse artwork across design and layout tasks without switching apps.",
+    "Work without AI or connect a local model."
+  ],
+  "cons": [
+    "Online AI requires your own provider key and sends requests to that provider."
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": []
+},
+{
   "slug": "cuesaas",
   "name": "CueSaaS",
   "websiteUrl": "https://cuesaas.com/",
@@ -6185,7 +6210,7 @@ export const SUBMITTED_TOOLS: Tool[] = [
 {
   "slug": "bitpont-mcp",
   "name": "Bitpont MCP",
-  "tagline": "Explore Bitpont's documented agent integration",
+  "tagline": "Explore Bitpont’s guide to finding swap and bridge tools and requesting a quote. Getting a quote alone moves no funds.",
   "description": "Bitpont's public MCP guide explains how clients discover tools and inspect onchain data and transaction-related operations. It describes read-only discovery before wallet connection and separate review for transaction proposals. This directory entry covers the public integration documentation; AIBeat has not connected a wallet or executed any financial operation.",
   "category": "Developer Tools",
   "logo": "#7c3aed",
@@ -9459,31 +9484,6 @@ export const SUBMITTED_TOOLS: Tool[] = [
   ],
   "cons": [
     "Sign-in required"
-  ],
-  "rating": null,
-  "featured": false,
-  "alternatives": []
-},
-{
-  "slug": "shorts-creator-kit",
-  "name": "YouTube Shorts Analytics Tracker",
-  "websiteUrl": "https://keizokoo.gumroad.com/l/shorts-creator-kit",
-  "affiliateUrl": "https://keizokoo.gumroad.com/l/shorts-creator-kit",
-  "listingType": "website",
-  "category": "Useful Websites",
-  "tagline": "Track how a Short performs over its first week",
-  "description": "The Shorts Creator Kit pairs a spreadsheet with a PDF guide for reviewing YouTube Shorts. Creators record performance after one, three and seven days and use a checklist to review claims before publishing.",
-  "pricing": "Paid one-time download",
-  "pricingType": "paid",
-  "logo": "#6366f1",
-  "logoInitials": "Y",
-  "logoUrl": "/tool-logos/shorts-creator-kit.png",
-  "directoryPublishedAt": "2026-12-18T14:48:35.257Z",
-  "pros": [
-    "Works in Excel and Google Sheets"
-  ],
-  "cons": [
-    "Manual data entry"
   ],
   "rating": null,
   "featured": false,

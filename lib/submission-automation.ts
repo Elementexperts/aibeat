@@ -2,7 +2,7 @@ import { hasEditorialNotes } from './editorial-notes'
 import { render } from '../templates/submission-replies/render.cjs'
 import { createHash } from 'node:crypto'
 import type { Tool } from './data'
-import { productIdentity } from './automated-tool-catalog'
+import { productIdentity, retiredListing } from './automated-tool-catalog'
 import { SourceFetcher } from '../scripts/news-quality/sources'
 import { decode, documentLinks } from '../scripts/news-quality/documents'
 import { buildGenericMimeMessage, type GmailDraftConfig, validateWeeklyReviewRecipient } from './gmail-newsletter-draft'
@@ -17,6 +17,7 @@ export function groupSubmissions(rows: Submission[]): Group[] {
   const groups = new Map<string, Submission[]>()
   for (const row of [...rows].sort((a, b) => b.created_at.localeCompare(a.created_at))) {
     if (row.status === 'SUPPRESSED' || row.status === 'COMPLETED') continue
+    if (retiredListing('', String(row.payload.url))) continue
     let key: string
     try { key = hash(productIdentity(String(row.payload.url))) } catch { key = hash(`invalid:${row.id}`) }
     groups.set(key, [...(groups.get(key) || []), row])
@@ -33,6 +34,7 @@ export function validateTool(input: unknown): Tool {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug) || t.slug.length > 100) throw new Error('Invalid listing slug')
   if (!['AI Writing', 'AI Image', 'AI Video', 'AI Audio', 'AI Agents', 'Developer Tools', 'Productivity', 'Marketing', 'Education', 'Design', 'Business'].includes(t.category)) throw new Error('Invalid category')
   if (!['free', 'freemium', 'paid'].includes(t.pricingType)) throw new Error('Unverified pricing type')
+  if (retiredListing(t.slug, t.websiteUrl)) throw new Error('Listing removed by owner')
   productIdentity(t.websiteUrl)
   if (t.affiliateUrl !== t.websiteUrl || t.rating !== null || t.featured !== false) throw new Error('Invalid placement')
   for (const list of [t.pros, t.cons]) if (!Array.isArray(list) || list.length > 4 || list.some(x => typeof x !== 'string' || x.length > 240 || /[<>\x00-\x1f]/.test(x))) throw new Error('Invalid listing details')
