@@ -5,6 +5,104 @@ import type { Tool } from '@/lib/data'
 // No hands-on score has been assigned.
 export const SUBMITTED_TOOLS: Tool[] = [
 {
+  "slug": "tools-list-hq",
+  "name": "Tools List HQ",
+  "websiteUrl": "https://toolslisthq.com/",
+  "affiliateUrl": "https://toolslisthq.com/",
+  "category": "Dictionary",
+  "listingType": "website",
+  "tagline": "Compare software by category, price and workflow",
+  "description": "Tools List HQ groups software for design, development, marketing and everyday business work. Browse by task and compare pricing labels before opening a vendor’s site.",
+  "pricing": "Free to browse",
+  "pricingType": "free",
+  "logo": "#244bff",
+  "logoInitials": "TL",
+  "logoUrl": "/tool-logos/tools-list-hq.png",
+  "pros": [
+    "Pricing labels help narrow a shortlist across several business categories."
+  ],
+  "cons": [
+    "Sponsored placements appear alongside discovery links, so check how each product fits your task."
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2027-01-01T11:34:22.105Z"
+},
+{
+  "slug": "super-ai-boom",
+  "name": "Super AI Boom",
+  "websiteUrl": "https://superaiboom.com/",
+  "affiliateUrl": "https://superaiboom.com/",
+  "category": "Dictionary",
+  "listingType": "website",
+  "tagline": "Find AI tools for creative work, research and automation",
+  "description": "Super AI Boom helps readers explore AI software by task. Search for an image editor, a research assistant or an automation tool and compare the summaries and pricing models.",
+  "pricing": "Free to browse",
+  "pricingType": "free",
+  "logo": "#244bff",
+  "logoInitials": "SB",
+  "logoUrl": "/tool-logos/super-ai-boom.png",
+  "pros": [
+    "Task descriptions help distinguish creative tools from research and automation products."
+  ],
+  "cons": [
+    "A freemium label doesn’t tell you how many generations a plan includes."
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2027-01-01T11:34:22.132Z"
+},
+{
+  "slug": "lobbyclip",
+  "name": "LobbyClip",
+  "websiteUrl": "https://www.lobbyclip.com/",
+  "affiliateUrl": "https://www.lobbyclip.com/",
+  "category": "AI Video",
+  "tagline": "Make a hotel lobby duet video from two photos",
+  "description": "LobbyClip places two subjects in a hotel lobby scene with a hanging microphone. Choose photos of consenting adults or pets, preview a short clip and download the result as an MP4.",
+  "pricing": "Limited free trial and paid video generation",
+  "pricingType": "freemium",
+  "logo": "#244bff",
+  "logoInitials": "LC",
+  "logoUrl": "/tool-logos/lobbyclip.png",
+  "pros": [
+    "Two separate portraits can become a shared scene without filming together."
+  ],
+  "cons": [
+    "The free trial requires Google sign-in and is limited to a three-second 480p clip, subject to availability."
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2027-01-01T11:34:22.132Z"
+},
+{
+  "slug": "tunemori",
+  "name": "Tunemori",
+  "websiteUrl": "https://tunemori.com/",
+  "affiliateUrl": "https://tunemori.com/",
+  "category": "AI Audio",
+  "tagline": "Turn a song idea or lyrics into music with AI",
+  "description": "Tunemori lets creators describe a song, choose a style and set its length. Start with a mood for an instrumental soundtrack or bring your own lyrics to develop a vocal track.",
+  "pricing": "Credit-based generation with paid plans",
+  "pricingType": "paid",
+  "logo": "#244bff",
+  "logoInitials": "T",
+  "logoUrl": "/tool-logos/tunemori.png",
+  "pros": [
+    "Choose a musical style and duration before spending credits."
+  ],
+  "cons": [
+    "Longer tracks cost more credits, which matters when comparing multiple versions."
+  ],
+  "rating": null,
+  "featured": false,
+  "alternatives": [],
+  "directoryPublishedAt": "2027-01-01T11:34:22.132Z"
+},
+{
   "slug": "openfini",
   "directoryPublishedAt": "2027-01-01T11:29:49.676Z",
   "name": "OpenFini",
